@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vitalis</string>
+    <string name="app_tagline">Réanimation · Anesthésie</string>
+    <string name="disclaimer">Outil d\'aide à la décision. Le contenu importé reste sous la responsabilité de l\'utilisateur et ne remplace jamais le jugement clinique ni les protocoles de votre service.</string>
+</resources>
