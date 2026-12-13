@@ -9,6 +9,7 @@ data class VitalisCatalog(
   val specialties: List<Specialty>,
   val protocols: List<Protocol>,
   val drugs: List<DrugMonograph>,
+  val techniques: List<Protocol> = emptyList(),
   val news: List<NewsArticle> = emptyList(),
   val helpTopics: List<HelpTopic> = emptyList(),
 )

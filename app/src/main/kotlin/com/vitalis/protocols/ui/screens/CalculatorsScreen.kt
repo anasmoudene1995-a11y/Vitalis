@@ -74,7 +74,7 @@ fun CalculatorsScreen(
   Scaffold(
     topBar = {
       TopAppBar(
-        title = { Text("Calculateurs cliniques", fontWeight = FontWeight.SemiBold) },
+        title = { Text("Medi-Calculs", fontWeight = FontWeight.SemiBold) },
         navigationIcon = {
           IconButton(onClick = onOpenDrawer) {
             Icon(Icons.Rounded.Menu, contentDescription = "Ouvrir le menu")

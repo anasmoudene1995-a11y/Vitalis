@@ -14,12 +14,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
-import androidx.compose.material.icons.automirrored.rounded.ListAlt
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Newspaper
 import androidx.compose.material.icons.rounded.Search
@@ -60,7 +60,7 @@ import com.vitalis.protocols.ui.screens.HomeScreen
 import com.vitalis.protocols.ui.screens.IndexScreen
 import com.vitalis.protocols.ui.screens.NewsScreen
 import com.vitalis.protocols.ui.screens.ProtocolReaderScreen
-import com.vitalis.protocols.ui.screens.SommaireScreen
+import com.vitalis.protocols.ui.screens.TechniquesScreen
 import com.vitalis.protocols.ui.theme.CyanBright
 import com.vitalis.protocols.ui.theme.NavyBorder
 import com.vitalis.protocols.ui.theme.NavyDeep
@@ -133,20 +133,20 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
 
         DrawerItem("Index", Icons.Rounded.Search, currentKey is IndexKey) { navigateTopLevel(IndexKey()) }
         DrawerItem("Accueil", Icons.Rounded.Home, currentKey == HomeKey) { navigateTopLevel(HomeKey) }
-        DrawerItem("Sommaire complet", Icons.AutoMirrored.Rounded.ListAlt, currentKey == SommaireKey) {
-          navigateTopLevel(SommaireKey)
-        }
         DrawerItem(
           label = "Mon sommaire",
           icon = Icons.Rounded.Bookmark,
           selected = currentKey == BookmarksKey,
           badge = prefs.bookmarkedProtocolIds.size.takeIf { it > 0 }?.toString(),
         ) { navigateTopLevel(BookmarksKey) }
-        DrawerItem("Calculateurs", Icons.Rounded.Calculate, currentKey is CalculatorsKey) {
+        DrawerItem("Medi-Calculs", Icons.Rounded.Calculate, currentKey is CalculatorsKey) {
           navigateTopLevel(CalculatorsKey())
         }
         DrawerItem("Historique", Icons.Rounded.History, currentKey == HistoryKey) {
           navigateTopLevel(HistoryKey)
+        }
+        DrawerItem("Techniques", Icons.Rounded.MedicalServices, currentKey == TechniquesKey) {
+          navigateTopLevel(TechniquesKey)
         }
         DrawerItem(
           label = "Actualités",
@@ -179,27 +179,23 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
               editionTitle = catalog.edition,
               specialties = catalog.specialties,
               protocolCountBySpecialty = counts,
+              techniquesCount = catalog.techniques.size,
               recentHistory = prefs.history,
               onOpenDrawer = openDrawer,
               onOpenSearch = { navigateTopLevel(IndexKey()) },
               onSelectSpecialty = { backStack.add(ChapterDetailKey(it)) },
+              onOpenTechniques = { navigateTopLevel(TechniquesKey) },
               onOpenProtocol = { backStack.add(ProtocolDetailKey(it)) },
               onOpenDrug = { backStack.add(DrugDetailKey(it)) },
               bottomBar = bottomBar,
             )
           }
 
-          entry<SommaireKey> {
-            val grouped = catalog.specialties.associate { s -> s.id to viewModel.protocolsForSpecialty(s.id) }
-            SommaireScreen(
-              specialties = catalog.specialties,
-              protocolsBySpecialty = grouped,
-              bookmarkedIds = prefs.bookmarkedProtocolIds,
+          entry<TechniquesKey> {
+            TechniquesScreen(
+              techniques = catalog.techniques,
               onOpenDrawer = openDrawer,
-              onOpenSearch = { navigateTopLevel(IndexKey()) },
               onOpenProtocol = { backStack.add(ProtocolDetailKey(it)) },
-              onToggleBookmark = viewModel::toggleBookmark,
-              bottomBar = bottomBar,
             )
           }
 
@@ -359,7 +355,7 @@ private fun VitalisBottomBar(
 ) {
   NavigationBar {
     NavigationBarItem(
-      selected = currentKey == HomeKey || currentKey == SommaireKey,
+      selected = currentKey == HomeKey,
       onClick = { onNavigate(HomeKey) },
       icon = { Icon(Icons.Rounded.MenuBook, contentDescription = null) },
       label = { Text("Chapitres") },
@@ -374,7 +370,7 @@ private fun VitalisBottomBar(
       selected = currentKey is CalculatorsKey,
       onClick = { onNavigate(CalculatorsKey()) },
       icon = { Icon(Icons.Rounded.Calculate, contentDescription = null) },
-      label = { Text("Calculs") },
+      label = { Text("Medi-Calculs") },
     )
     NavigationBarItem(
       selected = currentKey == BookmarksKey,

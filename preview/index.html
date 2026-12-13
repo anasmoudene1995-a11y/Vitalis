@@ -11,12 +11,12 @@
       --border: #d5dde8;
       --fg: #0f172a;
       --muted: #475569;
-      --navy: #0f2443;
-      --navy-deep: #0b192e;
-      --cyan: #0e86b4;
-      --phone-bg: #f5f7fa;
+      --navy: #0984e2;
+      --navy-deep: #0865b5;
+      --cyan: #0984e2;
+      --phone-bg: #ffffff;
       --phone-card: #ffffff;
-      --phone-muted-bg: #e9eef5;
+      --phone-muted-bg: #f3f6fa;
       --phone-border: #d5dde8;
       --phone-fg: #0f172a;
       --phone-muted: #475569;
@@ -27,7 +27,7 @@
       --hl-border: #d97706;
     }
     .phone-dark {
-      --phone-bg: #0a1424;
+      --phone-bg: #0e1726;
       --phone-card: #112038;
       --phone-muted-bg: #1a2d4c;
       --phone-border: #284066;
@@ -217,13 +217,13 @@
       gap: 2px;
       overflow-y: auto;
     }
-    .drawer-brand { padding: 4px 10px 12px; border-bottom: 1px solid #233e66; margin-bottom: 8px; }
+    .drawer-brand { padding: 4px 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.22); margin-bottom: 8px; }
     .drawer-brand h2 { margin: 0; font-size: 22px; }
-    .drawer-brand p { margin: 4px 0 0; font-size: 12px; color: #38bdf8; }
+    .drawer-brand p { margin: 4px 0 0; font-size: 12px; color: rgba(255,255,255,0.86); }
     .drawer-item {
       border: none;
       background: transparent;
-      color: rgba(255,255,255,0.88);
+      color: rgba(255,255,255,0.92);
       padding: 10px 12px;
       border-radius: 10px;
       display: flex;
@@ -234,15 +234,18 @@
       text-align: left;
       width: 100%;
     }
-    .drawer-item:hover { background: rgba(255,255,255,0.08); }
-    .drawer-item.active { background: #152c4e; color: #fff; font-weight: 600; }
+    .drawer-item:hover { background: rgba(255,255,255,0.12); }
+    .drawer-item.active { background: rgba(255,255,255,0.22); color: #fff; font-weight: 600; }
     .drawer-badge {
       margin-left: auto;
-      color: #38bdf8;
+      color: #fff;
+      background: rgba(255,255,255,0.22);
+      padding: 1px 7px;
+      border-radius: 999px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
     }
-    .drawer-sep { height: 1px; background: #233e66; margin: 8px 4px; }
+    .drawer-sep { height: 1px; background: rgba(255,255,255,0.22); margin: 8px 4px; }
 
     /* Cards & Lists inside phone */
     .search-trigger {
@@ -260,28 +263,40 @@
       margin: 8px 0 14px;
       text-align: left;
     }
-    .spec-btn {
-      width: 100%;
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .home-tile {
+      position: relative;
+      height: 132px;
       border: none;
       border-radius: 12px;
-      padding: 13px 14px;
-      color: #fff;
+      padding: 12px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 9px;
+      justify-content: center;
+      gap: 10px;
       cursor: pointer;
-      text-align: left;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
     }
-    .spec-btn .meta { flex: 1; min-width: 0; }
-    .spec-btn strong { display: block; font-size: 15px; }
-    .spec-btn span { display: block; font-size: 12px; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .spec-count {
-      background: rgba(255,255,255,0.2);
-      border-radius: 8px;
-      padding: 2px 8px;
-      font-size: 12px;
+    .home-tile:hover { filter: brightness(0.97); }
+    .home-tile-title {
+      font-size: 14px;
       font-weight: 700;
+      line-height: 1.25;
+    }
+    .home-tile-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 8px;
     }
     .list-row {
       background: var(--phone-card);
@@ -512,9 +527,9 @@
           <strong>Accueil &amp; 7 spécialités</strong>
           <span>Chapitres codés par couleur, recherche instantanée et accès récents.</span>
         </div>
-        <div class="feature-item" onclick="go('sommaire')">
-          <strong>Sommaire (en-têtes fixes)</strong>
-          <span>Liste complète groupée par spécialité avec favoris en 1 touche.</span>
+        <div class="feature-item" onclick="go('techniques')">
+          <strong>Techniques (nouvelle rubrique)</strong>
+          <span>Placée juste avant Actualités, prête pour votre table des matières.</span>
         </div>
         <div class="feature-item" onclick="go('protocol', {id:'urg_anaphylaxie'})">
           <strong>Lecteur de protocole</strong>
@@ -522,14 +537,14 @@
         </div>
         <div class="feature-item" onclick="go('index')">
           <strong>Index &amp; Recherche (en tête)</strong>
-          <span>Placé en #1 du menu : recherche sans accents sur 40 médicaments et 70 protocoles sourcés.</span>
+          <span>Placé en #1 du menu : recherche sans accents sur 40 médicaments et 84 protocoles (dont 20 en Urgences).</span>
         </div>
         <div class="feature-item" onclick="go('drug', {id:'vancomycine'})">
           <strong>Fiche médicament &amp; Rein</strong>
           <span>Adulte, pédiatrie, paliers 30–15 / &lt;15 / CVVHD, dialysable et légendes.</span>
         </div>
         <div class="feature-item" onclick="go('calculators', {tab:1})">
-          <strong>3 Calculateurs cliniques</strong>
+          <strong>Medi-Calculs (3 calculateurs)</strong>
           <span>Posologie/IVSE (mL/h), Cockcroft-Gault (µmol/L &amp; mg/dL), Poids idéal &amp; Vt.</span>
         </div>
         <div class="feature-item" onclick="go('news')">
@@ -544,13 +559,13 @@
 
       <h3 style="margin:0 0 10px;font-size:15px;">Fichiers créés dans le workspace Vitalis</h3>
       <div class="file-list">
-        <div class="file-row"><span>app/src/main/assets/vitalis_content.json</span><span class="desc">7 spécialités, 70 protocoles (10/rubrique, sous-chapitres + sources), 40 médicaments</span></div>
+        <div class="file-row"><span>app/src/main/assets/vitalis_content.json</span><span class="desc">7 spécialités, 84 protocoles (20 en Urgences), 40 médicaments, Techniques</span></div>
         <div class="file-row"><span>app/src/main/res/drawable/vitalis_logo.png</span><span class="desc">Logo Vitalis intégré (Accueil + Tiroir)</span></div>
         <div class="file-row"><span>data/VitalisModels.kt &amp; VitalisRepository.kt</span><span class="desc">Modèles JSON + recherche insensible aux accents</span></div>
         <div class="file-row"><span>data/VitalisPreferences.kt</span><span class="desc">Favoris, surlignages, police, historique, actus lues, thème</span></div>
         <div class="file-row"><span>domain/ClinicalCalculators.kt</span><span class="desc">Bolus/IVSE, Cockcroft-Gault, Devine PI/PA/IMC/Vt</span></div>
         <div class="file-row"><span>ui/VitalisViewModel.kt &amp; Navigation.kt</span><span class="desc">Navigation 3 + Drawer + barre inférieure (12 routes)</span></div>
-        <div class="file-row"><span>ui/screens/HomeAndTocScreens.kt</span><span class="desc">Accueil, Sommaire stickyHeader, Chapitre</span></div>
+        <div class="file-row"><span>ui/screens/HomeAndTocScreens.kt</span><span class="desc">Accueil, Chapitre par sous-chapitres</span></div>
         <div class="file-row"><span>ui/screens/ProtocolReaderScreen.kt</span><span class="desc">Lecteur + barre 5 outils (favori, surligner, A−/A+)</span></div>
         <div class="file-row"><span>ui/screens/IndexAndDrugScreens.kt</span><span class="desc">Index filtrable + Fiche médicament / insuffisance rénale</span></div>
         <div class="file-row"><span>ui/screens/CalculatorsScreen.kt</span><span class="desc">Interface 3 onglets de calculs au lit du patient</span></div>
@@ -607,9 +622,20 @@
       warn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
     };
 
+    const TILE_ICONS = {
+      urgences: '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="7" x2="12" y2="17"/><line x1="7" y1="12" x2="17" y2="12"/></svg>',
+      anesthesie: '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="6 12 9 12 11 8 13 16 15 12 18 12"/></svg>',
+      alr: '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/><line x1="15" y1="5" x2="19" y2="9"/><line x1="9" y1="11" x2="13" y2="15"/></svg>',
+      obstetrique: '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><circle cx="12" cy="16" r="5"/></svg>',
+      reanimation: '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><polyline points="6 11 9 11 11 7 13 14 15 11 18 11"/><line x1="8" y1="20" x2="16" y2="20"/></svg>',
+      douleur: '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>',
+      pediatrie: '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="3"/><rect x="7" y="12" width="10" height="8" rx="4"/></svg>',
+      techniques: '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="9" r="4"/><line x1="5" y1="19" x2="12" y2="12"/><line x1="4" y1="18" x2="6" y2="20"/></svg>'
+    };
+
     function go(route, params = {}, push = true) {
       state.drawer = false;
-      if (['home','sommaire','index','calculators','bookmarks','history','news','help','about'].includes(route)) {
+      if (['home','techniques','index','calculators','bookmarks','history','news','help','about'].includes(route)) {
         state.stack = [];
         if (route === 'calculators' && typeof params.tab === 'number') state.calcTab = params.tab;
       } else if (push) {
@@ -658,9 +684,9 @@
     function renderBottomNav() {
       return `
         <div class="bottom-nav">
-          <button class="${state.route==='home'||state.route==='sommaire'?'active':''}" onclick="go('home')">${ICONS.book}<span>Chapitres</span></button>
+          <button class="${state.route==='home'?'active':''}" onclick="go('home')">${ICONS.book}<span>Chapitres</span></button>
           <button class="${state.route==='index'?'active':''}" onclick="go('index')">${ICONS.search}<span>Index</span></button>
-          <button class="${state.route==='calculators'?'active':''}" onclick="go('calculators')">${ICONS.calc}<span>Calculs</span></button>
+          <button class="${state.route==='calculators'?'active':''}" onclick="go('calculators')">${ICONS.calc}<span>Medi-Calculs</span></button>
           <button class="${state.route==='bookmarks'?'active':''}" onclick="go('bookmarks')">${ICONS.starOut}<span>Favoris</span></button>
         </div>`;
     }
@@ -671,10 +697,10 @@
       const items = [
         ['index', 'Index'],
         ['home', 'Accueil'],
-        ['sommaire', 'Sommaire complet'],
         ['bookmarks', 'Mon sommaire', state.bookmarks.size || ''],
-        ['calculators', 'Calculateurs'],
+        ['calculators', 'Medi-Calculs'],
         ['history', 'Historique'],
+        ['techniques', 'Techniques'],
         ['news', 'Actualités', unread || ''],
         null,
         ['help', 'Aide'],
@@ -709,59 +735,66 @@
       let html = '';
       if (state.route === 'home') {
         const recent = state.history.slice(0, 4);
+        const tiles = CATALOG.specialties.map(s => ({
+          id: s.id,
+          title: s.name,
+          color: s.colorHex,
+          ink: '#ffffff',
+          badgeBg: 'rgba(255,255,255,0.2)',
+          count: CATALOG.protocols.filter(p => p.specialtyId === s.id).length,
+          icon: TILE_ICONS[s.id] || ICONS.doc,
+          onclick: `go('chapter',{id:'${s.id}'})`
+        })).concat([{
+          id: 'techniques',
+          title: 'Techniques',
+          color: '#f5da11',
+          ink: '#1e293b',
+          badgeBg: 'rgba(30,41,59,0.14)',
+          count: (CATALOG.techniques || []).length,
+          icon: TILE_ICONS.techniques,
+          onclick: `go('techniques')`
+        }]);
         html = `
           <div class="topbar">
             <button class="icon-btn" onclick="state.drawer=true;render();" aria-label="Menu">${ICONS.menu}</button>
-            <div class="topbar-title"><h1>Vitalis</h1></div>
+            <img src="vitalis-logo.png" alt="Logo Vitalis" style="width:30px;height:30px;border-radius:7px;flex-shrink:0;object-fit:contain;background:#fff;" />
+            <div class="topbar-title"><h1>Vitalis</h1><small>${esc(CATALOG.edition)}</small></div>
             <button class="icon-btn" onclick="go('index')" aria-label="Rechercher">${ICONS.search}</button>
           </div>
           <div class="phone-body">
-            <div style="display:flex;align-items:center;gap:11px;margin-bottom:4px;">
-              <img src="vitalis-logo.png" alt="Logo Vitalis" style="width:40px;height:40px;border-radius:10px;flex-shrink:0;object-fit:contain;background:#fff;border:1px solid var(--phone-border);" />
-              <div>
-                <div style="font-size:18px;font-weight:700;line-height:1.15;">Vitalis</div>
-                <div style="font-size:12px;color:var(--phone-muted);font-weight:600;">${esc(CATALOG.edition)}</div>
-              </div>
-            </div>
-            <button class="search-trigger" onclick="go('index')">${ICONS.search}<span>Article, molécule, marque…</span></button>
+            <button class="search-trigger" style="margin-top:0;" onclick="go('index')">${ICONS.search}<span>Article, molécule, marque…</span></button>
             ${recent.length ? `
               <div style="font-size:12px;font-weight:700;color:var(--phone-muted);margin-bottom:7px;">Consultés récemment</div>
               <div class="chips" style="margin-bottom:14px;">
                 ${recent.map(r => `<button class="chip" onclick="go('${r.kind}',{id:'${r.id}'})">${esc(r.title)}</button>`).join('')}
               </div>` : ''}
-            <div style="font-size:14px;font-weight:700;margin-bottom:9px;">Chapitres par spécialité</div>
-            ${CATALOG.specialties.map(s => {
-              const cnt = CATALOG.protocols.filter(p => p.specialtyId === s.id).length;
-              return `
-                <button class="spec-btn" style="background:${s.colorHex}" onclick="go('chapter',{id:'${s.id}'})">
-                  <div class="meta"><strong>${esc(s.name)}</strong><span>${esc(s.description)}</span></div>
-                  <span class="spec-count">${cnt}</span>
-                  ${ICONS.chev}
-                </button>`;
-            }).join('')}
+            <div class="tile-grid">
+              ${tiles.map(t => `
+                <button class="home-tile" style="background:${t.color};color:${t.ink};" onclick="${t.onclick}">
+                  ${t.count > 0 ? `<span class="home-tile-badge" style="background:${t.badgeBg};color:${t.ink};">${t.count}</span>` : ''}
+                  ${t.icon}
+                  <span class="home-tile-title">${esc(t.title)}</span>
+                </button>`).join('')}
+            </div>
           </div>
           ${renderBottomNav()}`;
-      } else if (state.route === 'sommaire') {
+      } else if (state.route === 'techniques') {
+        const list = CATALOG.techniques || [];
         html = `
-          <div class="topbar">
+          <div class="topbar" style="background:#f5da11;color:#1e293b;">
             <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
-            <div class="topbar-title"><h1>Sommaire</h1></div>
-            <button class="icon-btn" onclick="go('index')">${ICONS.search}</button>
+            <div class="topbar-title"><h1>Techniques</h1></div>
           </div>
           <div class="phone-body flush">
-            ${CATALOG.specialties.map(s => `
-              <div class="sticky-hdr" style="background:${s.colorHex}">${esc(s.name)}</div>
-              ${CATALOG.protocols.filter(p => p.specialtyId === s.id).map(p => `
-                <div class="list-row" onclick="go('protocol',{id:'${p.id}'})">
-                  <div class="meta"><strong>${esc(p.title)}</strong><small>${esc(p.subtitle)}</small></div>
-                  <button class="icon-btn" style="color:${state.bookmarks.has(p.id)?'#d97706':'var(--phone-muted)'}" onclick="toggleBookmark('${p.id}',event)">
-                    ${state.bookmarks.has(p.id)?ICONS.star:ICONS.starOut}
-                  </button>
-                </div>
-              `).join('')}
-            `).join('')}
-          </div>
-          ${renderBottomNav()}`;
+            ${list.length ? list.map(t => `
+              <div class="list-row" onclick="go('protocol',{id:'${t.id}'})">
+                <div class="meta"><strong>${esc(t.title)}</strong><small>${esc(t.subtitle)}</small></div>
+              </div>`).join('') : `
+              <div style="padding:48px 24px;text-align:center;color:var(--phone-muted);">
+                <div style="font-size:15px;font-weight:700;color:var(--phone-fg);margin-bottom:8px;">Rubrique Techniques prête</div>
+                <div style="font-size:13px;line-height:1.5;">En attente de votre table des matières des gestes et techniques d’anesthésie-réanimation.</div>
+              </div>`}
+          </div>`;
       } else if (state.route === 'chapter') {
         const s = specById(state.params.id) || CATALOG.specialties[0];
         const protos = CATALOG.protocols.filter(p => p.specialtyId === s.id);
@@ -1007,7 +1040,7 @@
         html = `
           <div class="topbar">
             <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
-            <div class="topbar-title"><h1>Calculateurs cliniques</h1></div>
+            <div class="topbar-title"><h1>Medi-Calculs</h1></div>
           </div>
           <div class="tab-bar">
             <button class="${state.calcTab===0?'active':''}" onclick="state.calcTab=0;render();">Posologie</button>

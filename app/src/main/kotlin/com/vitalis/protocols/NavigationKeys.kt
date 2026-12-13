@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object HomeKey : NavKey
 
-@Serializable data object SommaireKey : NavKey
+@Serializable data object TechniquesKey : NavKey
 
 @Serializable data class ChapterDetailKey(val specialtyId: String) : NavKey
 

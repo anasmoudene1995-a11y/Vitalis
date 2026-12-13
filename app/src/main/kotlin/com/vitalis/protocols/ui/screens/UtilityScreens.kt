@@ -55,6 +55,8 @@ import com.vitalis.protocols.data.Specialty
 import com.vitalis.protocols.data.ThemeMode
 import com.vitalis.protocols.ui.theme.CyanAccent
 import com.vitalis.protocols.ui.theme.NavyPrimary
+import com.vitalis.protocols.ui.theme.TechniquesOnYellow
+import com.vitalis.protocols.ui.theme.TechniquesYellow
 import com.vitalis.protocols.ui.theme.parseHexColor
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -78,9 +80,9 @@ fun BookmarksScreen(
         },
         colors =
           TopAppBarDefaults.topAppBarColors(
-            containerColor = NavyPrimary,
-            titleContentColor = Color.White,
-            navigationIconContentColor = Color.White,
+            containerColor = TechniquesYellow,
+            titleContentColor = TechniquesOnYellow,
+            navigationIconContentColor = TechniquesOnYellow,
           ),
       )
     },
@@ -218,9 +220,9 @@ fun NewsScreen(
         },
         colors =
           TopAppBarDefaults.topAppBarColors(
-            containerColor = NavyPrimary,
-            titleContentColor = Color.White,
-            navigationIconContentColor = Color.White,
+            containerColor = TechniquesYellow,
+            titleContentColor = TechniquesOnYellow,
+            navigationIconContentColor = TechniquesOnYellow,
           ),
       )
     }
@@ -293,9 +295,9 @@ fun HelpScreen(
         },
         colors =
           TopAppBarDefaults.topAppBarColors(
-            containerColor = NavyPrimary,
-            titleContentColor = Color.White,
-            navigationIconContentColor = Color.White,
+            containerColor = TechniquesYellow,
+            titleContentColor = TechniquesOnYellow,
+            navigationIconContentColor = TechniquesOnYellow,
           ),
       )
     }
@@ -353,9 +355,9 @@ fun AboutScreen(
         },
         colors =
           TopAppBarDefaults.topAppBarColors(
-            containerColor = NavyPrimary,
-            titleContentColor = Color.White,
-            navigationIconContentColor = Color.White,
+            containerColor = TechniquesYellow,
+            titleContentColor = TechniquesOnYellow,
+            navigationIconContentColor = TechniquesOnYellow,
           ),
       )
     }
@@ -425,6 +427,54 @@ fun AboutScreen(
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
           }
+        }
+      }
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TechniquesScreen(
+  techniques: List<Protocol>,
+  onOpenDrawer: () -> Unit,
+  onOpenProtocol: (String) -> Unit,
+) {
+  Scaffold(
+    topBar = {
+      TopAppBar(
+        title = { Text("Techniques", fontWeight = FontWeight.SemiBold) },
+        navigationIcon = {
+          IconButton(onClick = onOpenDrawer) {
+            Icon(Icons.Rounded.Menu, contentDescription = "Ouvrir le menu")
+          }
+        },
+        colors =
+          TopAppBarDefaults.topAppBarColors(
+            containerColor = TechniquesYellow,
+            titleContentColor = TechniquesOnYellow,
+            navigationIconContentColor = TechniquesOnYellow,
+          ),
+      )
+    }
+  ) { innerPadding ->
+    if (techniques.isEmpty()) {
+      EmptyStateBox(
+        title = "Rubrique Techniques prête",
+        subtitle = "En attente de votre table des matières des gestes et techniques d’anesthésie-réanimation.",
+        modifier = Modifier.fillMaxSize().padding(innerPadding),
+      )
+    } else {
+      LazyColumn(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+        items(techniques, key = { it.id }) { item ->
+          ProtocolListRow(
+            protocol = item,
+            isBookmarked = false,
+            onClick = { onOpenProtocol(item.id) },
+            onToggleBookmark = {},
+            tagText = item.updatedTag,
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
       }
     }

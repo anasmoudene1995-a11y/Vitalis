@@ -12,24 +12,27 @@ import androidx.compose.material.icons.rounded.PregnantWoman
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 
-// Brand & Chrome — Clinical Deep Navy + Crisp Off-White surfaces
-val NavyDeep = Color(0xFF0B192E)
-val NavyPrimary = Color(0xFF0F2443)
-val NavySurface = Color(0xFF152C4E)
-val NavyBorder = Color(0xFF233E66)
-val CyanAccent = Color(0xFF0E86B4)
+// Brand & Chrome — SRLF-inspired Vibrant Azure + Uniform White Canvas
+val NavyDeep = Color(0xFF0865B5)
+val NavyPrimary = Color(0xFF0984E2)
+val NavySurface = Color(0xFF0B7AD6)
+val NavyBorder = Color(0xFF2A8AE0)
+val CyanAccent = Color(0xFF0984E2)
 val CyanBright = Color(0xFF38BDF8)
 
+val TechniquesYellow = Color(0xFFF5DA11)
+val TechniquesOnYellow = Color(0xFF1E293B)
+
 // Light mode surfaces (high contrast for bright clinical rooms)
-val LightBackground = Color(0xFFF5F7FA)
+val LightBackground = Color(0xFFFFFFFF)
 val LightSurface = Color(0xFFFFFFFF)
-val LightSurfaceVariant = Color(0xFFE9EEF5)
+val LightSurfaceVariant = Color(0xFFF3F6FA)
 val LightOnSurface = Color(0xFF0F172A)
 val LightOnSurfaceMuted = Color(0xFF475569)
 val LightOutline = Color(0xFFD5DDE8)
 
 // Dark mode surfaces (low-glare deep navy for night shifts)
-val DarkBackground = Color(0xFF0A1424)
+val DarkBackground = Color(0xFF0E1726)
 val DarkSurface = Color(0xFF112038)
 val DarkSurfaceVariant = Color(0xFF1A2D4C)
 val DarkOnSurface = Color(0xFFF1F5F9)

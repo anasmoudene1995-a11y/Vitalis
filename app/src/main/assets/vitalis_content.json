@@ -6,7 +6,7 @@
       "id": "urgences",
       "name": "Urgences",
       "shortName": "Urgences",
-      "colorHex": "#B91C1C",
+      "colorHex": "#F34A6B",
       "icon": "emergency",
       "description": "Situations critiques immédiates et algorithmes d’urgence vitale"
     },
@@ -14,7 +14,7 @@
       "id": "anesthesie",
       "name": "Anesthésie",
       "shortName": "Anesthésie",
-      "colorHex": "#0F766E",
+      "colorHex": "#129FCA",
       "icon": "airway",
       "description": "Induction, gestion des voies aériennes et entretien péri-opératoire"
     },
@@ -22,7 +22,7 @@
       "id": "alr",
       "name": "Anesthésie locorégionale",
       "shortName": "ALR",
-      "colorHex": "#6B2D5C",
+      "colorHex": "#B15594",
       "icon": "nerve",
       "description": "Blocs périphériques, rachianesthésie et sécurité des anesthésiques locaux"
     },
@@ -30,7 +30,7 @@
       "id": "obstetrique",
       "name": "Obstétrique",
       "shortName": "Obstétrique",
-      "colorHex": "#881D5B",
+      "colorHex": "#E28921",
       "icon": "obstetrics",
       "description": "Analgésie obstétricale, hémorragie du post-partum et pré-éclampsie"
     },
@@ -38,7 +38,7 @@
       "id": "reanimation",
       "name": "Réanimation urgences",
       "shortName": "Réanimation",
-      "colorHex": "#9D246D",
+      "colorHex": "#22B87A",
       "icon": "icu",
       "description": "Sepsis, ventilation protectrice et support hémodynamique"
     },
@@ -46,7 +46,7 @@
       "id": "douleur",
       "name": "Douleur",
       "shortName": "Douleur",
-      "colorHex": "#C83244",
+      "colorHex": "#6C63D9",
       "icon": "pain",
       "description": "Analgésie multimodale, PCA et titration morphinique"
     },
@@ -54,16 +54,379 @@
       "id": "pediatrie",
       "name": "Pédiatrie",
       "shortName": "Pédiatrie",
-      "colorHex": "#BE185D",
+      "colorHex": "#EC6B56",
       "icon": "pediatrics",
       "description": "Repères pondéraux, induction et urgences respiratoires de l’enfant"
     }
   ],
   "protocols": [
     {
+      "id": "urg_gestion_crise",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Gestion d’une situation de crise chez l’adulte/enfant",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_gestion_crise_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_gestion_crise_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_acr_adulte",
+      "specialtyId": "urgences",
+      "title": "Arrêt cardiaque chez l’adulte",
+      "subtitle": "RCP de haute qualité, défibrillation précoce, adrénaline et causes réversibles (4H / 4T)",
+      "updatedTag": "ERC 2025",
+      "keywords": [
+        "rcp",
+        "massage",
+        "defibrillation",
+        "fv",
+        "tv",
+        "asystolie",
+        "adrenaline",
+        "amiodarone"
+      ],
+      "alerts": [
+        "Compressions thoraciques immédiates (100–120/min, 5–6 cm, relaxation complète) en minimisant les interruptions (< 5 s).",
+        "Rythme choquable (FV / TV sans pouls) : choc immédiat puis reprise RCP 2 min ; adrénaline 1 mg + amiodarone 300 mg après le 3e choc."
+      ],
+      "sections": [
+        {
+          "id": "acr_s1",
+          "heading": "Conduite réanimatoire (cycles de 2 min)",
+          "blocks": [
+            {
+              "id": "acr_b1",
+              "text": "Rythme non choquable (asystolie / dissociation électromécanique) : adrénaline 1 mg IV dès que la voie veineuse ou intra-osseuse est disponible, puis toutes les 3–5 min."
+            },
+            {
+              "id": "acr_b2",
+              "text": "Ventilation contrôlée en FiO₂ 100 % (10 insufflations/min une fois intubé, éviter l’hyperventilation) et monitorage continu de l’EtCO₂ (qualité RCP + signe précoce de RACS)."
+            },
+            {
+              "id": "acr_b3",
+              "text": "Rechercher et traiter les 4H (Hypoxie, Hypovolémie, Hypo/Hyperkaliémie, Hypothermie) et les 4T (Pneumothorax sous tension, Tamponnade, Toxiques, Thrombose coronaire/pulmonaire)."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [
+        {
+          "drug": "Adrénaline",
+          "dose": "1 mg",
+          "route": "IV / IO",
+          "notes": "Toutes les 3–5 min"
+        },
+        {
+          "drug": "Amiodarone (FV/TV réfractaire)",
+          "dose": "300 mg puis 150 mg",
+          "route": "IV / IO",
+          "notes": "Après 3e puis 5e choc"
+        }
+      ],
+      "linkedDrugIds": [
+        "adrenaline",
+        "noradrenaline"
+      ],
+      "subchapter": "Urgences",
+      "sources": [
+        "ERC / ESICM Guidelines 2025 — Advanced Life Support (ALS) & Post-Resuscitation Care",
+        "SFAR / SRLF — Arrêt cardiaque"
+      ]
+    },
+    {
+      "id": "urg_acr_femme_enceinte",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Arrêt cardiaque chez la femme enceinte",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_acr_femme_enceinte_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_acr_femme_enceinte_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_acr_enfant",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Arrêt cardiaque chez l’enfant",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_acr_enfant_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_acr_enfant_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_bradycardie_instable",
+      "specialtyId": "urgences",
+      "title": "Bradycardie au bloc opératoire",
+      "subtitle": "Signes de mauvaise tolérance, atropine, isoprénaline et entraînement électrosystolique",
+      "updatedTag": "ERC 2025",
+      "keywords": [
+        "atropine",
+        "bav",
+        "isoprenaline",
+        "ees",
+        "syncope",
+        "choc"
+      ],
+      "alerts": [
+        "Devant une bradycardie mal tolérée (hypotension, choc, syncope, ischémie, insuffisance cardiaque) : atropine 0,5 mg IV immédiate (max 3 mg)."
+      ],
+      "sections": [
+        {
+          "id": "brady_s1",
+          "heading": "Gradation thérapeutique",
+          "blocks": [
+            {
+              "id": "brady_b1",
+              "text": "Corriger d’abord une hypoxie, un réflexe vagal chirurgical (traction péritonéale, pneumopéritoine) ou une hyperkaliémie."
+            },
+            {
+              "id": "brady_b2",
+              "text": "Atropine 0,5 mg IV à répéter toutes les 3–5 min jusqu’à 3 mg (peu efficace sur BAV III infra-hissien ou cœur transplanté)."
+            },
+            {
+              "id": "brady_b3",
+              "text": "En cas d’échec : entraînement électrosystolique externe (patchs) avec analgo-sédation, ou perfusion d’adrénaline (2–10 µg/min) / isoprénaline."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [
+        {
+          "drug": "Atropine",
+          "dose": "0,5 mg",
+          "route": "IV bolus",
+          "notes": "Max 3 mg cumulés"
+        },
+        {
+          "drug": "Adrénaline (2e ligne)",
+          "dose": "2–10 µg/min",
+          "route": "IVSE",
+          "notes": "En attente d’entraînement"
+        }
+      ],
+      "linkedDrugIds": [
+        "adrenaline"
+      ],
+      "subchapter": "Urgences",
+      "sources": [
+        "ERC Guidelines 2025 — Péri-arrêt & bradycardies",
+        "ESC Guidelines on Cardiac Pacing"
+      ]
+    },
+    {
+      "id": "urg_tachycardie_bloc",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Tachycardie au bloc opératoire",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_tachycardie_bloc_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_tachycardie_bloc_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_hypotension_perop",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Hypotension artérielle peropératoire",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_hypotension_perop_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_hypotension_perop_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_embolie_pulmonaire",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Embolie pulmonaire grave chez l’adulte",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_embolie_pulmonaire_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_embolie_pulmonaire_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_hemorragie_massive",
+      "specialtyId": "urgences",
+      "title": "Choc hémorragique post traumatique chez l’adulte/enfant",
+      "subtitle": "Contrôle du saignement, ratio CGR/PFC/plaquettes, calcium et acide tranexamique",
+      "updatedTag": "SFAR / ESAIC",
+      "keywords": [
+        "transfusion",
+        "cgr",
+        "pfc",
+        "fibrinogene",
+        "calcium",
+        "exacyl",
+        "trauma",
+        "hypothermie"
+      ],
+      "alerts": [
+        "Lutter contre la triade létale : hypothermie, acidose, coagulopathie. Administrer l’acide tranexamique 1 g IV dès que possible (< 3 h).",
+        "Objectif PAS 80–90 mmHg avant hémostase (sauf traumatisme crânien grave : PAM ≥ 80 mmHg)."
+      ],
+      "sections": [
+        {
+          "id": "hem_s1",
+          "heading": "Stratégie transfusionnelle & hémostase",
+          "blocks": [
+            {
+              "id": "hem_b1",
+              "text": "Activer le protocole de transfusion massive : ratio précoce CGR / PFC entre 1:1 et 2:1, plaquettes précoces, réchauffement actif des produits."
+            },
+            {
+              "id": "hem_b2",
+              "text": "Prévenir l’hypocalcémie induite par le citrate : chlorure ou gluconate de calcium IV pour maintenir Ca²⁺ ionisé > 1,1 mmol/L."
+            },
+            {
+              "id": "hem_b3",
+              "text": "Cibles biologiques : Hb 7–9 g/dL, fibrinogène > 1,5–2 g/L (concentrés de fibrinogène 25–50 mg/kg), plaquettes > 50 G/L (> 100 G/L si TC grave)."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [
+        {
+          "drug": "Acide tranexamique",
+          "dose": "1 g sur 10 min",
+          "route": "IV",
+          "notes": "Puis 1 g sur 8 h si trauma"
+        },
+        {
+          "drug": "Fibrinogène",
+          "dose": "3 g (25–50 mg/kg)",
+          "route": "IV",
+          "notes": "Cible > 1,5–2 g/L"
+        }
+      ],
+      "linkedDrugIds": [
+        "acide_tranexamique",
+        "noradrenaline"
+      ],
+      "subchapter": "Urgences",
+      "sources": [
+        "SFAR — RFE Choc hémorragique & traumatisé sévère",
+        "ESAIC — Severe Perioperative Bleeding Guidelines (2023)"
+      ]
+    },
+    {
+      "id": "urg_hemorragie_perpostop",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Choc hémorragique per/postopératoire chez l’adulte/enfant",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_hemorragie_perpostop_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_hemorragie_perpostop_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
       "id": "urg_anaphylaxie",
       "specialtyId": "urgences",
-      "title": "Anaphylaxie péri-opératoire",
+      "title": "Choc anaphylactique chez l’adulte",
       "subtitle": "Reconnaissance par grades, adrénaline titrée et remplissage vasculaire",
       "updatedTag": "SFAR / SFA",
       "keywords": [
@@ -141,16 +504,236 @@
         "adrenaline",
         "ketamine"
       ],
-      "subchapter": "Urgences allergiques & choc",
+      "subchapter": "Urgences",
       "sources": [
         "SFAR / SFA — RFE Prise en charge de l’anaphylaxie périopératoire",
         "ESAIC Perioperative Anaphylaxis Guidance"
       ]
     },
     {
+      "id": "urg_anaphylaxie_enfant",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Choc anaphylactique chez l’enfant",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_anaphylaxie_enfant_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_anaphylaxie_enfant_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_bronchospasme",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Bronchospasme chez l’adulte",
+      "subtitle": "Approfondissement anesthésique, salbutamol, ventilation à temps expiratoire long et adrénaline",
+      "updatedTag": "SFAR",
+      "sources": [
+        "SFAR — Fiche Urgence Bronchospasme per-opératoire",
+        "GINA — Severe Asthma Exacerbation"
+      ],
+      "keywords": [
+        "asthme",
+        "bpco",
+        "salbutamol",
+        "ketamine",
+        "sevoflurane",
+        "magnesium",
+        "auto-pep"
+      ],
+      "alerts": [
+        "Éliminer immédiatement une cause mécanique (sonde coudée, intubation sélective, bouchon, pneumothorax) et évoquer une anaphylaxie si hypotension associée."
+      ],
+      "sections": [
+        {
+          "id": "br_s1",
+          "heading": "Actions immédiates & ventilation",
+          "blocks": [
+            {
+              "id": "br_b1",
+              "text": "Passer en FiO₂ 100 %, approfondir l’anesthésie (sévoflurane bronchodilatateur ou propofol/kétamine IV) et vérifier la perméabilité de la sonde."
+            },
+            {
+              "id": "br_b2",
+              "text": "Ventilation protectrice anti-hyperinflation dynamique : FR basse (8–10/min), rapport I:E allongé (1:3–1:4), PEP faible/nulle, hypercapnie permissive."
+            },
+            {
+              "id": "br_b3",
+              "text": "Bronchodilatateurs : salbutamol (inhalé via chambre/nébuliseur ou IVSE si forme grave), sulfate de magnésium 2 g IV sur 20 min, kétamine IV, voire adrénaline titrée si bronchospasme réfractaire."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [
+        {
+          "drug": "Salbutamol (inhalé / nébulisé)",
+          "dose": "4–8 bouffées / 5 mg",
+          "route": "Inhalé circuit",
+          "notes": "Renouvelable"
+        },
+        {
+          "drug": "Sulfate de magnésium",
+          "dose": "2 g",
+          "route": "IV sur 20 min",
+          "notes": "Si bronchospasme résistant"
+        },
+        {
+          "drug": "Adrénaline (réfractaire)",
+          "dose": "10–20 µg bolus",
+          "route": "IV titré",
+          "notes": "Penser anaphylaxie"
+        }
+      ],
+      "linkedDrugIds": [
+        "adrenaline",
+        "ketamine",
+        "salbutamol",
+        "sulfate_magnesium"
+      ]
+    },
+    {
+      "id": "urg_bronchospasme_enfant",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Bronchospasme chez l’enfant",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_bronchospasme_enfant_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_bronchospasme_enfant_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_laryngospasme_enfant",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Laryngospasme chez l’enfant",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_laryngospasme_enfant_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_laryngospasme_enfant_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_intubation_difficile_adulte",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Intubation difficile non prévue chez l’adulte",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_intubation_difficile_adulte_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_intubation_difficile_adulte_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_intubation_difficile_enfant",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Intubation difficile chez l’enfant",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_intubation_difficile_enfant_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_intubation_difficile_enfant_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
+      "id": "urg_last",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Intoxication aux anesthésiques locaux chez l’adulte/enfant",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_last_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_last_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
+    },
+    {
       "id": "urg_hyperthermie_maligne",
       "specialtyId": "urgences",
-      "title": "Hyperthermie maligne",
+      "title": "Hyperthermie maligne chez l’adulte/enfant",
       "subtitle": "Arrêt des halogénés, hyperventilation et dantrolène IV",
       "updatedTag": "SFAR / EMHG",
       "keywords": [
@@ -220,11 +803,36 @@
       "linkedDrugIds": [
         "propofol"
       ],
-      "subchapter": "Urgences métaboliques & anesthésiques",
+      "subchapter": "Urgences",
       "sources": [
         "EMHG (European Malignant Hyperthermia Group) Guidelines",
         "SFAR — Fiche Urgence Hyperthermie Maligne"
       ]
+    },
+    {
+      "id": "urg_feu_bloc",
+      "specialtyId": "urgences",
+      "subchapter": "Urgences",
+      "title": "Feu au bloc opératoire",
+      "subtitle": "Fiche à rédiger ensemble (sources open-source)",
+      "updatedTag": "À rédiger",
+      "sources": [],
+      "keywords": [],
+      "alerts": [],
+      "sections": [
+        {
+          "id": "urg_feu_bloc_s1",
+          "heading": "En cours de rédaction",
+          "blocks": [
+            {
+              "id": "urg_feu_bloc_b1",
+              "text": "Fiche prête à être rédigée à partir des recommandations officielles open-source."
+            }
+          ]
+        }
+      ],
+      "dosageTable": [],
+      "linkedDrugIds": []
     },
     {
       "id": "anesth_isr",
@@ -1017,196 +1625,8 @@
       ]
     },
     {
-      "id": "urg_acr_adulte",
-      "specialtyId": "urgences",
-      "title": "Arrêt cardio-respiratoire (ACR) de l’adulte",
-      "subtitle": "RCP de haute qualité, défibrillation précoce, adrénaline et causes réversibles (4H / 4T)",
-      "updatedTag": "ERC 2025",
-      "keywords": [
-        "rcp",
-        "massage",
-        "defibrillation",
-        "fv",
-        "tv",
-        "asystolie",
-        "adrenaline",
-        "amiodarone"
-      ],
-      "alerts": [
-        "Compressions thoraciques immédiates (100–120/min, 5–6 cm, relaxation complète) en minimisant les interruptions (< 5 s).",
-        "Rythme choquable (FV / TV sans pouls) : choc immédiat puis reprise RCP 2 min ; adrénaline 1 mg + amiodarone 300 mg après le 3e choc."
-      ],
-      "sections": [
-        {
-          "id": "acr_s1",
-          "heading": "Conduite réanimatoire (cycles de 2 min)",
-          "blocks": [
-            {
-              "id": "acr_b1",
-              "text": "Rythme non choquable (asystolie / dissociation électromécanique) : adrénaline 1 mg IV dès que la voie veineuse ou intra-osseuse est disponible, puis toutes les 3–5 min."
-            },
-            {
-              "id": "acr_b2",
-              "text": "Ventilation contrôlée en FiO₂ 100 % (10 insufflations/min une fois intubé, éviter l’hyperventilation) et monitorage continu de l’EtCO₂ (qualité RCP + signe précoce de RACS)."
-            },
-            {
-              "id": "acr_b3",
-              "text": "Rechercher et traiter les 4H (Hypoxie, Hypovolémie, Hypo/Hyperkaliémie, Hypothermie) et les 4T (Pneumothorax sous tension, Tamponnade, Toxiques, Thrombose coronaire/pulmonaire)."
-            }
-          ]
-        }
-      ],
-      "dosageTable": [
-        {
-          "drug": "Adrénaline",
-          "dose": "1 mg",
-          "route": "IV / IO",
-          "notes": "Toutes les 3–5 min"
-        },
-        {
-          "drug": "Amiodarone (FV/TV réfractaire)",
-          "dose": "300 mg puis 150 mg",
-          "route": "IV / IO",
-          "notes": "Après 3e puis 5e choc"
-        }
-      ],
-      "linkedDrugIds": [
-        "adrenaline",
-        "noradrenaline"
-      ],
-      "subchapter": "Arrêt cardiaque & rythme",
-      "sources": [
-        "ERC / ESICM Guidelines 2025 — Advanced Life Support (ALS) & Post-Resuscitation Care",
-        "SFAR / SRLF — Arrêt cardiaque"
-      ]
-    },
-    {
-      "id": "urg_bradycardie_instable",
-      "specialtyId": "urgences",
-      "title": "Bradycardie sévère & troubles conductifs",
-      "subtitle": "Signes de mauvaise tolérance, atropine, isoprénaline et entraînement électrosystolique",
-      "updatedTag": "ERC 2025",
-      "keywords": [
-        "atropine",
-        "bav",
-        "isoprenaline",
-        "ees",
-        "syncope",
-        "choc"
-      ],
-      "alerts": [
-        "Devant une bradycardie mal tolérée (hypotension, choc, syncope, ischémie, insuffisance cardiaque) : atropine 0,5 mg IV immédiate (max 3 mg)."
-      ],
-      "sections": [
-        {
-          "id": "brady_s1",
-          "heading": "Gradation thérapeutique",
-          "blocks": [
-            {
-              "id": "brady_b1",
-              "text": "Corriger d’abord une hypoxie, un réflexe vagal chirurgical (traction péritonéale, pneumopéritoine) ou une hyperkaliémie."
-            },
-            {
-              "id": "brady_b2",
-              "text": "Atropine 0,5 mg IV à répéter toutes les 3–5 min jusqu’à 3 mg (peu efficace sur BAV III infra-hissien ou cœur transplanté)."
-            },
-            {
-              "id": "brady_b3",
-              "text": "En cas d’échec : entraînement électrosystolique externe (patchs) avec analgo-sédation, ou perfusion d’adrénaline (2–10 µg/min) / isoprénaline."
-            }
-          ]
-        }
-      ],
-      "dosageTable": [
-        {
-          "drug": "Atropine",
-          "dose": "0,5 mg",
-          "route": "IV bolus",
-          "notes": "Max 3 mg cumulés"
-        },
-        {
-          "drug": "Adrénaline (2e ligne)",
-          "dose": "2–10 µg/min",
-          "route": "IVSE",
-          "notes": "En attente d’entraînement"
-        }
-      ],
-      "linkedDrugIds": [
-        "adrenaline"
-      ],
-      "subchapter": "Arrêt cardiaque & rythme",
-      "sources": [
-        "ERC Guidelines 2025 — Péri-arrêt & bradycardies",
-        "ESC Guidelines on Cardiac Pacing"
-      ]
-    },
-    {
-      "id": "urg_hemorragie_massive",
-      "specialtyId": "urgences",
-      "title": "Choc hémorragique & transfusion massive",
-      "subtitle": "Contrôle du saignement, ratio CGR/PFC/plaquettes, calcium et acide tranexamique",
-      "updatedTag": "SFAR / ESAIC",
-      "keywords": [
-        "transfusion",
-        "cgr",
-        "pfc",
-        "fibrinogene",
-        "calcium",
-        "exacyl",
-        "trauma",
-        "hypothermie"
-      ],
-      "alerts": [
-        "Lutter contre la triade létale : hypothermie, acidose, coagulopathie. Administrer l’acide tranexamique 1 g IV dès que possible (< 3 h).",
-        "Objectif PAS 80–90 mmHg avant hémostase (sauf traumatisme crânien grave : PAM ≥ 80 mmHg)."
-      ],
-      "sections": [
-        {
-          "id": "hem_s1",
-          "heading": "Stratégie transfusionnelle & hémostase",
-          "blocks": [
-            {
-              "id": "hem_b1",
-              "text": "Activer le protocole de transfusion massive : ratio précoce CGR / PFC entre 1:1 et 2:1, plaquettes précoces, réchauffement actif des produits."
-            },
-            {
-              "id": "hem_b2",
-              "text": "Prévenir l’hypocalcémie induite par le citrate : chlorure ou gluconate de calcium IV pour maintenir Ca²⁺ ionisé > 1,1 mmol/L."
-            },
-            {
-              "id": "hem_b3",
-              "text": "Cibles biologiques : Hb 7–9 g/dL, fibrinogène > 1,5–2 g/L (concentrés de fibrinogène 25–50 mg/kg), plaquettes > 50 G/L (> 100 G/L si TC grave)."
-            }
-          ]
-        }
-      ],
-      "dosageTable": [
-        {
-          "drug": "Acide tranexamique",
-          "dose": "1 g sur 10 min",
-          "route": "IV",
-          "notes": "Puis 1 g sur 8 h si trauma"
-        },
-        {
-          "drug": "Fibrinogène",
-          "dose": "3 g (25–50 mg/kg)",
-          "route": "IV",
-          "notes": "Cible > 1,5–2 g/L"
-        }
-      ],
-      "linkedDrugIds": [
-        "acide_tranexamique",
-        "noradrenaline"
-      ],
-      "subchapter": "Hémorragie & hémostase",
-      "sources": [
-        "SFAR — RFE Choc hémorragique & traumatisé sévère",
-        "ESAIC — Severe Perioperative Bleeding Guidelines (2023)"
-      ]
-    },
-    {
       "id": "urg_embolie_gazeuse",
-      "specialtyId": "urgences",
+      "specialtyId": "reanimation",
       "title": "Embolie gazeuse veineuse per-opératoire",
       "subtitle": "Chute brutale de l’EtCO₂, inondation du champ opératoire et support hémodynamique",
       "updatedTag": "SFAR",
@@ -1253,7 +1673,7 @@
         "noradrenaline",
         "adrenaline"
       ],
-      "subchapter": "Urgences respiratoires & emboliques",
+      "subchapter": "Autres urgences réanimatoires",
       "sources": [
         "SFAR — Fiche Urgence Embolie gazeuse per-opératoire"
       ]
@@ -2701,79 +3121,9 @@
       ]
     },
     {
-      "id": "urg_bronchospasme",
-      "specialtyId": "urgences",
-      "subchapter": "Urgences respiratoires & emboliques",
-      "title": "Bronchospasme sévère per-opératoire",
-      "subtitle": "Approfondissement anesthésique, salbutamol, ventilation à temps expiratoire long et adrénaline",
-      "updatedTag": "SFAR",
-      "sources": [
-        "SFAR — Fiche Urgence Bronchospasme per-opératoire",
-        "GINA — Severe Asthma Exacerbation"
-      ],
-      "keywords": [
-        "asthme",
-        "bpco",
-        "salbutamol",
-        "ketamine",
-        "sevoflurane",
-        "magnesium",
-        "auto-pep"
-      ],
-      "alerts": [
-        "Éliminer immédiatement une cause mécanique (sonde coudée, intubation sélective, bouchon, pneumothorax) et évoquer une anaphylaxie si hypotension associée."
-      ],
-      "sections": [
-        {
-          "id": "br_s1",
-          "heading": "Actions immédiates & ventilation",
-          "blocks": [
-            {
-              "id": "br_b1",
-              "text": "Passer en FiO₂ 100 %, approfondir l’anesthésie (sévoflurane bronchodilatateur ou propofol/kétamine IV) et vérifier la perméabilité de la sonde."
-            },
-            {
-              "id": "br_b2",
-              "text": "Ventilation protectrice anti-hyperinflation dynamique : FR basse (8–10/min), rapport I:E allongé (1:3–1:4), PEP faible/nulle, hypercapnie permissive."
-            },
-            {
-              "id": "br_b3",
-              "text": "Bronchodilatateurs : salbutamol (inhalé via chambre/nébuliseur ou IVSE si forme grave), sulfate de magnésium 2 g IV sur 20 min, kétamine IV, voire adrénaline titrée si bronchospasme réfractaire."
-            }
-          ]
-        }
-      ],
-      "dosageTable": [
-        {
-          "drug": "Salbutamol (inhalé / nébulisé)",
-          "dose": "4–8 bouffées / 5 mg",
-          "route": "Inhalé circuit",
-          "notes": "Renouvelable"
-        },
-        {
-          "drug": "Sulfate de magnésium",
-          "dose": "2 g",
-          "route": "IV sur 20 min",
-          "notes": "Si bronchospasme résistant"
-        },
-        {
-          "drug": "Adrénaline (réfractaire)",
-          "dose": "10–20 µg bolus",
-          "route": "IV titré",
-          "notes": "Penser anaphylaxie"
-        }
-      ],
-      "linkedDrugIds": [
-        "adrenaline",
-        "ketamine",
-        "salbutamol",
-        "sulfate_magnesium"
-      ]
-    },
-    {
       "id": "urg_pneumothorax_tension",
-      "specialtyId": "urgences",
-      "subchapter": "Urgences respiratoires & emboliques",
+      "specialtyId": "reanimation",
+      "subchapter": "Autres urgences réanimatoires",
       "title": "Pneumothorax suffocant (sous tension)",
       "subtitle": "Reconnaissance clinique/échographique, exsufflation immédiate et drainage thoracique",
       "updatedTag": "ERC 2025 / SFAR",
@@ -2832,8 +3182,8 @@
     },
     {
       "id": "urg_intox_opioides_bzd",
-      "specialtyId": "urgences",
-      "subchapter": "Toxicologie & antidotes",
+      "specialtyId": "reanimation",
+      "subchapter": "Autres urgences réanimatoires",
       "title": "Surdosage opioïdes / benzodiazépines (Antidotes)",
       "subtitle": "Ventilation prioritaire, titration de naloxone et indications prudentes du flumazénil",
       "updatedTag": "SRLF / SFAR",
@@ -2892,8 +3242,8 @@
     },
     {
       "id": "urg_hypertension_maligne",
-      "specialtyId": "urgences",
-      "subchapter": "Urgences cardiovasculaires",
+      "specialtyId": "reanimation",
+      "subchapter": "Autres urgences réanimatoires",
       "title": "Urgence hypertensive & dissection / OAP",
       "subtitle": "Cibles tensionnelles par atteinte d’organe, nicardipine, urapidil et labétalol IV",
       "updatedTag": "ESC 2024 / SFHTA",
@@ -5616,5 +5966,6 @@
       "title": "Personnaliser vos protocoles",
       "body": "Les données hors-ligne résident dans app/src/main/assets/vitalis_content.json. Ajoutez ou modifiez vos spécialités, protocoles, tableaux de doses, médicaments et actualités en JSON sans toucher au code Kotlin."
     }
-  ]
+  ],
+  "techniques": []
 }
