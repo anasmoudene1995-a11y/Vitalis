@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitalis — Aperçu interactif (avant build APK)</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --panel: #ffffff;
+      --border: #d5dde8;
+      --fg: #0f172a;
+      --muted: #475569;
+      --navy: #0f2443;
+      --navy-deep: #0b192e;
+      --cyan: #0e86b4;
+      --phone-bg: #f5f7fa;
+      --phone-card: #ffffff;
+      --phone-muted-bg: #e9eef5;
+      --phone-border: #d5dde8;
+      --phone-fg: #0f172a;
+      --phone-muted: #475569;
+      --alert-bg: #fef2f2;
+      --alert-border: #fca5a5;
+      --alert-fg: #991b1b;
+      --hl-bg: #fef3c7;
+      --hl-border: #d97706;
+    }
+    .phone-dark {
+      --phone-bg: #0a1424;
+      --phone-card: #112038;
+      --phone-muted-bg: #1a2d4c;
+      --phone-border: #284066;
+      --phone-fg: #f1f5f9;
+      --phone-muted: #a3b5ce;
+      --alert-bg: #2d1219;
+      --alert-border: #7f1d1d;
+      --alert-fg: #fca5a5;
+      --hl-bg: #42300e;
+      --hl-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+    }
+    .layout {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; justify-items: center; }
+      .phone-shell { position: static; width: 100%; max-width: 390px; }
+    }
+    .phone-shell {
+      width: 390px;
+      height: 800px;
+      background: #0b1220;
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(11, 25, 46, 0.25);
+      position: sticky;
+      top: 20px;
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--phone-bg);
+      color: var(--phone-fg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .status-bar {
+      height: 26px;
+      background: var(--navy-deep);
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar {
+      height: 54px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.14); }
+    .topbar-title {
+      flex: 1;
+      min-width: 0;
+    }
+    .topbar-title h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-title small {
+      display: block;
+      font-size: 11px;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .phone-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .phone-body.flush { padding: 0; }
+    .bottom-nav {
+      height: 62px;
+      background: var(--phone-card);
+      border-top: 1px solid var(--phone-border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      flex-shrink: 0;
+    }
+    .bottom-nav button {
+      border: none;
+      background: transparent;
+      color: var(--phone-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--cyan); }
+    .reader-bar {
+      background: var(--phone-card);
+      border-top: 1px solid var(--phone-border);
+      flex-shrink: 0;
+    }
+    .reader-bar-banner {
+      background: var(--hl-bg);
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+    }
+    .reader-bar-row {
+      height: 52px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .reader-bar-row button {
+      border: none;
+      background: transparent;
+      color: var(--phone-fg);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .reader-bar-row button.active { color: #d97706; background: var(--hl-bg); }
+    .reader-bar-row button:disabled { opacity: 0.35; cursor: default; }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 20;
+      display: flex;
+    }
+    .drawer {
+      width: 280px;
+      height: 100%;
+      background: var(--navy-deep);
+      color: #fff;
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow-y: auto;
+    }
+    .drawer-brand { padding: 4px 10px 12px; border-bottom: 1px solid #233e66; margin-bottom: 8px; }
+    .drawer-brand h2 { margin: 0; font-size: 22px; }
+    .drawer-brand p { margin: 4px 0 0; font-size: 12px; color: #38bdf8; }
+    .drawer-item {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.88);
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .drawer-item:hover { background: rgba(255,255,255,0.08); }
+    .drawer-item.active { background: #152c4e; color: #fff; font-weight: 600; }
+    .drawer-badge {
+      margin-left: auto;
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .drawer-sep { height: 1px; background: #233e66; margin: 8px 4px; }
+
+    /* Cards & Lists inside phone */
+    .search-trigger {
+      width: 100%;
+      background: var(--phone-card);
+      border: 1px solid var(--phone-border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--phone-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      margin: 8px 0 14px;
+      text-align: left;
+    }
+    .spec-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .spec-btn .meta { flex: 1; min-width: 0; }
+    .spec-btn strong { display: block; font-size: 15px; }
+    .spec-btn span { display: block; font-size: 12px; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .spec-count {
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .list-row {
+      background: var(--phone-card);
+      border-bottom: 1px solid var(--phone-border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .list-row:hover { filter: brightness(0.98); }
+    .list-row .meta { flex: 1; min-width: 0; }
+    .list-row strong { display: block; font-size: 14px; color: var(--phone-fg); }
+    .list-row small { display: block; font-size: 12px; color: var(--phone-muted); margin-top: 2px; }
+    .sticky-hdr {
+      position: sticky;
+      top: 0;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      z-index: 2;
+    }
+    .sticky-strip {
+      position: sticky;
+      top: 0;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--phone-muted-bg);
+      color: var(--phone-muted);
+      z-index: 2;
+    }
+    .card {
+      background: var(--phone-card);
+      border: 1px solid var(--phone-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .card-hdr {
+      background: var(--phone-muted-bg);
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .card-body { padding: 12px 13px; font-size: 13px; line-height: 1.5; }
+    .alert-box {
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      color: var(--alert-fg);
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.48;
+    }
+    .block-item {
+      background: var(--phone-card);
+      border: 1px solid var(--phone-border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      line-height: 1.52;
+      cursor: pointer;
+    }
+    .block-item.hl {
+      background: var(--hl-bg);
+      border-color: var(--hl-border);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1px solid var(--phone-border);
+      background: var(--phone-card);
+      color: var(--phone-fg);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--cyan); color: #fff; border-color: var(--cyan); }
+    .input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--phone-border);
+      background: var(--phone-card);
+      color: var(--phone-fg);
+      font-size: 14px;
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+    label.field { display: block; font-size: 11px; font-weight: 600; color: var(--phone-muted); margin-bottom: 4px; }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--phone-border);
+      font-size: 13px;
+    }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .metric-val.accent { color: var(--cyan); font-size: 15px; }
+    .pill {
+      display: inline-block;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--phone-card);
+      border-bottom: 1px solid var(--phone-border);
+    }
+    .tab-bar button {
+      border: none;
+      background: transparent;
+      color: var(--phone-muted);
+      padding: 11px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .tab-bar button.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dot-unread {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--cyan);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* Inspector panel (right side) */
+    .inspector {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .inspector h2 { margin: 0 0 6px; font-size: 22px; color: var(--navy); }
+    .inspector p.lead { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .feature-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+    .feature-item:hover { border-color: var(--cyan); background: #f0f9ff; }
+    .feature-item strong { display: block; font-size: 13px; margin-bottom: 3px; color: var(--navy); }
+    .feature-item span { font-size: 12px; color: var(--muted); line-height: 1.4; display: block; }
+    .file-list {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+    .file-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .file-row:last-child { border-bottom: none; }
+    .file-row span.desc { font-family: system-ui, sans-serif; color: var(--muted); text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <div class="phone-shell">
+      <div id="phone" class="phone-screen">
+        <div class="status-bar">
+          <span>Vitalis</span>
+          <span id="status-mode">Hors-ligne · 100%</span>
+        </div>
+        <div id="app-root" style="display:flex;flex-direction:column;flex:1;min-height:0;"></div>
+      </div>
+    </div>
+
+    <div class="inspector">
+      <div class="status-pill">Aperçu navigateur · Aucun APK debug compilé</div>
+      <h2>Vitalis — Revue des écrans &amp; fichiers</h2>
+      <p class="lead">
+        Cet aperçu interactif charge directement votre fichier hors-ligne <code>app/src/main/assets/vitalis_content.json</code> et reflète l’architecture Kotlin + Jetpack Compose prête dans <code>c:\Users\lenovo\Desktop\Vitalis</code>. Cliquez sur les cartes ci-dessous ou manipulez le téléphone à gauche pour tester chaque fonctionnalité avant de lancer le build APK.
+      </p>
+
+      <h3 style="margin:0 0 10px;font-size:15px;">Accès rapide aux fonctionnalités implémentées</h3>
+      <div class="feature-grid">
+        <div class="feature-item" onclick="go('home')">
+          <strong>Accueil &amp; 7 spécialités</strong>
+          <span>Chapitres codés par couleur, recherche instantanée et accès récents.</span>
+        </div>
+        <div class="feature-item" onclick="go('sommaire')">
+          <strong>Sommaire (en-têtes fixes)</strong>
+          <span>Liste complète groupée par spécialité avec favoris en 1 touche.</span>
+        </div>
+        <div class="feature-item" onclick="go('protocol', {id:'urg_anaphylaxie'})">
+          <strong>Lecteur de protocole</strong>
+          <span>Alertes critiques, mode surlignage persistant, gomme, favoris, A− / A+.</span>
+        </div>
+        <div class="feature-item" onclick="go('index')">
+          <strong>Index &amp; Recherche (en tête)</strong>
+          <span>Placé en #1 du menu : recherche sans accents sur 40 médicaments et 70 protocoles sourcés.</span>
+        </div>
+        <div class="feature-item" onclick="go('drug', {id:'vancomycine'})">
+          <strong>Fiche médicament &amp; Rein</strong>
+          <span>Adulte, pédiatrie, paliers 30–15 / &lt;15 / CVVHD, dialysable et légendes.</span>
+        </div>
+        <div class="feature-item" onclick="go('calculators', {tab:1})">
+          <strong>3 Calculateurs cliniques</strong>
+          <span>Posologie/IVSE (mL/h), Cockcroft-Gault (µmol/L &amp; mg/dL), Poids idéal &amp; Vt.</span>
+        </div>
+        <div class="feature-item" onclick="go('news')">
+          <strong>Actualités (non lues)</strong>
+          <span>Cartes dépliables avec pastille non lue persistante.</span>
+        </div>
+        <div class="feature-item" onclick="go('about')">
+          <strong>Aide, Historique &amp; Thème</strong>
+          <span>Guide intégré, historique effaçable et mode Clair / Sombre.</span>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:15px;">Fichiers créés dans le workspace Vitalis</h3>
+      <div class="file-list">
+        <div class="file-row"><span>app/src/main/assets/vitalis_content.json</span><span class="desc">7 spécialités, 70 protocoles (10/rubrique, sous-chapitres + sources), 40 médicaments</span></div>
+        <div class="file-row"><span>app/src/main/res/drawable/vitalis_logo.png</span><span class="desc">Logo Vitalis intégré (Accueil + Tiroir)</span></div>
+        <div class="file-row"><span>data/VitalisModels.kt &amp; VitalisRepository.kt</span><span class="desc">Modèles JSON + recherche insensible aux accents</span></div>
+        <div class="file-row"><span>data/VitalisPreferences.kt</span><span class="desc">Favoris, surlignages, police, historique, actus lues, thème</span></div>
+        <div class="file-row"><span>domain/ClinicalCalculators.kt</span><span class="desc">Bolus/IVSE, Cockcroft-Gault, Devine PI/PA/IMC/Vt</span></div>
+        <div class="file-row"><span>ui/VitalisViewModel.kt &amp; Navigation.kt</span><span class="desc">Navigation 3 + Drawer + barre inférieure (12 routes)</span></div>
+        <div class="file-row"><span>ui/screens/HomeAndTocScreens.kt</span><span class="desc">Accueil, Sommaire stickyHeader, Chapitre</span></div>
+        <div class="file-row"><span>ui/screens/ProtocolReaderScreen.kt</span><span class="desc">Lecteur + barre 5 outils (favori, surligner, A−/A+)</span></div>
+        <div class="file-row"><span>ui/screens/IndexAndDrugScreens.kt</span><span class="desc">Index filtrable + Fiche médicament / insuffisance rénale</span></div>
+        <div class="file-row"><span>ui/screens/CalculatorsScreen.kt</span><span class="desc">Interface 3 onglets de calculs au lit du patient</span></div>
+        <div class="file-row"><span>ui/screens/UtilityScreens.kt</span><span class="desc">Mon sommaire, Historique, Actualités, Aide, Crédits</span></div>
+        <div class="file-row"><span>test/.../ClinicalCalculatorsTest.kt</span><span class="desc">5 tests unitaires JUnit pour les formules cliniques</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let CATALOG = null;
+    const state = {
+      route: 'home',
+      params: {},
+      stack: [],
+      drawer: false,
+      dark: false,
+      bookmarks: new Set(['urg_anaphylaxie', 'rea_choc_septique']),
+      highlights: { urg_anaphylaxie: new Set(['anaph_b1']) },
+      highlightMode: false,
+      fontScale: 1.0,
+      history: [],
+      readNews: new Set(),
+      expandedNews: null,
+      indexQuery: '',
+      indexFilter: 'all',
+      calcTab: 0,
+      calc: {
+        weight: '70', bolusDose: '1.2', bolusConc: '10',
+        infRate: '0.2', infUnit: 'mcg', infConc: '0.5',
+        age: '65', crWeight: '70', creat: '110', crUnit: 'umol', crSex: 'M',
+        height: '175', wReal: '95', wSex: 'M'
+      }
+    };
+
+    const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const num = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
+    const fmt = (n, d=1) => n.toFixed(d).replace('.', ',');
+
+    const ICONS = {
+      menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
+      back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+      search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+      star: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
+      starOut: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
+      hl: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      clearHl: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18"/><path d="M10.5 6h8.5"/><path d="M12 12l-2 8"/></svg>',
+      chev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>',
+      book: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+      calc: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>',
+      pill: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
+      doc: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
+      warn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+    };
+
+    function go(route, params = {}, push = true) {
+      state.drawer = false;
+      if (['home','sommaire','index','calculators','bookmarks','history','news','help','about'].includes(route)) {
+        state.stack = [];
+        if (route === 'calculators' && typeof params.tab === 'number') state.calcTab = params.tab;
+      } else if (push) {
+        state.stack.push({ route: state.route, params: state.params });
+      }
+      state.route = route;
+      state.params = params;
+      if (route === 'protocol') {
+        const p = CATALOG.protocols.find(x => x.id === params.id);
+        if (p) recordVisit('protocol', p.id, p.title, specById(p.specialtyId)?.shortName || '');
+      } else if (route === 'drug') {
+        const d = CATALOG.drugs.find(x => x.id === params.id);
+        if (d) recordVisit('drug', d.id, d.dci, d.therapeuticClass);
+      }
+      render();
+    }
+
+    function goBack() {
+      const prev = state.stack.pop();
+      if (prev) { state.route = prev.route; state.params = prev.params; }
+      else { state.route = 'home'; state.params = {}; }
+      state.highlightMode = false;
+      render();
+    }
+
+    function recordVisit(kind, id, title, subtitle) {
+      state.history = [{ kind, id, title, subtitle }, ...state.history.filter(h => !(h.kind === kind && h.id === id))].slice(0, 20);
+    }
+
+    const specById = id => CATALOG.specialties.find(s => s.id === id);
+
+    function toggleBookmark(id, e) {
+      if (e) e.stopPropagation();
+      if (state.bookmarks.has(id)) state.bookmarks.delete(id); else state.bookmarks.add(id);
+      render();
+    }
+
+    function toggleHighlight(protoId, blockId) {
+      if (!state.highlights[protoId]) state.highlights[protoId] = new Set();
+      const set = state.highlights[protoId];
+      if (!state.highlightMode && !set.has(blockId)) return;
+      if (set.has(blockId)) set.delete(blockId); else set.add(blockId);
+      render();
+    }
+
+    function renderBottomNav() {
+      return `
+        <div class="bottom-nav">
+          <button class="${state.route==='home'||state.route==='sommaire'?'active':''}" onclick="go('home')">${ICONS.book}<span>Chapitres</span></button>
+          <button class="${state.route==='index'?'active':''}" onclick="go('index')">${ICONS.search}<span>Index</span></button>
+          <button class="${state.route==='calculators'?'active':''}" onclick="go('calculators')">${ICONS.calc}<span>Calculs</span></button>
+          <button class="${state.route==='bookmarks'?'active':''}" onclick="go('bookmarks')">${ICONS.starOut}<span>Favoris</span></button>
+        </div>`;
+    }
+
+    function renderDrawer() {
+      if (!state.drawer) return '';
+      const unread = CATALOG.news.filter(n => !state.readNews.has(n.id)).length;
+      const items = [
+        ['index', 'Index'],
+        ['home', 'Accueil'],
+        ['sommaire', 'Sommaire complet'],
+        ['bookmarks', 'Mon sommaire', state.bookmarks.size || ''],
+        ['calculators', 'Calculateurs'],
+        ['history', 'Historique'],
+        ['news', 'Actualités', unread || ''],
+        null,
+        ['help', 'Aide'],
+        ['about', 'Crédits & Réglages'],
+      ];
+      return `
+        <div class="drawer-backdrop" onclick="state.drawer=false;render();">
+          <div class="drawer" onclick="event.stopPropagation()">
+            <div class="drawer-brand" style="display:flex;align-items:center;gap:12px;">
+              <img src="vitalis-logo.png" alt="Logo Vitalis" style="width:42px;height:42px;border-radius:10px;flex-shrink:0;object-fit:contain;background:#fff;" />
+              <div>
+                <h2>Vitalis</h2>
+                <p>${esc(CATALOG.edition)}</p>
+              </div>
+            </div>
+            ${items.map(it => it === null ? '<div class="drawer-sep"></div>' : `
+              <button class="drawer-item ${state.route===it[0]?'active':''}" onclick="go('${it[0]}')">
+                <span>${esc(it[1])}</span>
+                ${it[2] ? `<span class="drawer-badge">${it[2]}</span>` : ''}
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    function render() {
+      const phone = document.getElementById('phone');
+      phone.classList.toggle('phone-dark', state.dark);
+      const root = document.getElementById('app-root');
+      if (!CATALOG) { root.innerHTML = '<div class="phone-body">Chargement de vitalis_content.json…</div>'; return; }
+
+      let html = '';
+      if (state.route === 'home') {
+        const recent = state.history.slice(0, 4);
+        html = `
+          <div class="topbar">
+            <button class="icon-btn" onclick="state.drawer=true;render();" aria-label="Menu">${ICONS.menu}</button>
+            <div class="topbar-title"><h1>Vitalis</h1></div>
+            <button class="icon-btn" onclick="go('index')" aria-label="Rechercher">${ICONS.search}</button>
+          </div>
+          <div class="phone-body">
+            <div style="display:flex;align-items:center;gap:11px;margin-bottom:4px;">
+              <img src="vitalis-logo.png" alt="Logo Vitalis" style="width:40px;height:40px;border-radius:10px;flex-shrink:0;object-fit:contain;background:#fff;border:1px solid var(--phone-border);" />
+              <div>
+                <div style="font-size:18px;font-weight:700;line-height:1.15;">Vitalis</div>
+                <div style="font-size:12px;color:var(--phone-muted);font-weight:600;">${esc(CATALOG.edition)}</div>
+              </div>
+            </div>
+            <button class="search-trigger" onclick="go('index')">${ICONS.search}<span>Article, molécule, marque…</span></button>
+            ${recent.length ? `
+              <div style="font-size:12px;font-weight:700;color:var(--phone-muted);margin-bottom:7px;">Consultés récemment</div>
+              <div class="chips" style="margin-bottom:14px;">
+                ${recent.map(r => `<button class="chip" onclick="go('${r.kind}',{id:'${r.id}'})">${esc(r.title)}</button>`).join('')}
+              </div>` : ''}
+            <div style="font-size:14px;font-weight:700;margin-bottom:9px;">Chapitres par spécialité</div>
+            ${CATALOG.specialties.map(s => {
+              const cnt = CATALOG.protocols.filter(p => p.specialtyId === s.id).length;
+              return `
+                <button class="spec-btn" style="background:${s.colorHex}" onclick="go('chapter',{id:'${s.id}'})">
+                  <div class="meta"><strong>${esc(s.name)}</strong><span>${esc(s.description)}</span></div>
+                  <span class="spec-count">${cnt}</span>
+                  ${ICONS.chev}
+                </button>`;
+            }).join('')}
+          </div>
+          ${renderBottomNav()}`;
+      } else if (state.route === 'sommaire') {
+        html = `
+          <div class="topbar">
+            <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
+            <div class="topbar-title"><h1>Sommaire</h1></div>
+            <button class="icon-btn" onclick="go('index')">${ICONS.search}</button>
+          </div>
+          <div class="phone-body flush">
+            ${CATALOG.specialties.map(s => `
+              <div class="sticky-hdr" style="background:${s.colorHex}">${esc(s.name)}</div>
+              ${CATALOG.protocols.filter(p => p.specialtyId === s.id).map(p => `
+                <div class="list-row" onclick="go('protocol',{id:'${p.id}'})">
+                  <div class="meta"><strong>${esc(p.title)}</strong><small>${esc(p.subtitle)}</small></div>
+                  <button class="icon-btn" style="color:${state.bookmarks.has(p.id)?'#d97706':'var(--phone-muted)'}" onclick="toggleBookmark('${p.id}',event)">
+                    ${state.bookmarks.has(p.id)?ICONS.star:ICONS.starOut}
+                  </button>
+                </div>
+              `).join('')}
+            `).join('')}
+          </div>
+          ${renderBottomNav()}`;
+      } else if (state.route === 'chapter') {
+        const s = specById(state.params.id) || CATALOG.specialties[0];
+        const protos = CATALOG.protocols.filter(p => p.specialtyId === s.id);
+        const groups = {};
+        protos.forEach(p => { const g = p.subchapter || 'Protocoles'; (groups[g] = groups[g] || []).push(p); });
+        html = `
+          <div class="topbar" style="background:${s.colorHex}">
+            <button class="icon-btn" onclick="goBack()">${ICONS.back}</button>
+            <div class="topbar-title"><h1>${esc(s.name)}</h1><small>${protos.length} protocoles</small></div>
+          </div>
+          <div class="phone-body flush">
+            <div style="padding:11px 14px;background:var(--phone-muted-bg);font-size:12px;color:var(--phone-muted);border-bottom:1px solid var(--phone-border);">${esc(s.description)}</div>
+            ${Object.entries(groups).map(([sub, list]) => `
+              <div class="sticky-strip" style="color:${s.colorHex}">${esc(sub)} (${list.length})</div>
+              ${list.map(p => `
+                <div class="list-row" onclick="go('protocol',{id:'${p.id}'})">
+                  <div class="meta">
+                    ${p.updatedTag ? `<span style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--phone-muted-bg);color:var(--phone-muted);margin-bottom:3px;">${esc(p.updatedTag)}</span>` : ''}
+                    <strong>${esc(p.title)}</strong>
+                    <small>${esc(p.subtitle)}</small>
+                  </div>
+                  <button class="icon-btn" style="color:${state.bookmarks.has(p.id)?'#d97706':'var(--phone-muted)'}" onclick="toggleBookmark('${p.id}',event)">
+                    ${state.bookmarks.has(p.id)?ICONS.star:ICONS.starOut}
+                  </button>
+                </div>
+              `).join('')}
+            `).join('')}
+          </div>`;
+      } else if (state.route === 'protocol') {
+        const p = CATALOG.protocols.find(x => x.id === state.params.id) || CATALOG.protocols[0];
+        const s = specById(p.specialtyId);
+        const hColor = s ? s.colorHex : '#0f2443';
+        const hlSet = state.highlights[p.id] || new Set();
+        const fs = Math.round(14 * state.fontScale);
+        const linked = (p.linkedDrugIds || []).map(id => CATALOG.drugs.find(d => d.id === id)).filter(Boolean);
+        html = `
+          <div class="topbar" style="background:${hColor}">
+            <button class="icon-btn" onclick="goBack()">${ICONS.back}</button>
+            <div class="topbar-title"><h1>${esc(p.title)}</h1><small>${esc(s?.name || '')}</small></div>
+          </div>
+          <div class="phone-body" style="font-size:${fs}px;">
+            <div style="color:var(--phone-muted);margin-bottom:12px;">${esc(p.subtitle)}</div>
+            ${p.alerts?.length ? `
+              <div class="alert-box">
+                <div style="display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:5px;">${ICONS.warn}<span>Points critiques</span></div>
+                ${p.alerts.map(a => `<div style="margin-top:4px;">${esc(a)}</div>`).join('')}
+              </div>` : ''}
+            ${p.sections.map(sec => `
+              <div style="font-weight:700;color:${hColor};margin:14px 0 8px;font-size:${Math.round(16*state.fontScale)}px;">${esc(sec.heading)}</div>
+              ${sec.blocks.map(b => `
+                <div class="block-item ${hlSet.has(b.id)?'hl':''}" onclick="toggleHighlight('${p.id}','${b.id}')">${esc(b.text)}</div>
+              `).join('')}
+            `).join('')}
+            ${p.dosageTable?.length ? `
+              <div class="card" style="margin-top:14px;">
+                <div class="card-hdr" style="background:${hColor};color:#fff;">Repères posologiques</div>
+                <div class="card-body" style="padding:4px 13px;">
+                  ${p.dosageTable.map(r => `
+                    <div style="padding:8px 0;border-bottom:1px solid var(--phone-border);">
+                      <div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;">
+                        <span>${esc(r.drug)}</span>
+                        <span style="color:${hColor};font-variant-numeric:tabular-nums;">${esc(r.dose)}</span>
+                      </div>
+                      <div style="font-size:12px;color:var(--phone-muted);margin-top:2px;">${esc(r.route)} · ${esc(r.notes)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>` : ''}
+            ${linked.length ? `
+              <div style="font-size:12px;font-weight:700;color:var(--phone-muted);margin:10px 0 6px;">Fiches médicaments associées</div>
+              <div class="chips" style="margin-bottom:12px;">
+                ${linked.map(d => `<button class="chip" onclick="go('drug',{id:'${d.id}'})">${esc(d.dci)}</button>`).join('')}
+              </div>` : ''}
+            ${p.sources?.length ? `
+              <div class="card" style="margin-top:10px;">
+                <div class="card-hdr">Références &amp; recommandations (${esc(p.updatedTag || '')})</div>
+                <div class="card-body" style="font-size:12px;color:var(--phone-muted);">
+                  ${p.sources.map(src => `<div style="margin-bottom:4px;">• ${esc(src)}</div>`).join('')}
+                </div>
+              </div>` : ''}
+            <div style="font-size:11px;color:var(--phone-muted);padding-top:6px;">${esc(CATALOG.disclaimer)}</div>
+          </div>
+          <div class="reader-bar">
+            ${state.highlightMode ? '<div class="reader-bar-banner">Mode surlignage actif — touchez un paragraphe</div>' : ''}
+            <div class="reader-bar-row">
+              <button class="${state.bookmarks.has(p.id)?'active':''}" title="Favori" onclick="toggleBookmark('${p.id}')">${state.bookmarks.has(p.id)?ICONS.star:ICONS.starOut}</button>
+              <button class="${state.highlightMode?'active':''}" title="Surligner" onclick="state.highlightMode=!state.highlightMode;render();">${ICONS.hl}</button>
+              <button ${hlSet.size===0?'disabled':''} title="Effacer surlignages" onclick="delete state.highlights['${p.id}'];render();">${ICONS.clearHl}</button>
+              <button title="Réduire police" onclick="state.fontScale=Math.max(0.85,+(state.fontScale-0.1).toFixed(2));render();">A−</button>
+              <button title="Agrandir police" onclick="state.fontScale=Math.min(1.45,+(state.fontScale+0.1).toFixed(2));render();">A+</button>
+            </div>
+          </div>`;
+      } else if (state.route === 'index') {
+        const q = norm(state.indexQuery);
+        const drugs = state.indexFilter === 'protocols' ? [] : CATALOG.drugs.filter(d => !q || norm(d.dci).includes(q) || norm(d.therapeuticClass).includes(q) || d.brandNames.some(b => norm(b).includes(q)) || (d.keywords||[]).some(k => norm(k).includes(q)));
+        const protos = state.indexFilter === 'drugs' ? [] : CATALOG.protocols.filter(p => !q || norm(p.title).includes(q) || norm(p.subtitle).includes(q) || (p.keywords||[]).some(k => norm(k).includes(q)));
+        html = `
+          <div class="topbar">
+            <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
+            <div class="topbar-title"><h1>Index</h1></div>
+          </div>
+          <div style="padding:10px 14px;background:var(--phone-card);border-bottom:1px solid var(--phone-border);">
+            <input id="idx-search" class="input" value="${esc(state.indexQuery)}" placeholder="Article, molécule, marque…" oninput="state.indexQuery=this.value;render();const el=document.getElementById('idx-search');el.focus();el.setSelectionRange(el.value.length,el.value.length);" />
+            <div class="chips" style="margin-top:8px;">
+              <button class="chip ${state.indexFilter==='all'?'active':''}" onclick="state.indexFilter='all';render();">Tout</button>
+              <button class="chip ${state.indexFilter==='drugs'?'active':''}" onclick="state.indexFilter='drugs';render();">Médicaments</button>
+              <button class="chip ${state.indexFilter==='protocols'?'active':''}" onclick="state.indexFilter='protocols';render();">Protocoles</button>
+            </div>
+          </div>
+          <div class="phone-body flush">
+            ${drugs.length ? `<div class="sticky-strip">Médicaments &amp; posologies (${drugs.length})</div>` + drugs.map(d => `
+              <div class="list-row" onclick="go('drug',{id:'${d.id}'})">
+                <span style="color:var(--cyan)">${ICONS.pill}</span>
+                <div class="meta"><strong>${esc(d.dci)}</strong><small>${esc(d.brandNames.join(', ') || d.therapeuticClass)}</small></div>
+                <span style="font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--phone-muted-bg);color:${d.dialysable?'#0d9488':'var(--phone-muted)'}">${d.dialysable?'Dial. +':'Dial. −'}</span>
+              </div>`).join('') : ''}
+            ${protos.length ? `<div class="sticky-strip">Protocoles (${protos.length})</div>` + protos.map(p => `
+              <div class="list-row" onclick="go('protocol',{id:'${p.id}'})">
+                <span style="color:${specById(p.specialtyId)?.colorHex || '#0f2443'}">${ICONS.doc}</span>
+                <div class="meta"><strong>${esc(p.title)}</strong><small>${esc(specById(p.specialtyId)?.name || '')}</small></div>
+              </div>`).join('') : ''}
+            ${(!drugs.length && !protos.length) ? '<div style="padding:36px 20px;text-align:center;color:var(--phone-muted);">Aucun résultat</div>' : ''}
+          </div>
+          ${renderBottomNav()}`;
+      } else if (state.route === 'drug') {
+        const d = CATALOG.drugs.find(x => x.id === state.params.id) || CATALOG.drugs[0];
+        html = `
+          <div class="topbar">
+            <button class="icon-btn" onclick="goBack()">${ICONS.back}</button>
+            <div class="topbar-title"><h1>${esc(d.dci)}</h1></div>
+          </div>
+          <div class="phone-body">
+            <div class="card"><div class="card-body">
+              <div style="color:var(--cyan);font-weight:700;margin-bottom:4px;">${esc(d.therapeuticClass)}</div>
+              ${d.brandNames?.length ? `<div style="margin-bottom:8px;">Appellations commerciales : ${esc(d.brandNames.join(', '))}</div>` : ''}
+              <span class="pill" style="background:${d.dialysable?'#0d9488':'#d97706'}">${d.dialysable?'Dialysable (+)':'Non dialysable (−)'}</span>
+              <div style="font-size:12px;color:var(--phone-muted);margin-top:6px;">${esc(d.dialysableNote)}</div>
+            </div></div>
+            <div class="card"><div class="card-hdr">Posologie adulte (dose maximale / 24 h)</div><div class="card-body">
+              <div><strong>Schéma usuel :</strong> ${esc(d.adultDose)}</div>
+              <div style="margin-top:6px;"><strong>Plafond / 24 h :</strong> ${esc(d.adultMax24h)}</div>
+            </div></div>
+            <div class="card"><div class="card-hdr">Posologie enfant (mg/kg/j)</div><div class="card-body">${esc(d.pediatricDose)}</div></div>
+            <div class="card"><div class="card-hdr">Insuffisance rénale</div><div class="card-body">
+              <div style="margin-bottom:8px;"><strong style="color:var(--cyan);display:block;font-size:12px;">Clairance créatinine de 30 à 15 mL/min</strong>${esc(d.renal30to15)}</div>
+              <div style="margin-bottom:8px;"><strong style="color:var(--cyan);display:block;font-size:12px;">Clairance &lt; 15 mL/min ou hémodialyse intermittente</strong>${esc(d.renalUnder15OrHd)}</div>
+              <div><strong style="color:var(--cyan);display:block;font-size:12px;">Continuous VenoVenous Hemodialysis (CVVHD)</strong>${esc(d.renalCvvHd)}</div>
+            </div></div>
+            <div class="card"><div class="card-hdr">Légendes &amp; précautions</div><div class="card-body">${esc(d.legends)}</div></div>
+            ${d.sources?.length ? `<div class="card"><div class="card-hdr">Sources &amp; références</div><div class="card-body" style="font-size:12px;color:var(--phone-muted);">${d.sources.map(src => `<div>• ${esc(src)}</div>`).join('')}</div></div>` : ''}
+            <button class="primary-btn" onclick="go('calculators',{tab:1})">Calculer la clairance (Cockcroft-Gault)</button>
+          </div>`;
+      } else if (state.route === 'calculators') {
+        const c = state.calc;
+        let calcBody = '';
+        if (state.calcTab === 0) {
+          const w = num(c.weight), bd = num(c.bolusDose), bc = num(c.bolusConc), ir = num(c.infRate), ic = num(c.infConc);
+          const totMg = (w > 0 && bd > 0) ? w * bd : null;
+          const volMl = (totMg && bc > 0) ? totMg / bc : null;
+          const mgH = (w > 0 && ir > 0) ? (c.infUnit === 'mcg' ? (ir * w * 60) / 1000 : ir * w) : null;
+          const mlH = (mgH && ic > 0) ? mgH / ic : null;
+          calcBody = `
+            <div style="margin-bottom:10px;"><label class="field">Poids du patient (kg)</label><input class="input" value="${esc(c.weight)}" oninput="state.calc.weight=this.value;render();" /></div>
+            <div class="card"><div class="card-hdr">Bolus pondéral (mg/kg)</div><div class="card-body">
+              <div class="field-row">
+                <div><label class="field">Dose (mg/kg)</label><input class="input" value="${esc(c.bolusDose)}" oninput="state.calc.bolusDose=this.value;render();" /></div>
+                <div><label class="field">Seringue (mg/mL)</label><input class="input" value="${esc(c.bolusConc)}" oninput="state.calc.bolusConc=this.value;render();" /></div>
+              </div>
+              ${totMg ? `<div class="metric-row"><span>Dose totale</span><span class="metric-val">${fmt(totMg,2)} mg (${fmt(totMg*1000,0)} µg)</span></div>` : ''}
+              ${volMl ? `<div class="metric-row"><span>Volume à injecter</span><span class="metric-val accent">${fmt(volMl,2)} mL</span></div>` : ''}
+            </div></div>
+            <div class="card"><div class="card-hdr">Perfusion continue (IVSE)</div><div class="card-body">
+              <div class="chips" style="margin-bottom:8px;">
+                <button class="chip ${c.infUnit==='mcg'?'active':''}" onclick="state.calc.infUnit='mcg';render();">µg/kg/min</button>
+                <button class="chip ${c.infUnit==='mg'?'active':''}" onclick="state.calc.infUnit='mg';render();">mg/kg/h</button>
+              </div>
+              <div class="field-row">
+                <div><label class="field">Posologie</label><input class="input" value="${esc(c.infRate)}" oninput="state.calc.infRate=this.value;render();" /></div>
+                <div><label class="field">Concentration (mg/mL)</label><input class="input" value="${esc(c.infConc)}" oninput="state.calc.infConc=this.value;render();" /></div>
+              </div>
+              ${mgH ? `<div class="metric-row"><span>Débit massique</span><span class="metric-val">${fmt(mgH,2)} mg/h</span></div>` : ''}
+              ${mlH ? `<div class="metric-row"><span>Vitesse pousse-seringue</span><span class="metric-val accent">${fmt(mlH,2)} mL/h</span></div>` : ''}
+            </div></div>`;
+        } else if (state.calcTab === 1) {
+          const age = num(c.age), w = num(c.crWeight), cr = num(c.creat);
+          let crcl = null;
+          if (age > 0 && age < 130 && w > 0 && cr > 0) {
+            const umol = c.crUnit === 'umol' ? cr : cr * 88.4;
+            crcl = ((140 - age) * w * (c.crSex === 'M' ? 1.23 : 1.04)) / umol;
+          }
+          const tier = crcl == null ? null : crcl < 15 ? { l:'ClCr < 15 mL/min', col:'#dc2626', g:'Palier « < 15 mL/min ou hémodialyse intermittente ».' } : crcl < 30 ? { l:'ClCr 15–30 mL/min', col:'#d97706', g:'Palier « Clairance 30 à 15 mL/min ».' } : { l:'ClCr ≥ 30 mL/min', col:'#0d9488', g:'Posologie standard (vérifier si 30–60 mL/min).' };
+          calcBody = `
+            <div class="card"><div class="card-hdr">Formule de Cockcroft-Gault</div><div class="card-body">
+              <div class="chips" style="margin-bottom:8px;">
+                <button class="chip ${c.crSex==='M'?'active':''}" onclick="state.calc.crSex='M';render();">Homme (1,23)</button>
+                <button class="chip ${c.crSex==='F'?'active':''}" onclick="state.calc.crSex='F';render();">Femme (1,04)</button>
+              </div>
+              <div class="field-row">
+                <div><label class="field">Âge (ans)</label><input class="input" value="${esc(c.age)}" oninput="state.calc.age=this.value;render();" /></div>
+                <div><label class="field">Poids (kg)</label><input class="input" value="${esc(c.crWeight)}" oninput="state.calc.crWeight=this.value;render();" /></div>
+              </div>
+              <div class="chips" style="margin-bottom:8px;">
+                <button class="chip ${c.crUnit==='umol'?'active':''}" onclick="state.calc.crUnit='umol';render();">µmol/L</button>
+                <button class="chip ${c.crUnit==='mgdl'?'active':''}" onclick="state.calc.crUnit='mgdl';render();">mg/dL</button>
+              </div>
+              <label class="field">Créatininémie (${c.crUnit==='umol'?'µmol/L':'mg/dL'})</label>
+              <input class="input" value="${esc(c.creat)}" oninput="state.calc.creat=this.value;render();" />
+            </div></div>
+            ${tier ? `
+              <div class="card" style="border-color:${tier.col}"><div class="card-body">
+                <div class="metric-row"><strong>Clairance estimée</strong><span class="metric-val" style="font-size:20px;color:${tier.col}">${fmt(crcl,1)} mL/min</span></div>
+                <span class="pill" style="background:${tier.col};margin:6px 0;">${tier.l}</span>
+                <div style="font-size:12px;color:var(--phone-muted);">${tier.g}</div>
+              </div></div>` : ''}
+            <button class="primary-btn" onclick="go('index')">Ouvrir l’index des adaptations rénales</button>`;
+        } else {
+          const h = num(c.height), w = num(c.wReal);
+          let ibw = null, abw = null, bmi = null, vt = null;
+          if (h >= 120 && h <= 230 && w > 0) {
+            ibw = Math.max(25, (c.wSex === 'M' ? 50 : 45.5) + 2.3 * (h / 2.54 - 60));
+            abw = w > ibw ? ibw + 0.4 * (w - ibw) : w;
+            bmi = w / ((h / 100) ** 2);
+            vt = ibw * 6;
+          }
+          calcBody = `
+            <div class="card"><div class="card-hdr">Poids idéal (Devine), Poids ajusté &amp; Vt</div><div class="card-body">
+              <div class="chips" style="margin-bottom:8px;">
+                <button class="chip ${c.wSex==='M'?'active':''}" onclick="state.calc.wSex='M';render();">Homme</button>
+                <button class="chip ${c.wSex==='F'?'active':''}" onclick="state.calc.wSex='F';render();">Femme</button>
+              </div>
+              <div class="field-row">
+                <div><label class="field">Taille (cm)</label><input class="input" value="${esc(c.height)}" oninput="state.calc.height=this.value;render();" /></div>
+                <div><label class="field">Poids réel (kg)</label><input class="input" value="${esc(c.wReal)}" oninput="state.calc.wReal=this.value;render();" /></div>
+              </div>
+            </div></div>
+            ${ibw ? `<div class="card"><div class="card-hdr">Repères calculés</div><div class="card-body">
+              <div class="metric-row"><span>Poids idéal (Devine)</span><span class="metric-val accent">${fmt(ibw,1)} kg</span></div>
+              <div class="metric-row"><span>Poids ajusté (0,4)</span><span class="metric-val">${fmt(abw,1)} kg</span></div>
+              <div class="metric-row"><span>IMC</span><span class="metric-val">${fmt(bmi,1)} kg/m²</span></div>
+              <div class="metric-row"><span>Volume courant (6 mL/kg PI)</span><span class="metric-val accent">${fmt(vt,0)} mL</span></div>
+            </div></div>` : ''}`;
+        }
+        html = `
+          <div class="topbar">
+            <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
+            <div class="topbar-title"><h1>Calculateurs cliniques</h1></div>
+          </div>
+          <div class="tab-bar">
+            <button class="${state.calcTab===0?'active':''}" onclick="state.calcTab=0;render();">Posologie</button>
+            <button class="${state.calcTab===1?'active':''}" onclick="state.calcTab=1;render();">Clairance</button>
+            <button class="${state.calcTab===2?'active':''}" onclick="state.calcTab=2;render();">Poids &amp; Vt</button>
+          </div>
+          <div class="phone-body">${calcBody}</div>
+          ${renderBottomNav()}`;
+      } else if (state.route === 'bookmarks') {
+        const list = CATALOG.protocols.filter(p => state.bookmarks.has(p.id));
+        html = `
+          <div class="topbar">
+            <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
+            <div class="topbar-title"><h1>Mon sommaire</h1></div>
+          </div>
+          <div class="phone-body flush">
+            ${list.length ? list.map(p => {
+              const s = specById(p.specialtyId);
+              return `
+                <div class="list-row" onclick="go('protocol',{id:'${p.id}'})">
+                  <div class="meta">
+                    <span class="pill" style="background:${s?.colorHex};margin-bottom:4px;">${esc(s?.shortName)}</span>
+                    <strong>${esc(p.title)}</strong>
+                    <small>${esc(p.subtitle)}</small>
+                  </div>
+                  <button class="icon-btn" style="color:#d97706" onclick="toggleBookmark('${p.id}',event)">${ICONS.star}</button>
+                </div>`;
+            }).join('') : '<div style="padding:40px 20px;text-align:center;color:var(--phone-muted);">Aucun protocole en favori.</div>'}
+          </div>
+          ${renderBottomNav()}`;
+      } else if (state.route === 'history') {
+        html = `
+          <div class="topbar">
+            <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
+            <div class="topbar-title"><h1>Historique</h1></div>
+            ${state.history.length ? `<button class="icon-btn" onclick="state.history=[];render();" title="Effacer">✕</button>` : ''}
+          </div>
+          <div class="phone-body flush">
+            ${state.history.length ? state.history.map(h => `
+              <div class="list-row" onclick="go('${h.kind}',{id:'${h.id}'})">
+                <span style="color:var(--cyan)">${h.kind==='drug'?ICONS.pill:ICONS.doc}</span>
+                <div class="meta"><strong>${esc(h.title)}</strong><small>${esc(h.subtitle)}</small></div>
+              </div>`).join('') : '<div style="padding:40px 20px;text-align:center;color:var(--phone-muted);">Historique vide — ouvrez un protocole ou un médicament.</div>'}
+          </div>`;
+      } else if (state.route === 'news') {
+        html = `
+          <div class="topbar">
+            <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
+            <div class="topbar-title"><h1>Actualités</h1></div>
+          </div>
+          <div class="phone-body">
+            ${CATALOG.news.map(n => {
+              const read = state.readNews.has(n.id);
+              const exp = state.expandedNews === n.id;
+              return `
+                <div class="card" style="cursor:pointer;" onclick="state.readNews.add('${n.id}');state.expandedNews=(state.expandedNews==='${n.id}'?null:'${n.id}');render();">
+                  <div class="card-body">
+                    <div style="font-size:11px;color:var(--phone-muted);margin-bottom:4px;">${read?'':'<span class="dot-unread"></span>'}${esc(n.category)} · ${esc(n.date)}</div>
+                    <strong style="display:block;font-size:14px;margin-bottom:5px;">${esc(n.title)}</strong>
+                    <div style="color:var(--phone-muted);font-size:13px;">${esc(exp ? n.body : n.summary)}</div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      } else if (state.route === 'help') {
+        html = `
+          <div class="topbar">
+            <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
+            <div class="topbar-title"><h1>Aide</h1></div>
+          </div>
+          <div class="phone-body">
+            ${CATALOG.helpTopics.map(t => `
+              <div class="card"><div class="card-body">
+                <strong style="display:block;margin-bottom:5px;">${esc(t.title)}</strong>
+                <div style="color:var(--phone-muted);">${esc(t.body)}</div>
+              </div></div>`).join('')}
+          </div>`;
+      } else if (state.route === 'about') {
+        html = `
+          <div class="topbar">
+            <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
+            <div class="topbar-title"><h1>Crédits &amp; Réglages</h1></div>
+          </div>
+          <div class="phone-body">
+            <div class="card"><div class="card-body">
+              <strong style="display:block;margin-bottom:8px;">Apparence</strong>
+              <div class="chips">
+                <button class="chip ${!state.dark?'active':''}" onclick="state.dark=false;render();">Clair</button>
+                <button class="chip ${state.dark?'active':''}" onclick="state.dark=true;render();">Sombre (Garde)</button>
+              </div>
+            </div></div>
+            <div class="card"><div class="card-body">
+              <strong style="display:block;font-size:16px;">Vitalis v1.0.0</strong>
+              <div style="color:var(--cyan);margin:4px 0 8px;">${esc(CATALOG.edition)}</div>
+              <div style="margin-bottom:8px;">${CATALOG.protocols.length} protocoles · ${CATALOG.drugs.length} médicaments · 3 calculateurs cliniques.</div>
+              <div style="font-size:12px;color:var(--phone-muted);">${esc(CATALOG.disclaimer)}</div>
+            </div></div>
+          </div>`;
+      }
+
+      root.innerHTML = html + renderDrawer();
+    }
+
+    fetch('../app/src/main/assets/vitalis_content.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(data => { CATALOG = data; render(); })
+      .catch(err => {
+        document.getElementById('app-root').innerHTML = '<div class="phone-body">Erreur de chargement JSON : ' + esc(err) + '</div>';
+      });
+  </script>
+</body>
+</html>

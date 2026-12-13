@@ -1,0 +1,28 @@
+package com.vitalis.protocols
+
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
+@Serializable data object HomeKey : NavKey
+
+@Serializable data object SommaireKey : NavKey
+
+@Serializable data class ChapterDetailKey(val specialtyId: String) : NavKey
+
+@Serializable data class ProtocolDetailKey(val protocolId: String) : NavKey
+
+@Serializable data class IndexKey(val initialQuery: String = "") : NavKey
+
+@Serializable data class DrugDetailKey(val drugId: String) : NavKey
+
+@Serializable data class CalculatorsKey(val initialTab: Int = 0) : NavKey
+
+@Serializable data object BookmarksKey : NavKey
+
+@Serializable data object HistoryKey : NavKey
+
+@Serializable data object NewsKey : NavKey
+
+@Serializable data object HelpKey : NavKey
+
+@Serializable data object AboutKey : NavKey
