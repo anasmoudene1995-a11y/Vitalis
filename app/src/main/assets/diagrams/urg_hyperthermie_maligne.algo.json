@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_hyperthermie_maligne",
+  "title": "Hyperthermie maligne (Adulte / Enfant)",
+  "subtitle": "Adulte / Enfant",
+  "updatedTag": "EMHG 2024 / ANSM 2025",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "slate"
+    },
+    {
+      "key": "immed",
+      "label": "Arrêt & ACF",
+      "tone": "amber"
+    },
+    {
+      "key": "dantro",
+      "label": "Dantrolène (Agilus®)",
+      "tone": "red"
+    },
+    {
+      "key": "compl",
+      "label": "Complications",
+      "tone": "blue"
+    },
+    {
+      "key": "post",
+      "label": "Soins critiques & Suivi",
+      "tone": "green"
+    }
+  ],
+  "branchRules": {
+    "immed": {
+      "top": "normal",
+      "diff": "soft",
+      "immed": "hl-amber",
+      "dantro": "soft",
+      "cool": "dim",
+      "compl": "dim",
+      "post": "dim"
+    },
+    "dantro": {
+      "top": "soft",
+      "diff": "dim",
+      "immed": "soft",
+      "dantro": "hl-red",
+      "cool": "dim",
+      "compl": "dim",
+      "post": "dim"
+    },
+    "compl": {
+      "top": "soft",
+      "diff": "dim",
+      "immed": "dim",
+      "dantro": "soft",
+      "cool": "hl-blue",
+      "compl": "hl-blue",
+      "post": "soft"
+    },
+    "post": {
+      "top": "soft",
+      "diff": "dim",
+      "immed": "dim",
+      "dantro": "dim",
+      "cool": "dim",
+      "compl": "soft",
+      "post": "hl-green"
+    }
+  },
+  "layout": [
+    {
+      "type": "cols",
+      "layout": "grid-side-right",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "top",
+            "children": [
+              {
+                "type": "box",
+                "node": "signs",
+                "theme": "green",
+                "title": "Suspicion d’hyperthermie maligne",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "**↗↗ EtCO₂** inexpliquée · tachycardie / arythmie",
+                  "**Rigidité musculaire** ou **spasme des masséters**",
+                  "**Hyperthermie** · acidose mixte · **rhabdomyolyse** · CIVD",
+                  "Exposition : **halogénés** *(incl. méthoxyflurane)* et/ou **succinylcholine**"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "diff",
+            "children": [
+              {
+                "type": "box",
+                "node": "diffs",
+                "theme": "violet",
+                "title": "Différentiels",
+                "tag": "EMHG 2024",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "Anesthésie légère · hypoventilation",
+                  "Insufflation CO₂ (cœlio)",
+                  "Crise thyrotoxique · phéo · sepsis",
+                  "SMN · **Syndrome sérotoninergique**"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "arrow",
+      "sm": true
+    },
+    {
+      "type": "group",
+      "key": "immed",
+      "children": [
+        {
+          "type": "box",
+          "node": "actions",
+          "theme": "blush",
+          "title": "Mesures immédiates (ne pas retarder pour changer le respirateur)",
+          "tag": "ACF inspi + expi",
+          "icon": "phone",
+          "left": true,
+          "small": true,
+          "bullets": [
+            "**STOP halogénés** + dépose évaporateurs · **Appel à l’aide** · **Kit HM** *(stock jusqu’à 1 200 mg)*",
+            "**Relais TIVA** (hypnotique IV) · prévenir chirurgien : **arrêter / écourter** la chirurgie",
+            "**Hyperventilation FiO₂ 100 %**, débit **≥ 10 L/min**, **VM × 2–3**",
+            "Poser **filtres à charbon actif (ACF)** inspi **ET** expi après purge **≥ 90 s** *(changer /60 min)*",
+            "Monitorer **T° centrale** et **EtCO₂** en continu"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arrow",
+      "sm": true
+    },
+    {
+      "type": "group",
+      "key": "dantro",
+      "children": [
+        {
+          "type": "box",
+          "node": "dantrolene",
+          "theme": "red",
+          "title": "DANTROLÈNE IV (adulte = enfant) — Poids réel · Voie dédiée",
+          "tag": "ANSM 09/2025 · ×6",
+          "note": "Entretien **NON systématique** *(EMHG v2024)* : reprendre 2–2,5 mg/kg /10 min si recrudescence.",
+          "icon": "alert",
+          "left": true,
+          "bullets": [
+            "**Dose initiale : 2 à 2,5 mg/kg IV** *(max **300 mg/dose**)* dès suspicion",
+            "**Répéter 2–2,5 mg/kg toutes les 10 min** jusqu’à **PaCO₂ < 45 mmHg** (VM normale) **ET baisse T°**",
+            "**Plafond 10 mg/kg dépassable** *(reconsidérer différentiels si > 10 mg/kg)* · KTC si doses répétées",
+            "**ALERTE — AGILUS® 120 mg** *(+ **20 mL** eau PPI = 22,6 mL, **5,3 mg/mL**, 0 g mannitol)* remplace **DANTRIUM® 20 mg** *(+ **60 mL** = 0,33 mg/mL, 3 g mannitol)* — **NE PAS COMBINER !**"
+          ]
+        },
+        {
+          "type": "poster_table",
+          "title": "Repères statiques de reconstitution à 2,5 mg/kg (poids réel, max 300 mg/dose)",
+          "table": {
+            "headers": [
+              "Poids réel",
+              "50 kg",
+              "60 kg",
+              "72 kg",
+              "80 kg",
+              "96 kg",
+              "≥ 120 kg"
+            ],
+            "rows": [
+              [
+                "Dose (2,5 mg/kg)",
+                "125 mg",
+                "150 mg",
+                "180 mg",
+                "200 mg",
+                "240 mg",
+                "300 mg"
+              ],
+              [
+                "Volume Agilus® (5,3 mg/mL)",
+                "23,5 mL",
+                "28,3 mL",
+                "33,9 mL",
+                "37,7 mL",
+                "45,2 mL",
+                "56,5 mL"
+              ],
+              [
+                "Flacons Agilus® 120 mg",
+                "2 fl.",
+                "2 fl.",
+                "2 fl.",
+                "2 fl.",
+                "2 fl.",
+                "3 fl."
+              ],
+              [
+                "Équiv. Dantrium® 20 mg*",
+                "7 fl. (420 mL)",
+                "8 fl. (480 mL)",
+                "9 fl. (540 mL)",
+                "10 fl. (600 mL)",
+                "12 fl. (720 mL)",
+                "15 fl. (900 mL)"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "arrow",
+      "sm": true
+    },
+    {
+      "type": "group",
+      "key": "cool",
+      "children": [
+        {
+          "type": "box",
+          "node": "cooling",
+          "theme": "blue",
+          "title": "Refroidissement, protection rénale & monitorage",
+          "tag": "STOP < 38,5 °C",
+          "left": true,
+          "small": true,
+          "bullets": [
+            "**2 000–3 000 mL cristalloïdes froids (4–8 °C)** IV + externe *(air pulsé min., glace aines/aisselles)* · **STOP dès T° < 38,5 °C**",
+            "Objectif diurèse **> 2 mL/kg/h** *(AoA/MHAUS ; Agilus® = 0 g mannitol)* · cristalloïdes ± furosémide",
+            "Poser **KTA, KTC, sonde vésicale** · prélever GDS/lactates, **K⁺, CPK, myoglobine**, hémostase/CIVD"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 3
+    },
+    {
+      "type": "cols",
+      "layout": "grid-3",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "compl",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "node": "hyperk",
+                "theme": "amber",
+                "title": "Hyperkaliémie",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**Adulte :** **CaCl₂ 10 % 10 mL** *(5 min)* ou **gluconate Ca 10 % 30 mL** *(10 min)*",
+                  "**Insuline 10 UI + G 25 g IV**",
+                  "**Salbutamol 10–20 mg** néb. ± dialyse",
+                  "*(Enfant hors ACR : gluc. Ca 0,5 mL/kg)*"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "compl",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "node": "acidose",
+                "theme": "amber",
+                "title": "Acidose",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "Hyperventilation → normocapnie",
+                  "**Bicarbonate IV si pH < 7,2**",
+                  "Ex. **1 mmol/kg** *(2 mL/kg à 4,2 %)* puis guider sur GDS"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "compl",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "node": "aryth",
+                "theme": "amber",
+                "title": "Arythmies",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "Corriger acidose & **hyperK⁺**",
+                  "Amiodarone, Mg²⁺ ou β-bloquant",
+                  "**CI ABSOLUE : inhibiteurs calciques** *(vérapamil, diltiazem)*"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "gap"
+    },
+    {
+      "type": "group",
+      "key": "post",
+      "children": [
+        {
+          "type": "box",
+          "node": "followup",
+          "theme": "green",
+          "title": "Soins critiques ≥ 24 h & suivi génétique / centre de référence",
+          "left": true,
+          "small": true,
+          "bullets": [
+            "Soins critiques **≥ 24 h** : surveiller recrudescence, **syndrome des loges**, **CIVD** *(éviter TXA — AoA 2020)*",
+            "Déclaration **EIGS / pharmacovigilance** · **Centre réf. HM** *(Paris R.-Debré, Lille, Marseille Timone, Grenoble)*",
+            "Génétique **RYR1 / CACNA1S / STAC3** · test négatif n’exclut pas → **IVCT** = seul gold standard d’exclusion"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "signs": {
+      "title": "Signes précoces vs tardifs d’hyperthermie maligne",
+      "theme": "green",
+      "badge": "Reconnaissance",
+      "points": [
+        "Déclencheurs : tous halogénés volatils (sévoflurane, desflurane, isoflurane, et méthoxyflurane / Penthrox® à éviter selon EMHG janv. 2025) et succinylcholine.",
+        "Signes précoces (ne PAS attendre la fièvre !) : ascension inexpliquée de l’EtCO₂, tachycardie sinusale, rigidité musculaire ou spasme des masséters.",
+        "Signes tardifs : hyperthermie rapide (+1 à 2 °C / 5–10 min), acidose mixte, hyperkaliémie, arythmies, urines porto (myoglobinurie), rhabdomyolyse, CIVD."
+      ]
+    },
+    "diffs": {
+      "title": "Diagnostics différentiels majeurs",
+      "theme": "violet",
+      "badge": "EMHG v2024",
+      "points": [
+        "Anesthésie ou analgésie insuffisante, hypoventilation, chaux sodée épuisée / valve bloquée.",
+        "Absorption de CO₂ (cœlioscopie, emphysème sous-cutané).",
+        "Sepsis, crise thyrotoxique, phéochromocytome, réaction transfusionnelle.",
+        "Syndrome malin des neuroleptiques (SMN).",
+        "Syndrome sérotoninergique (ajout explicite de l’EMHG v2024)."
+      ]
+    },
+    "actions": {
+      "title": "Élimination des halogénés et filtres à charbon actif (ACF)",
+      "theme": "blush",
+      "badge": "Urgence immédiate",
+      "branch": "immed",
+      "points": [
+        "Couper immédiatement les halogénés et démonter les évaporateurs ; passer en TIVA.",
+        "Ventiler en FiO₂ 100 %, débit de gaz frais ≥ 10 L/min, ventilation minute × 2 à 3.",
+        "NE PAS perdre de temps à changer circuit/respirateur : purger ≥ 90 s à ≥ 10 L/min puis poser une paire d’ACF (ex. Vapor-Clean®) sur les branches inspiratoire ET expiratoire (EMHG v2024).",
+        "Durée : < 5 ppm validé jusqu’à 12 h en préparation élective, mais ≥ 60 min seulement en crise aiguë → remplacer les ACF toutes les 60 min ou relayer sur un ventilateur de réanimation.",
+        "Mobiliser immédiatement plusieurs soignants et un stock cumulé allant jusqu’à 1 200 mg de dantrolène."
+      ]
+    },
+    "dantrolene": {
+      "title": "Agilus® 120 mg vs Dantrium® 20 mg vs Ryanodex®",
+      "theme": "red",
+      "badge": "Alerte ANSM 01/09/2025",
+      "branch": "dantro",
+      "points": [
+        "EMHG v2024 (adulte = enfant) : 2–2,5 mg/kg IV sur poids réel (max 300 mg/dose), répéter 2–2,5 mg/kg toutes les 10 min jusqu’à PaCO₂ < 6 kPa (45 mmHg) à VM normale ET baisse de T° centrale.",
+        "Divergence AoA UK 2020 : 2–3 mg/kg puis 1 mg/kg toutes les 5 min.",
+        "10 mg/kg n’est PAS un plafond strict (dépassable jusqu’à 1 200 mg ; réévaluer les différentiels si échec > 10 mg/kg).",
+        "Entretien non systématique (EMHG v2024) : reprendre 2–2,5 mg/kg /10 min si recrudescence (vs MHAUS US : 1 mg/kg /6 h × 24 h)."
+      ],
+      "callout": {
+        "tone": "danger",
+        "label": "Erreur mortelle potentielle (facteur 6)",
+        "text": "Agilus® 120 mg (commercialisé France 08/04/2025) contient 6× plus de dantrolène que Dantrium® 20 mg (arrêt fin 2025). Stocker séparément et NE JAMAIS combiner chez un même patient."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Spécialité",
+            "Eau PPI / flacon",
+            "Concentration",
+            "Mannitol"
+          ],
+          "rows": [
+            [
+              "Agilus® 120 mg (EU/FR)",
+              "20 mL (final 22,6 mL)",
+              "5,3 mg/mL",
+              "0 g (HP-β-CD)"
+            ],
+            [
+              "Dantrium® 20 mg (arrêt)",
+              "60 mL",
+              "0,33 mg/mL",
+              "3 g / flacon"
+            ],
+            [
+              "Ryanodex® 250 mg (USA)",
+              "5 mL",
+              "50 mg/mL",
+              "0,125 g (FDA seul)"
+            ]
+          ],
+          "title": "Comparatif des spécialités de dantrolène"
+        }
+      ]
+    },
+    "cooling": {
+      "title": "Refroidissement actif et protection rénale",
+      "theme": "blue",
+      "badge": "Thermorégulation & Rein",
+      "branch": "compl",
+      "points": [
+        "Perfuser 2 000–3 000 mL de cristalloïdes froids (4–8 °C) chez l’adulte (adapté au poids en pédiatrie), sans retarder le dantrolène.",
+        "Associer refroidissement externe (air pulsé au minimum, packs de glace aisselles/aines).",
+        "Arrêter dès T° centrale < 38,5 °C (EMHG v2024 ; corrige < 38 °C pour éviter l’hypothermie rebond).",
+        "Diurèse : AoA 2020 / MHAUS visent > 2 mL/kg/h (cristalloïdes ± furosémide ; attention, Agilus® ne contient aucun mannitol, contrairement à Dantrium®)."
+      ]
+    },
+    "hyperk": {
+      "title": "Hyperkaliémie en hyperthermie maligne",
+      "theme": "amber",
+      "badge": "Complication",
+      "branch": "compl",
+      "points": [
+        "Adulte (ERC 2025) : CaCl₂ 10 % 10 mL (1 g) IV sur 5 min OU gluconate de calcium 10 % 30 mL (3 g) IV sur 10 min (10 mL de gluconate est sous-dosé en Ca²⁺ !).",
+        "Transfert : insuline rapide 10 UI + 25 g glucose IV ; salbutamol 10–20 mg nébulisé.",
+        "Si ACR hyperkaliémique adulte : ajouter bicarbonate de sodium 50 mmol IV (voie séparée du calcium).",
+        "Enfant hors ACR : gluconate de calcium 10 % 0,5 mL/kg (50 mg/kg, max 30 mL ERC hors ACR). Si ACR pédiatrique : voir fiche ACR enfant (ERC 2025 retire Ca²⁺/bicar).",
+        "Préparer l’épuration extrarénale si hyperkaliémie réfractaire."
+      ]
+    },
+    "acidose": {
+      "title": "Correction de l’acidose",
+      "theme": "amber",
+      "badge": "Complication",
+      "branch": "compl",
+      "points": [
+        "La composante respiratoire relève prioritairement du dantrolène et de l’hyperventilation.",
+        "Bicarbonate de sodium IV uniquement si pH < 7,2 malgré ventilation adaptée : 1 mmol/kg (= 2 mL/kg à 4,2 % ou 1 mL/kg à 8,4 %), puis ajuster sur GDS."
+      ]
+    },
+    "aryth": {
+      "title": "Arythmies — Contre-indication absolue",
+      "theme": "amber",
+      "badge": "Complication",
+      "branch": "compl",
+      "points": [
+        "Traiter en priorité la cause : dantrolène, hyperkaliémie, acidose, hyperthermie.",
+        "Si persistance : amiodarone, sulfate de magnésium ou bêtabloquant (esmolol, métoprolol, propranolol)."
+      ],
+      "danger": "CONTRE-INDICATION ABSOLUE des inhibiteurs calciques (vérapamil, diltiazem) chez tout patient recevant du dantrolène : interaction létale provoquant hyperkaliémie sévère, BAV et collapsus cardiovasculaire."
+    },
+    "followup": {
+      "title": "Soins critiques, déclaration et bilan familial",
+      "theme": "green",
+      "badge": "Post-crise",
+      "branch": "post",
+      "points": [
+        "Surveillance en réanimation / soins critiques pendant ≥ 24 h (recrudescence possible, IRA, OAP).",
+        "Surveiller les loges musculaires (syndrome des loges) et la coagulation (CIVD ; ne pas donner d’acide tranexamique selon AoA UK 2020).",
+        "Déclaration EIGS + pharmacovigilance ; remise d’une carte d’alerte HM au patient.",
+        "Orientation vers un centre de référence HM (France : Paris Robert-Debré, Lille, Marseille La Timone ; biologie moléculaire Grenoble).",
+        "Génétique : gènes RYR1, CACNA1S, STAC3. Un résultat négatif N’EXCLUT PAS la sensibilité HM : seul l’IVCT (biopsie musculaire fraîche) est le gold standard d’exclusion. Dépistage familial recommandé."
+      ]
+    }
+  },
+  "footer": [
+    "**EMHG v2024** (*BJA* 2025;134:221) · **ANSM** 01/09/2025 (Agilus® 120 mg) · **AoA UK 2020** · **SFAR RPP 2019** · **ERC 2025**.",
+    "Outil d’aide cognitive — stocker Agilus® 120 mg et Dantrium® 20 mg séparément."
+  ]
+}

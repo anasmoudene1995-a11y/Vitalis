@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_gestion_crise",
+  "title": "PRINCIPES DE GESTION DE CRISE (FACTEURS HUMAINS)",
+  "subtitle": "Équipe / Bloc",
+  "updatedTag": "SFAR RPP / HAS 2026",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "lead",
+      "label": "Leadership & Rôles",
+      "tone": "blue"
+    },
+    {
+      "key": "comm",
+      "label": "Communication & SAED",
+      "tone": "green"
+    },
+    {
+      "key": "post",
+      "label": "10-pour-10 & Débrief",
+      "tone": "violet"
+    }
+  ],
+  "branchRules": {
+    "lead": {
+      "lead": "hl-blue",
+      "comm": "dim",
+      "post": "dim"
+    },
+    "comm": {
+      "lead": "soft",
+      "comm": "hl-green",
+      "post": "dim"
+    },
+    "post": {
+      "lead": "dim",
+      "comm": "soft",
+      "post": "hl-violet"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "lead",
+      "children": [
+        {
+          "type": "box",
+          "node": "lead_b",
+          "theme": "blue",
+          "title": "1. Mobiliser & répartir les rôles dès T0",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "**Appel à l’aide précoce** · annoncer la crise à voix haute",
+            "Désigner un **LEADER (« mains libres »)** + un **LECTEUR d’aide cognitive**",
+            "Attribuer nominativement : voies aériennes, drogues/VVP, traçabilité/temps"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arrow"
+    },
+    {
+      "type": "group",
+      "key": "comm",
+      "children": [
+        {
+          "type": "box",
+          "node": "comm_b",
+          "theme": "green",
+          "title": "2. Communication sécurisée (RPP SFAR)",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "**Boucle fermée :** nommer → ordre précis → répétition → confirmation",
+            "**SAED** lors des appels / renforts · encourager le **« oser dire » (*speaking up*)**",
+            "**Ambiance calme** · **zéro interruption** pendant la préparation des médicaments (R3.5)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arrow"
+    },
+    {
+      "type": "group",
+      "key": "post",
+      "children": [
+        {
+          "type": "box",
+          "node": "post_b",
+          "theme": "violet",
+          "title": "3. Conscience de situation & débriefing",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "**Point « 10 secondes pour 10 minutes » :** lutter contre l’effet tunnel / fixation",
+            "**Débriefing immédiat (defusing)** bienveillant après la crise (R1.3)",
+            "Vérifier le **réapprovisionnement** du matériel d’urgence et la traçabilité"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "lead_b": {
+      "title": "Leadership explicite et lecteur d’aide cognitive",
+      "theme": "blue",
+      "badge": "Organisation · R2.4",
+      "branch": "lead",
+      "points": [
+        "Un leader « mains libres » conserve une vue globale du patient et de l’équipe.",
+        "Un lecteur dédié lit l’aide cognitive à voix haute étape par étape pour éliminer les oublis sous stress."
+      ]
+    },
+    "comm_b": {
+      "title": "Boucle fermée, SAED et non-interruption",
+      "theme": "green",
+      "badge": "Communication · R1.2 / R3.5",
+      "branch": "comm",
+      "points": [
+        "Regarder la personne, l’appeler par son prénom, formuler une demande chiffrée et attendre la confirmation verbale.",
+        "Protéger la préparation médicamenteuse de toute interruption pour éviter les erreurs de dose ou d’ampoule."
+      ]
+    },
+    "post_b": {
+      "title": "Recalage collectif et débriefing à chaud",
+      "theme": "violet",
+      "badge": "Anti-fixation & Débriefing",
+      "branch": "post",
+      "points": [
+        "Le point « 10 pour 10 » permet de réévaluer les diagnostics différentiels lorsque le patient ne répond pas comme attendu.",
+        "Le débriefing immédiat (defusing) améliore les compétences non techniques et soutient l’équipe."
+      ]
+    }
+  },
+  "footer": "RPP SFAR Facteurs Humains en Situations Critiques · HAS avril 2026."
+}

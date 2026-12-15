@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_embolie_gazeuse",
+  "title": "EMBOLIE GAZEUSE PEROPÉRATOIRE",
+  "subtitle": "Adulte",
+  "updatedTag": "SFAR / ERC 2025",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "vein",
+      "label": "Veineuse & Choc VD",
+      "tone": "red"
+    },
+    {
+      "key": "ega",
+      "label": "EGA & OHB",
+      "tone": "violet"
+    }
+  ],
+  "branchRules": {
+    "vein": {
+      "top": "soft",
+      "vein": "hl-red",
+      "ega": "dim"
+    },
+    "ega": {
+      "top": "soft",
+      "vein": "dim",
+      "ega": "hl-violet"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "top",
+      "children": [
+        {
+          "type": "box",
+          "node": "recog",
+          "theme": "green",
+          "title": "Chute brutale EtCO₂ · tachycardie / hypotension aiguë",
+          "sub": "Chirurgie au-dessus du cœur, cœlioscopie, hystéroscopie, KTC · ETO / Doppler précordial",
+          "width": "md"
+        },
+        {
+          "type": "arrow"
+        },
+        {
+          "type": "box",
+          "node": "stop_air",
+          "theme": "red",
+          "width": "lg",
+          "left": true,
+          "iconLines": [
+            {
+              "icon": "phone",
+              "text": "Appel à l’aide · STOP entrée d’air : inonder NaCl 0,9 %, cire à os, exsuffler, abaisser site",
+              "bold": true
+            },
+            {
+              "icon": "lungs",
+              "text": "**FiO₂ 100 %** · **COUPER N₂O** · normocapnie · **éviter PEP élevée** (shunt FOP / VD)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 2
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2-stretch",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "vein",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "red",
+                "branch": "vein",
+                "node": "vein_det",
+                "title": "Embolie veineuse & choc VD",
+                "sub": "Support hémodynamique & air lock"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "vein_det",
+                "theme": "red",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "**Remplissage cristalloïdes** (zéro glucosé) → PVC 10–15 cmH₂O",
+                  "**Noradrénaline** (PAM ≥ 65–70) ± **adrénaline** (10–100 µg puis IVSE) si défaillance VD",
+                  "**Aspiration sur KTC** uniquement si déjà en place (15–20 mL)",
+                  "**Durant (DLG + Trendelenburg)** uniquement si veineuse + faisable",
+                  "**Si PAS < 50 réfractaire / ACR :** **MCE immédiat** (ERC 2025)"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "ega",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "violet",
+                "branch": "ega",
+                "node": "ega_det",
+                "title": "Embolie artérielle (EGA) & OHB",
+                "sub": "Passage paradoxal (FOP 10–35 %)"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "ega_det",
+                "theme": "violet",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "Dépister : déficit neuro, retard de réveil, convulsions, ischémie myocardique",
+                  "**Décubitus dorsal plat** *(Trendelenburg DÉCONSEILLÉ en EGA)*",
+                  "**Oxygénothérapie hyperbare (OHB)** précoce (**< 6 h**, 2,5–2,8 ATA)",
+                  "Bénéfice maintenu **> 48 h** · **TDM normal ≠ exclusion**",
+                  "Surveiller un **rebond neurologique** post-OHB"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "nodes": {
+    "recog": {
+      "title": "Signes précoces d’embolie gazeuse",
+      "theme": "green",
+      "badge": "Détection précoce",
+      "points": [
+        "Chute brutale de l’EtCO₂ par augmentation de l’espace mort alvéolaire et baisse du débit pulmonaire.",
+        "L’ETO (microbulles + FOP) et le Doppler précordial (dès 0,25 mL d’air) sont les monitorages les plus sensibles.",
+        "Un bolus veineux rapide de 200–300 mL est potentiellement létal ; au-delà de 0,3–0,4 mL/kg/min, le filtre pulmonaire est dépassé."
+      ]
+    },
+    "stop_air": {
+      "title": "Interrompre l’entrée d’air et purger l’azote",
+      "theme": "red",
+      "badge": "Actions immédiates",
+      "points": [
+        "Inonder immédiatement le champ opératoire au NaCl 0,9 % ou compresses humides, cire à os sur les berges osseuses, arrêter toute insufflation.",
+        "Abaisser la zone opératoire sous le niveau de l’oreillette droite dès que possible ; compression jugulaire bilatérale prudente en neurochirurgie.",
+        "FiO₂ 100 % et arrêt absolu du N₂O ; éviter une PEP élevée qui augmente la pression OD et favorise un passage par un FOP."
+      ]
+    },
+    "vein_det": {
+      "title": "Gestion hémodynamique et piège gazeux du VD",
+      "theme": "red",
+      "badge": "Embolie veineuse · Support CV",
+      "branch": "vein",
+      "points": [
+        "Remplissage par cristalloïdes isotoniques (jamais de glucosé) pour élever la PVC à 10–15 cmH₂O et réduire le gradient d’aspiration.",
+        "Noradrénaline IVSE (0,05–1 µg/kg/min) pour PAM ≥ 65–70 mmHg ; ajouter adrénaline (bolus 10–100 µg puis IVSE) si défaillance droite.",
+        "Ne jamais retarder la réanimation pour poser un KTC : aspirer (15–20 mL) uniquement si un KTC est déjà en place.",
+        "En cas d’ACR ou PAS < 50 mmHg réfractaire (ERC 2025), le MCE fragmente le bouchon gazeux du VD aussi efficacement que la position de Durant."
+      ]
+    },
+    "ega_det": {
+      "title": "Embolie gazeuse artérielle paradoxale et OHB",
+      "theme": "violet",
+      "badge": "EGA & Caisson hyperbare",
+      "branch": "ega",
+      "points": [
+        "Le diagnostic d’EGA cérébrale est clinique : ne jamais retarder le transfert hyperbare pour un TDM cérébral (souvent normal).",
+        "Maintenir le décubitus dorsal plat (la position de Trendelenburg aggrave l’œdème cérébral et l’HTIC).",
+        "L’OHB (2,5–2,8 ATA) réduit mécaniquement le volume des bulles et bloque la thrombo-inflammation : efficacité maximale < 6 h mais bénéfice démontré au-delà de 48 h."
+      ]
+    }
+  },
+  "footer": "Aide cognitive SFAR / CAMR · ERC 2025 · Contacter précocement le centre hyperbare de référence en cas d’EGA."
+}

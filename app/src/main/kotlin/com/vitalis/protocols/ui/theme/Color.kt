@@ -12,13 +12,13 @@ import androidx.compose.material.icons.rounded.PregnantWoman
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 
-// Brand & Chrome — SRLF-inspired Vibrant Azure + Uniform White Canvas
-val NavyDeep = Color(0xFF0865B5)
-val NavyPrimary = Color(0xFF0984E2)
-val NavySurface = Color(0xFF0B7AD6)
-val NavyBorder = Color(0xFF2A8AE0)
-val CyanAccent = Color(0xFF0984E2)
-val CyanBright = Color(0xFF38BDF8)
+// Brand & Chrome — Emerald-Teal harmonized with Vitalis V-logo + White Dashboard Canvas
+val NavyDeep = Color(0xFF016A5E)
+val NavyPrimary = Color(0xFF028A78)
+val NavySurface = Color(0xFF037D6E)
+val NavyBorder = Color(0xFF1A9E8D)
+val CyanAccent = Color(0xFF029582)
+val CyanBright = Color(0xFF6EE7C8)
 
 val TechniquesYellow = Color(0xFFF5DA11)
 val TechniquesOnYellow = Color(0xFF1E293B)
@@ -31,13 +31,13 @@ val LightOnSurface = Color(0xFF0F172A)
 val LightOnSurfaceMuted = Color(0xFF475569)
 val LightOutline = Color(0xFFD5DDE8)
 
-// Dark mode surfaces (low-glare deep navy for night shifts)
-val DarkBackground = Color(0xFF0E1726)
-val DarkSurface = Color(0xFF112038)
-val DarkSurfaceVariant = Color(0xFF1A2D4C)
+// Dark mode surfaces (low-glare deep emerald-slate for night shifts)
+val DarkBackground = Color(0xFF081A18)
+val DarkSurface = Color(0xFF0E2623)
+val DarkSurfaceVariant = Color(0xFF163531)
 val DarkOnSurface = Color(0xFFF1F5F9)
-val DarkOnSurfaceMuted = Color(0xFFA3B5CE)
-val DarkOutline = Color(0xFF284066)
+val DarkOnSurfaceMuted = Color(0xFFA7C7C1)
+val DarkOutline = Color(0xFF224B45)
 
 // Clinical semantic accents
 val AlertRedLight = Color(0xFFFEF2F2)

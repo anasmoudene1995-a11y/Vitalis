@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_intubation_difficile_enfant",
+  "title": "Intubation difficile chez l’enfant",
+  "subtitle": "Pédiatrie",
+  "updatedTag": "ESAIC 2024 / SFAR",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "slate"
+    },
+    {
+      "key": "prev",
+      "label": "ID prévue",
+      "tone": "blue"
+    },
+    {
+      "key": "nonprev",
+      "label": "ID non prévue",
+      "tone": "amber"
+    },
+    {
+      "key": "cico",
+      "label": "CICO par âge",
+      "tone": "red"
+    },
+    {
+      "key": "post",
+      "label": "Confirm. & Extub.",
+      "tone": "green"
+    }
+  ],
+  "branchRules": {
+    "prev": {
+      "prev": "hl-blue",
+      "nonprev": "dim",
+      "dsg": "soft",
+      "cico": "dim",
+      "post": "soft"
+    },
+    "nonprev": {
+      "prev": "dim",
+      "nonprev": "hl-amber",
+      "dsg": "hl-amber",
+      "cico": "soft",
+      "post": "soft"
+    },
+    "cico": {
+      "prev": "dim",
+      "nonprev": "soft",
+      "dsg": "soft",
+      "cico": "hl-red",
+      "post": "dim"
+    },
+    "post": {
+      "prev": "dim",
+      "nonprev": "dim",
+      "dsg": "dim",
+      "cico": "dim",
+      "post": "hl-green"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "prev",
+      "children": [
+        {
+          "type": "split",
+          "theme": "blue",
+          "branch": "prev",
+          "node": "prev_prep",
+          "title": "1 · INTUBATION DIFFICILE PRÉVUE",
+          "sub": "Time-out · Senior + ORL · VVP pré-induction · ECMO standby si extrême"
+        },
+        {
+          "type": "arrow",
+          "sm": true
+        },
+        {
+          "type": "cols",
+          "layout": "grid-2-stretch",
+          "columns": [
+            [
+              {
+                "type": "box",
+                "node": "prev_prep",
+                "theme": "blue",
+                "title": "Maintien ventilation spontanée",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "Sévoflurane **FiO₂ 100 %** *(ou sédation IV)*",
+                  "**O₂ apnéique / passive** *(**GRADE 1B** nouveau-né : 0,2 L/kg/min à 5 L/min ou ONHD)*",
+                  "Valve limitatrice de pression"
+                ]
+              }
+            ],
+            [
+              {
+                "type": "box",
+                "node": "prev_tech",
+                "theme": "blue",
+                "title": "Abord indirect d’emblée",
+                "note": "Échec → DSG 2G + fibro · réveil · abord ORL *(≠ Fastrach™)*.",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**VL lame standard** *(< 1 an : **1B**)*",
+                  "**Fibroscopie** *(nasale si OB limitée, **1C**)* / hybride",
+                  "Bronchoscope rigide ORL *(sténose, **2C**)*"
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "divider",
+      "text": "Intubation difficile non prévue (échec 2 tentatives)"
+    },
+    {
+      "type": "group",
+      "key": "nonprev",
+      "children": [
+        {
+          "type": "split",
+          "theme": "amber",
+          "branch": "nonprev",
+          "node": "vmf_prio",
+          "title": "2 · INTUBATION DIFFICILE NON PRÉVUE",
+          "sub": "Arrêter laryngoscopie dès SpO₂ < 95 % · Priorité absolue à la VMF"
+        },
+        {
+          "type": "arrow",
+          "sm": true
+        },
+        {
+          "type": "box",
+          "node": "vmf_prio",
+          "theme": "blush",
+          "title": "VMF prioritaire : < 15–20 cmH₂O (< 1 an) · < 20–25 cmH₂O (enfant)",
+          "tag": "P plafonnée",
+          "left": true,
+          "small": true,
+          "bullets": [
+            "Écarter causes **fonctionnelles** *(AG légère, laryngospasme, rigidité opioïdes → curare si VS non requise **1C**)*",
+            "Écarter causes **anatomiques** *(rouleau épaules, 2 mains/2 pers., Guédel ± nasopharyngée)*",
+            "**Décompression gastrique** par sonde oro-/nasogastrique"
+          ]
+        },
+        {
+          "type": "arrow",
+          "sm": true
+        },
+        {
+          "type": "box",
+          "node": "vl_step",
+          "theme": "amber",
+          "title": "Vidéolaryngoscopie à lame STANDARD adaptée à l’âge (< 1 an : GRADE 1B)",
+          "tag": "Max 4 total",
+          "left": true,
+          "small": true,
+          "bullets": [
+            "**Changer technique / opérateur** à chaque essai *(PeDI : LD 3 % vs VL 55 % / fibro 54 %)*",
+            "Max **4 tentatives total** *(1 + 3 senior, ESAIC 2024 · **2 brèves** si critique, ERC 2025)*",
+            "Lame **hyperangulée** uniquement si échec standard + **stylet obligatoire (1C)**",
+            "Sonde à **ballonnet > 3 kg** *(P ≤ 20 cmH₂O SFAR ; ≤ 20–30 ESAIC)*"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arrow"
+    },
+    {
+      "type": "group",
+      "key": "dsg",
+      "children": [
+        {
+          "type": "side_pair",
+          "leftEl": {
+            "type": "box",
+            "node": "dsg_n",
+            "theme": "amber",
+            "title": "DSG de 2e génération",
+            "tag": "GRADE 1B",
+            "left": true,
+            "small": true,
+            "bullets": [
+              "Drain gastrique · P coussinet **≤ 40 cmH₂O**",
+              "**Supprimer Fastrach™ > 30 kg** *(obsolète)*"
+            ]
+          },
+          "rightEl": {
+            "type": "box",
+            "node": "dsg_ok",
+            "theme": "green",
+            "title": "Options",
+            "left": true,
+            "small": true,
+            "bullets": [
+              "**Réveil** *(par défaut)*",
+              "**IOT fibro** via DSG *(≠ aveugle)*",
+              "Poursuite sous DSG"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "arrow"
+    },
+    {
+      "type": "group",
+      "key": "cico",
+      "children": [
+        {
+          "type": "cols",
+          "layout": "grid-3",
+          "columns": [
+            [
+              {
+                "type": "box",
+                "node": "cico_inf",
+                "theme": "red",
+                "title": "Trachéotomie chirurgicale",
+                "step": "< 1 an",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**Crico chir. & aiguille NON ADAPTÉES**",
+                  "ORL / opérateur le plus expérimenté"
+                ]
+              }
+            ],
+            [
+              {
+                "type": "box",
+                "node": "cico_child",
+                "theme": "red",
+                "title": "ORL / Trachéotomie chir.",
+                "step": "1–8 ans",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "Ou bronchoscopie rigide",
+                  "Aiguille / O₂ transtrach. = ultime recours controversé"
+                ]
+              }
+            ],
+            [
+              {
+                "type": "box",
+                "node": "cico_old",
+                "theme": "red",
+                "title": "Algorithme adulte SMS",
+                "step": "> 8 ans",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "Scalpel – Mandrin – Sonde adaptée",
+                  "**ECMO** si centre équipé *(tout âge)*"
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "gap"
+    },
+    {
+      "type": "group",
+      "key": "post",
+      "children": [
+        {
+          "type": "box",
+          "node": "post_n",
+          "theme": "green",
+          "title": "Confirmation, extubation sécurisée & carte d’ID",
+          "left": true,
+          "small": true,
+          "bullets": [
+            "Auscultation + **capnographie continue (1C)** ± 2e regard VL / échographie *(faux nég. prématuré 16–31 %)*",
+            "Extubation de jour : **corticoïdes ± adrénaline néb. (1C)** · **HFNO / CPAP / NIPPV (1B)** · **carte ID aux parents**"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "prev_prep": {
+      "title": "Dépistage, préparation et oxygénation apnéique",
+      "theme": "blue",
+      "badge": "ID prévue",
+      "branch": "prev",
+      "points": [
+        "Anamnèse + examen : micro-/rétrognathie, OB limitée, asymétrie faciale, fente, masse orale/cervicale, rachis fixé, Pierre Robin / Crouzon / Treacher-Collins (scores adultes non validés < 1 an — 1C).",
+        "Time-out, senior + ORL disponible, VVP avant induction dès que possible, discuter ECMO en standby si ID extrême prévue.",
+        "Oxygénation apnéique systématique chez tout nouveau-né (ESAIC 2024 GRADE 1B) : bas débit 0,2 L/kg/min jusqu’à 5 L/min, ONHD (Hodgson 2022 : 50 % vs 32 % succès 1er essai), lame oxygénante (Oxiport®) ou sonde nasopharyngée avec valve limitatrice de pression."
+      ]
+    },
+    "prev_tech": {
+      "title": "Choix de la technique d’intubation",
+      "theme": "blue",
+      "badge": "ID prévue",
+      "branch": "prev",
+      "points": [
+        "VL à lame standard adaptée à l’âge (Miller/Macintosh) en 1re intention < 1 an (GRADE 1B).",
+        "Fibroscopie souple (voie nasale si ouverture buccale limitée — GRADE 1C) ou technique hybride VL + fibroscope.",
+        "Bronchoscope rigide ORL en cas d’œdème glottique/sous-glottique, sténose ou compression extrinsèque (GRADE 2C)."
+      ]
+    },
+    "vmf_prio": {
+      "title": "VMF optimisée et décompression gastrique",
+      "theme": "blush",
+      "badge": "Priorité oxygénation",
+      "branch": "nonprev",
+      "points": [
+        "Interrompre immédiatement la laryngoscopie dès SpO₂ < 95 % (SFAR/ADARPEF) ou désaturation/bradycardie (ERC 2025).",
+        "Pressions max : < 15–20 cmH₂O chez le nourrisson (< 15 cmH₂O aide cognitive SFAR) ; < 20–25 cmH₂O chez l’enfant.",
+        "Causes fonctionnelles : approfondir l’anesthésie (1B), traiter un laryngospasme, curariser si VS non requise (1C).",
+        "Causes anatomiques : position neutre + rouleau sous les épaules, subluxation 2 mains / 2 personnes, canule de Guédel ± nasopharyngée.",
+        "Décompression gastrique systématique par sonde oro-/nasogastrique dès distension."
+      ]
+    },
+    "vl_step": {
+      "title": "Vidéolaryngoscopie, tentatives et sondes à ballonnet",
+      "theme": "amber",
+      "badge": "ESAIC 2024 / PeDI",
+      "branch": "nonprev",
+      "points": [
+        "VL à lame standard (Miller/Mac) en 1re intention chez tout < 1 an (1B ; décubitus latéral 1C) : essai VISI < 6,5 kg (92 % vs 81 %), Riva 2023 (89 % vs 79 % sans désaturation).",
+        "Lame hyperangulée réservée à l’échec des lames standards (stylet obligatoire, 1C).",
+        "Registre PeDI (1 018 ID ; 20 % complications, 2 % ACR) : succès 1er essai LD = 3 % vs fibro = 54 % vs VL = 55 % ; surrisque dès > 2 essais et poids < 10 kg.",
+        "Max 4 tentatives total (1 + 3 senior, ESAIC 2024) ; max 2 brèves chez l’enfant critique (ERC 2025 PLS).",
+        "Sondes à ballonnet sûres dès > 3 kg (1C ; non ballonnées possibles si prématuré/< 3 kg) ; pression ≤ 20 cmH₂O (SFAR) à ≤ 20–30 cmH₂O (ESAIC). Profondeur orale nouveau-né à terme : 7–8–9 cm (poids + 6 cm)."
+      ]
+    },
+    "dsg_n": {
+      "title": "DSG de 2e génération vs Fastrach™",
+      "theme": "amber",
+      "badge": "Sauvetage DSG",
+      "branch": "nonprev",
+      "points": [
+        "Insertion précoce dès échec d’IOT ou VMF inadéquate (ESAIC 1B ; SFAR R3 1+ ; P coussinet ≤ 40 cmH₂O).",
+        "En réanimation néonatale ≥ 34 SA : pose plus rapide que l’IOT (32 vs 66 s).",
+        "Le Fastrach™ (> 30 kg) est retiré car obsolète : utiliser un DSG de 2e génération adapté au poids (drain gastrique, meilleure étanchéité)."
+      ]
+    },
+    "dsg_ok": {
+      "title": "Conduite après oxygénation rétablie",
+      "theme": "green",
+      "badge": "Succès DSG",
+      "branch": "nonprev",
+      "points": [
+        "1. Réveiller l’enfant (option la plus sûre par défaut).",
+        "2. Intubation fibroscopique guidée à travers le DSG (JAMAIS à l’aveugle).",
+        "3. Poursuivre l’intervention sous DSG si urgente et compatible."
+      ]
+    },
+    "cico_inf": {
+      "title": "Abord cervical chez le nouveau-né / nourrisson (< 1 an)",
+      "theme": "red",
+      "badge": "CICO · < 1 an",
+      "branch": "cico",
+      "points": [
+        "Trachéotomie chirurgicale d’urgence par l’ORL ou le clinicien le plus compétent (canule ou sonde à ballonnet adaptée).",
+        "Antagonisation par sugammadex discutable après rocuronium mais ne lève pas un obstacle anatomique et ne doit jamais retarder l’abord cervical.",
+        "ECMO de sauvetage si disponible."
+      ],
+      "danger": "La cricothyroïdotomie chirurgicale ET percutanée à l’aiguille sont NON ADAPTÉES < 1 an (membrane minuscule, angle vertical, trachée très compressible → taux massif d’échec et de perforation trachéale postérieure)."
+    },
+    "cico_child": {
+      "title": "Abord cervical chez l’enfant de 1 à 8 ans",
+      "theme": "red",
+      "badge": "CICO · 1–8 ans",
+      "branch": "cico",
+      "points": [
+        "Priorité absolue à l’ORL pour trachéotomie chirurgicale d’urgence ou bronchoscopie rigide.",
+        "La ponction cricothyroïdienne à la canule / oxygénation transtrachéale reste un ultime recours controversé (haut risque d’échec et de barotraumatisme).",
+        "Discuter ECMO de sauvetage en centre équipé."
+      ]
+    },
+    "cico_old": {
+      "title": "Abord cervical chez le grand enfant (> 8 ans)",
+      "theme": "red",
+      "badge": "CICO · > 8 ans",
+      "branch": "cico",
+      "points": [
+        "L’algorithme adulte devient applicable : cricothyroïdotomie chirurgicale SMS (Scalpel – Mandrin – Sonde à ballonnet adaptée au calibre trachéal).",
+        "Alerte ORL pour sécurisation définitive et ECMO si réfractaire en centre équipé."
+      ]
+    },
+    "post_n": {
+      "title": "Vérification endotrachéale et extubation planifiée",
+      "theme": "green",
+      "badge": "Confirmation & Extubation",
+      "branch": "post",
+      "points": [
+        "Confirmation : auscultation bilatérale symétrique + capnographie continue soutenue (1C). Si ID/complexe : second regard au VL et/ou échographie (11–17 s, ~100 % Se/Sp).",
+        "Piège néonatal : faux négatifs de l’EtCO₂ chez le grand prématuré (16–31 %).",
+        "Extubation : de jour, salle adaptée, matériel de réintubation prêt, ORL si haut risque (échangeur de sonde non recommandé en routine < 1 an).",
+        "Corticoïdes peropératoires ± adrénaline nébulisée (1C) ; support post-extubation HFNO, CPAP ou NIPPV (1B).",
+        "Débriefing, compte rendu écrit et carte/courrier d’ID remis aux parents."
+      ]
+    }
+  },
+  "footer": [
+    "**ESAIC / BJA 2024** (< 1 an) · **RFE SFAR/ADARPEF 2018** (1–8 ans) · **DAS/APA 2015** · **PeDI 2016** · **ASA 2022** · **ERC 2025**.",
+    "Outil d’aide cognitive — ne pas multiplier les laryngoscopies directes inefficaces."
+  ]
+}

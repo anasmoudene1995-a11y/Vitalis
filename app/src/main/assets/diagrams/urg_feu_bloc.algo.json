@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_feu_bloc",
+  "title": "FEU AU BLOC OPÉRATOIRE ET SUR PATIENT",
+  "subtitle": "Adulte / Bloc",
+  "updatedTag": "SFAR / ASA-APSF",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "va",
+      "label": "Feu voies aériennes",
+      "tone": "red"
+    },
+    {
+      "key": "patient",
+      "label": "Feu patient / champs",
+      "tone": "amber"
+    },
+    {
+      "key": "post",
+      "label": "Post-feu & Prévention",
+      "tone": "blue"
+    }
+  ],
+  "branchRules": {
+    "va": {
+      "top": "soft",
+      "va": "hl-red",
+      "patient": "dim",
+      "post": "soft"
+    },
+    "patient": {
+      "top": "soft",
+      "va": "dim",
+      "patient": "hl-amber",
+      "post": "soft"
+    },
+    "post": {
+      "top": "dim",
+      "va": "dim",
+      "patient": "dim",
+      "post": "hl-blue"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "top",
+      "children": [
+        {
+          "type": "box",
+          "node": "alerte",
+          "theme": "red",
+          "title": "Signe de feu (flash, flamme, « pop », fumée, chaleur)",
+          "sub": "**Annoncer à voix haute · Alarme incendie · Appel à l’aide · STOP bistouri / laser**",
+          "icon": "alert",
+          "width": "lg"
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 2
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2-stretch",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "va",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "red",
+                "branch": "va",
+                "node": "va_det",
+                "title": "Feu des voies aériennes",
+                "sub": "ORL, trachéotomie, laser",
+                "icon": "lungs"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "va_det",
+                "theme": "red",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "**4 gestes SIMULTANÉS :**",
+                  "1. **Couper O₂ / N₂O** (déconnecter circuit)",
+                  "2. **Extuber immédiatement** la sonde en feu",
+                  "3. Retirer fragments/compresses incandescents",
+                  "4. **Inonder au NaCl 0,9 %** / eau stérile",
+                  "Ventiler au **BAVU en air ambiant** → ré-IOT / trachéo"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "patient",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "amber",
+                "branch": "patient",
+                "node": "pat_det",
+                "title": "Feu patient / champs",
+                "sub": "Surface cutanée ou matériel"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "pat_det",
+                "theme": "amber",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "**Couper O₂ / N₂O** + débrancher respirateur (**BAVU air**)",
+                  "Débrancher sources électriques à proximité",
+                  "**Arracher et jeter au sol** champs / compresses en feu",
+                  "Éteindre sur patient au **NaCl 0,9 %** *(jamais alcool)*",
+                  "**Extincteur CO₂** sur sol/matériel *(patient si échec NaCl)*",
+                  "Si non maîtrisé : **évacuer + fermer portes + vannes gaz**"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "divider",
+      "text": "BILAN POST-FEU · PRÉVENTION (TRIANGLE DU FEU)"
+    },
+    {
+      "type": "group",
+      "key": "post",
+      "children": [
+        {
+          "type": "cols",
+          "layout": "grid-2-stretch",
+          "columns": [
+            [
+              {
+                "type": "box",
+                "node": "post_det",
+                "theme": "blue",
+                "title": "Bilan lésionnel & traçabilité",
+                "tag": "Post-feu",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "Vérifier **intégrité de la sonde** retirée",
+                  "**Fibroscopie bronchique systématique** (brûlures VA)",
+                  "Évaluer brûlures cutanées · GDS + **HbCO** · avis brûlés/réa",
+                  "**Conserver le matériel** intact · déclarer **EIG** · debriefing"
+                ]
+              }
+            ],
+            [
+              {
+                "type": "box",
+                "node": "prev_det",
+                "theme": "green",
+                "title": "Triangle du feu (chirurgie > T5 / VA)",
+                "tag": "Prévention",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**Comburant :** **FiO₂ < 30 %** (O₂/air) · **zéro N₂O**",
+                  "**Combustible :** séchage complet antiseptique alcoolique (zéro flaque)",
+                  "**Ignition :** bistouri/laser hors atmosphère enrichie en O₂",
+                  "Garder **NaCl 0,9 %** prêt sur la table en chirurgie à risque"
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "alerte": {
+      "title": "Déclencher l’alerte incendie au bloc",
+      "theme": "red",
+      "badge": "Alerte immédiate",
+      "points": [
+        "Annoncer « FEU » à voix haute pour coordonner immédiatement anesthésiste, chirurgien et IBODE.",
+        "Stopper sans délai la source d’ignition (bistouri électrique, laser, lumière froide)."
+      ]
+    },
+    "va_det": {
+      "title": "Conduite coordonnée (effet chalumeau)",
+      "theme": "red",
+      "badge": "Feu des voies aériennes",
+      "branch": "va",
+      "points": [
+        "Ne jamais hésiter à extuber : laisser une sonde brûler sous oxygène crée un effet chalumeau détruisant la trachée en quelques secondes.",
+        "Couper l’arrivée des gaz, extuber et inonder de NaCl 0,9 % simultanément.",
+        "Reprendre la ventilation au masque en air ambiant avant de ré-oxygéner ou ré-intuber (privilégier une sonde de plus petit calibre en cas d’œdème)."
+      ]
+    },
+    "pat_det": {
+      "title": "Extinction et mise en sécurité",
+      "theme": "amber",
+      "badge": "Feu sur patient / champs",
+      "branch": "patient",
+      "points": [
+        "Couper O₂ et N₂O (même sous lunettes/masque) et ventiler au BAVU en air ambiant.",
+        "Retirer immédiatement les champs et compresses enflammés du patient et les éteindre au sol.",
+        "Éteindre sur la peau avec du NaCl 0,9 % ou de l’eau stérile ; réserver l’extincteur CO₂ au matériel/sol ou au feu cutané persistant.",
+        "En cas de feu non maîtrisé ou fumées épaisses : évacuer le patient, fermer les portes et fermer les vannes de gaz de la salle."
+      ]
+    },
+    "post_det": {
+      "title": "Évaluation des brûlures et sécurisation",
+      "theme": "blue",
+      "badge": "Suites & Matériovigilance",
+      "branch": "post",
+      "points": [
+        "Contrôler la sonde retirée (pièces manquantes dans l’arbre bronchique) et réaliser une fibroscopie bronchique systématique après tout feu des voies aériennes.",
+        "Rechercher une intoxication aux fumées (GDS + HbCO) et demander un avis spécialisé brûlés/soins critiques.",
+        "Conserver tout matériel impliqué dans l’état pour l’enquête, déclarer l’EIG/matériovigilance et débriefer l’équipe."
+      ]
+    },
+    "prev_det": {
+      "title": "Rompre le triangle du feu",
+      "theme": "green",
+      "badge": "Prévention · ASA / APSF",
+      "branch": "post",
+      "points": [
+        "Le N₂O est un comburant équivalent à l’O₂ (50 % O₂ + 50 % N₂O = risque équivalent à 100 % O₂).",
+        "Pour toute chirurgie au-dessus de T5 ou des voies aériennes : FiO₂ < 30 % en O₂/air, séchage complet de l’antiseptique alcoolique sans poches de vapeur sous les champs."
+      ]
+    }
+  },
+  "footer": "Aides cognitives SFAR / CAMR · ASA / APSF Operating Room Fires · Connaître l’emplacement des vannes de gaz et extincteurs CO₂."
+}

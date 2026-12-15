@@ -1,6 +1,7 @@
 package com.vitalis.protocols
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,8 +22,8 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.MenuBook
-import androidx.compose.material.icons.rounded.Newspaper
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Vaccines
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -36,6 +37,7 @@ import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -50,6 +52,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.vitalis.protocols.ui.VitalisViewModel
 import com.vitalis.protocols.ui.screens.AboutScreen
+import com.vitalis.protocols.ui.screens.AntiInfectieuxScreen
 import com.vitalis.protocols.ui.screens.BookmarksScreen
 import com.vitalis.protocols.ui.screens.CalculatorsScreen
 import com.vitalis.protocols.ui.screens.ChapterDetailScreen
@@ -58,7 +61,6 @@ import com.vitalis.protocols.ui.screens.HelpScreen
 import com.vitalis.protocols.ui.screens.HistoryScreen
 import com.vitalis.protocols.ui.screens.HomeScreen
 import com.vitalis.protocols.ui.screens.IndexScreen
-import com.vitalis.protocols.ui.screens.NewsScreen
 import com.vitalis.protocols.ui.screens.ProtocolReaderScreen
 import com.vitalis.protocols.ui.screens.TechniquesScreen
 import com.vitalis.protocols.ui.theme.CyanBright
@@ -85,7 +87,6 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
   }
 
   val openDrawer: () -> Unit = { scope.launch { drawerState.open() } }
-  val unreadNewsCount = catalog.news.count { !prefs.readNewsIds.contains(it.id) }
 
   val bottomBar: @Composable () -> Unit = {
     VitalisBottomBar(
@@ -110,7 +111,10 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
           Image(
             painter = painterResource(id = R.drawable.vitalis_logo),
             contentDescription = "Logo Vitalis",
-            modifier = Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)),
+            modifier =
+              Modifier.size(44.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(10.dp)),
           )
           Spacer(modifier = Modifier.width(12.dp))
           Column {
@@ -148,12 +152,9 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
         DrawerItem("Techniques", Icons.Rounded.MedicalServices, currentKey == TechniquesKey) {
           navigateTopLevel(TechniquesKey)
         }
-        DrawerItem(
-          label = "Actualités",
-          icon = Icons.Rounded.Newspaper,
-          selected = currentKey == NewsKey,
-          badge = unreadNewsCount.takeIf { it > 0 }?.toString(),
-        ) { navigateTopLevel(NewsKey) }
+        DrawerItem("Anti-infectieux", Icons.Rounded.Vaccines, currentKey == AntiInfectieuxKey) {
+          navigateTopLevel(AntiInfectieuxKey)
+        }
 
         Spacer(modifier = Modifier.height(8.dp))
         HorizontalDivider(color = NavyBorder)
@@ -212,27 +213,31 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
           }
 
           entry<ProtocolDetailKey> { key ->
-            val protocol = viewModel.protocolById(key.protocolId) ?: catalog.protocols.first()
-            val specialty = viewModel.specialtyById(protocol.specialtyId)
-            val linkedDrugs = protocol.linkedDrugIds.mapNotNull { viewModel.drugById(it) }
-            ProtocolReaderScreen(
-              protocol = protocol,
-              specialty = specialty,
-              linkedDrugs = linkedDrugs,
-              disclaimer = catalog.disclaimer,
-              isBookmarked = prefs.bookmarkedProtocolIds.contains(protocol.id),
-              highlightedBlockIds = prefs.highlightsByProtocol[protocol.id].orEmpty(),
-              fontScale = prefs.fontScale,
-              themeMode = prefs.themeMode,
-              onVisit = { viewModel.recordProtocolVisit(protocol) },
-              onBack = { backStack.removeLastOrNull() },
-              onToggleBookmark = { viewModel.toggleBookmark(protocol.id) },
-              onToggleHighlight = { blockId -> viewModel.toggleHighlight(protocol.id, blockId) },
-              onClearHighlights = { viewModel.clearHighlights(protocol.id) },
-              onIncreaseFont = viewModel::increaseFontSize,
-              onDecreaseFont = viewModel::decreaseFontSize,
-              onOpenDrug = { drugId -> backStack.add(DrugDetailKey(drugId)) },
-            )
+            val protocol = viewModel.protocolById(key.protocolId) ?: catalog.protocols.firstOrNull()
+            if (protocol == null) {
+              LaunchedEffect(key.protocolId) { backStack.removeLastOrNull() }
+            } else {
+              val specialty = viewModel.specialtyById(protocol.specialtyId)
+              val linkedDrugs = protocol.linkedDrugIds.mapNotNull { viewModel.drugById(it) }
+              ProtocolReaderScreen(
+                protocol = protocol,
+                specialty = specialty,
+                linkedDrugs = linkedDrugs,
+                disclaimer = catalog.disclaimer,
+                isBookmarked = prefs.bookmarkedProtocolIds.contains(protocol.id),
+                highlightedBlockIds = prefs.highlightsByProtocol[protocol.id].orEmpty(),
+                fontScale = prefs.fontScale,
+                themeMode = prefs.themeMode,
+                onVisit = { viewModel.recordProtocolVisit(protocol) },
+                onBack = { backStack.removeLastOrNull() },
+                onToggleBookmark = { viewModel.toggleBookmark(protocol.id) },
+                onToggleHighlight = { blockId -> viewModel.toggleHighlight(protocol.id, blockId) },
+                onClearHighlights = { viewModel.clearHighlights(protocol.id) },
+                onIncreaseFont = viewModel::increaseFontSize,
+                onDecreaseFont = viewModel::decreaseFontSize,
+                onOpenDrug = { drugId -> backStack.add(DrugDetailKey(drugId)) },
+              )
+            }
           }
 
           entry<IndexKey> { key ->
@@ -249,13 +254,17 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
           }
 
           entry<DrugDetailKey> { key ->
-            val drug = viewModel.drugById(key.drugId) ?: catalog.drugs.first()
-            DrugDetailScreen(
-              drug = drug,
-              onVisit = { viewModel.recordDrugVisit(drug) },
-              onBack = { backStack.removeLastOrNull() },
-              onOpenCrClCalculator = { backStack.add(CalculatorsKey(initialTab = 1)) },
-            )
+            val drug = viewModel.drugById(key.drugId) ?: catalog.drugs.firstOrNull()
+            if (drug == null) {
+              LaunchedEffect(key.drugId) { backStack.removeLastOrNull() }
+            } else {
+              DrugDetailScreen(
+                drug = drug,
+                onVisit = { viewModel.recordDrugVisit(drug) },
+                onBack = { backStack.removeLastOrNull() },
+                onOpenCrClCalculator = { backStack.add(CalculatorsKey(initialTab = 1)) },
+              )
+            }
           }
 
           entry<CalculatorsKey> { key ->
@@ -289,12 +298,11 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
             )
           }
 
-          entry<NewsKey> {
-            NewsScreen(
-              articles = catalog.news,
-              readIds = prefs.readNewsIds,
+          entry<AntiInfectieuxKey> {
+            AntiInfectieuxScreen(
+              protocols = catalog.antiInfectieux,
               onOpenDrawer = openDrawer,
-              onMarkRead = viewModel::markNewsRead,
+              onOpenProtocol = { backStack.add(ProtocolDetailKey(it)) },
             )
           }
 

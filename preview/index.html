@@ -6,14 +6,14 @@
   <title>Vitalis — Aperçu interactif (avant build APK)</title>
   <style>
     :root {
-      --bg: #eef2f7;
+      --bg: #edf7f5;
       --panel: #ffffff;
       --border: #d5dde8;
       --fg: #0f172a;
       --muted: #475569;
-      --navy: #0984e2;
-      --navy-deep: #0865b5;
-      --cyan: #0984e2;
+      --navy: #028a78;
+      --navy-deep: #016a5e;
+      --cyan: #029582;
       --phone-bg: #ffffff;
       --phone-card: #ffffff;
       --phone-muted-bg: #f3f6fa;
@@ -27,12 +27,12 @@
       --hl-border: #d97706;
     }
     .phone-dark {
-      --phone-bg: #0e1726;
-      --phone-card: #112038;
-      --phone-muted-bg: #1a2d4c;
-      --phone-border: #284066;
+      --phone-bg: #081a18;
+      --phone-card: #0e2623;
+      --phone-muted-bg: #163531;
+      --phone-border: #224b45;
       --phone-fg: #f1f5f9;
-      --phone-muted: #a3b5ce;
+      --phone-muted: #a7c7c1;
       --alert-bg: #2d1219;
       --alert-border: #7f1d1d;
       --alert-fg: #fca5a5;
@@ -63,10 +63,10 @@
     .phone-shell {
       width: 390px;
       height: 800px;
-      background: #0b1220;
+      background: #062420;
       border-radius: 36px;
       padding: 12px;
-      box-shadow: 0 24px 60px rgba(11, 25, 46, 0.25);
+      box-shadow: 0 24px 60px rgba(1, 106, 94, 0.22);
       position: sticky;
       top: 20px;
     }
@@ -95,7 +95,7 @@
     }
     .topbar {
       height: 54px;
-      background: var(--navy);
+      background: linear-gradient(135deg, #01796b 0%, #039e85 100%);
       color: #fff;
       display: flex;
       align-items: center;
@@ -330,6 +330,35 @@
       color: var(--phone-muted);
       z-index: 2;
     }
+    .subchapter-card {
+      background: var(--phone-card);
+      border: 1px solid var(--phone-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 10px 14px;
+    }
+    .subchapter-hdr {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--phone-fg);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .subchapter-hdr:hover { filter: brightness(0.98); }
+    .subchapter-empty {
+      padding: 13px 14px;
+      font-size: 12px;
+      color: var(--phone-muted);
+      border-top: 1px solid var(--phone-border);
+    }
     .card {
       background: var(--phone-card);
       border: 1px solid var(--phone-border);
@@ -367,6 +396,304 @@
       background: var(--hl-bg);
       border-color: var(--hl-border);
     }
+    .diagram-card {
+      background: var(--phone-card);
+      border: 1px solid var(--phone-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    .diagram-card-hdr {
+      padding: 9px 12px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .diagram-preview {
+      background: #fff;
+      padding: 8px;
+    }
+    .diagram-preview img {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      height: auto;
+    }
+    .subchapter-cnt {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--phone-muted-bg);
+      color: var(--phone-muted);
+      flex-shrink: 0;
+    }
+    .algo-card {
+      container-type: inline-size;
+      background: var(--phone-card);
+      border: 1px solid var(--phone-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    .urg-proto-body .algo-card { margin: 0 0 12px; }
+    .algo-hdr {
+      padding: 10px 12px;
+      color: #fff;
+    }
+    .algo-hdr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .algo-hdr h3 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.25; }
+    .algo-hdr small { display: block; font-size: 11px; opacity: 0.9; margin-top: 2px; }
+    .algo-tag {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .algo-branch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 9px 10px;
+      background: var(--phone-muted-bg);
+      border-bottom: 1px solid var(--phone-border);
+    }
+    .algo-pill {
+      border: 1px solid var(--phone-border);
+      background: var(--phone-card);
+      color: var(--phone-fg);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .algo-pill.active { color: #fff; border-color: transparent; }
+    .algo-pill.tone-slate.active { background: #475569; }
+    .algo-pill.tone-dark.active { background: #1e293b; }
+    .algo-pill.tone-red.active { background: #dc2626; }
+    .algo-pill.tone-blue.active { background: #2563eb; }
+    .algo-pill.tone-green.active { background: #16a34a; }
+    .algo-pill.tone-teal.active { background: #0d9488; }
+    .algo-pill.tone-amber.active { background: #d97706; }
+    .algo-pill.tone-violet.active { background: #7c3AED; }
+    .algo-body { padding: 7px; display: flex; flex-direction: column; gap: 6px; }
+    .algo-group { display: flex; flex-direction: column; gap: 5px; transition: opacity 0.15s ease; }
+    .algo-group.state-dim { opacity: 0.28; }
+    .algo-group.state-soft { opacity: 0.72; }
+    .algo-group.hl-red, .algo-group.hl-blue, .algo-group.hl-green, .algo-group.hl-teal, .algo-group.hl-amber, .algo-group.hl-violet {
+      border-radius: 10px;
+      padding: 6px;
+      border: 2px solid #028a78;
+      background: rgba(2, 138, 120, 0.04);
+    }
+    .algo-group.hl-red { border-color: #dc2626; background: rgba(220,38,38,0.04); }
+    .algo-group.hl-blue { border-color: #2563eb; background: rgba(37,99,235,0.04); }
+    .algo-group.hl-green { border-color: #16a34a; background: rgba(22,163,74,0.04); }
+    .algo-group.hl-teal { border-color: #0d9488; background: rgba(13,148,136,0.04); }
+    .algo-group.hl-amber { border-color: #d97706; background: rgba(217,119,6,0.04); }
+    .algo-group.hl-violet { border-color: #7c3aed; background: rgba(124,58,237,0.04); }
+    .algo-box {
+      border-radius: 10px;
+      border: 1.2px solid #93c5fd;
+      background: #eff6ff;
+      color: #1e3a8a;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      line-height: 1.18;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      hyphens: auto;
+    }
+    .algo-box.clickable { cursor: pointer; }
+    .algo-box.clickable:hover { filter: brightness(0.98); }
+    .algo-box.t-green { background: #ecfdf5; border-color: #34d399; color: #064e3b; }
+    .algo-box.t-blush { background: #fff7f7; border-color: #fca5a5; color: #881337; }
+    .algo-box.t-red { background: #fef2f2; border-color: #f87171; color: #7f1d1d; }
+    .algo-box.t-amber { background: #fffbeb; border-color: #fbbf24; color: #78350f; }
+    .algo-box.t-teal { background: #f0fdfa; border-color: #2dd4bf; color: #134e4a; }
+    .algo-box.t-violet { background: #f5f3ff; border-color: #a78bfa; color: #4c1d95; }
+    .algo-box-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .algo-badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .algo-step { background: #1d4ed8; color: #fff; border-radius: 5px; padding: 1px 6px; font-size: 10px; font-weight: 700; }
+    .algo-box.t-green .algo-step { background: #047857; }
+    .algo-box.t-blush .algo-step { background: #be123c; }
+    .algo-box.t-red .algo-step { background: #b91c1c; }
+    .algo-box.t-amber .algo-step { background: #b45309; }
+    .algo-box.t-teal .algo-step { background: #0f766e; }
+    .algo-box.t-violet .algo-step { background: #6d28d9; }
+    .algo-tag-pill { background: rgba(0,0,0,0.08); border-radius: 5px; padding: 1px 6px; font-size: 10px; font-weight: 700; }
+    .algo-box-title { font-weight: 700; font-size: 12px; line-height: 1.18; display: flex; align-items: center; gap: 5px; overflow-wrap: break-word; hyphens: auto; }
+    .algo-box-sub { font-size: 11.5px; line-height: 1.18; opacity: 0.92; margin-top: 2px; overflow-wrap: break-word; hyphens: auto; }
+    .algo-bullets { margin: 4px 0 0; padding-left: 13px; }
+    .algo-bullets li { margin-bottom: 2px; line-height: 1.18; overflow-wrap: break-word; hyphens: auto; }
+    .algo-iconline { display: flex; align-items: flex-start; gap: 5px; font-size: 11.5px; line-height: 1.18; margin-top: 3px; overflow-wrap: break-word; hyphens: auto; }
+    .algo-split {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 10px;
+      color: #fff;
+      background: #1d4ed8;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.18;
+      cursor: pointer;
+    }
+    .algo-split.t-green { background: #047857; }
+    .algo-split.t-blush { background: #be123c; }
+    .algo-split.t-red { background: #b91c1c; }
+    .algo-split.t-amber { background: #b45309; }
+    .algo-split.t-teal { background: #0f766e; }
+    .algo-split.t-violet { background: #6d28d9; }
+    .algo-arrow { text-align: center; color: #64748b; font-size: 13px; line-height: 1; font-weight: 700; }
+    .algo-fork { text-align: center; color: #64748b; font-size: 13px; line-height: 1; font-weight: 700; }
+    .algo-cols { display: flex; flex-direction: column; width: 100%; gap: 6px; }
+    .algo-col { display: flex; flex-direction: column; gap: 5px; width: 100%; min-width: 0; }
+    .algo-col-sep { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+    .algo-col-sep::before, .algo-col-sep::after { content: ''; flex: 1; height: 1px; background: var(--phone-border); }
+    .algo-col-sep span {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--phone-muted-bg);
+      border: 1px solid var(--phone-border);
+      color: var(--phone-muted);
+      letter-spacing: 0.4px;
+    }
+    @container (min-width: 480px) {
+      .algo-body { padding: 10px; gap: 7px; }
+      .algo-box { padding: 8px 10px; font-size: 12px; line-height: 1.2; }
+      .algo-cols { flex-direction: row; align-items: stretch; gap: 8px; }
+      .algo-col { flex: 1 1 0; min-width: 200px; }
+      .algo-col-sep { display: none; }
+      .algo-fork { height: 14px; border-top: 2px solid #94a3b8; border-left: 2px solid #94a3b8; border-right: 2px solid #94a3b8; width: 54%; margin: 0 auto; border-radius: 4px 4px 0 0; font-size: 0; }
+      .algo-side-pair { flex-direction: row; }
+    }
+    .algo-side-pair { display: flex; flex-direction: column; gap: 7px; }
+    .algo-divider { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 10px; font-weight: 700; color: var(--phone-muted); text-transform: uppercase; }
+    .algo-divider::before, .algo-divider::after { content: ''; flex: 1; height: 1px; background: var(--phone-border); }
+    .algo-table-wrap { margin-top: 5px; border: 1px solid var(--phone-border); border-radius: 8px; overflow-x: auto; background: var(--phone-card); }
+    .algo-table-hdr { padding: 5px 8px; font-size: 11px; font-weight: 700; color: #fff; background: #028a78; }
+    .algo-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .algo-table th, .algo-table td { border-bottom: 1px solid var(--phone-border); padding: 5px 7px; text-align: left; }
+    .algo-table th { background: var(--phone-muted-bg); font-weight: 700; }
+    .algo-illus { display: block; width: 100%; max-width: 260px; height: auto; margin: 6px auto 0; border-radius: 6px; background: #fff; }
+    .algo-footer { background: var(--phone-muted-bg); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--phone-muted); line-height: 1.4; }
+    .algo-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 36, 32, 0.72);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .algo-drawer {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--phone-card);
+      color: var(--phone-fg);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+    }
+    .algo-drawer-hdr {
+      padding: 12px 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .algo-drawer-hdr button {
+      border: none;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .algo-drawer-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.45; }
+    .algo-callout { border-radius: 10px; padding: 10px 12px; font-size: 12.5px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; }
+    .algo-callout.danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+    .algo-acc { border: 1px solid var(--phone-border); border-radius: 10px; overflow: hidden; }
+    .algo-acc-hdr { width: 100%; border: none; background: transparent; color: var(--phone-fg); padding: 9px 11px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: left; }
+    .algo-acc-body { padding: 9px 11px; border-top: 1px solid var(--phone-border); font-size: 12px; }
+    .urg-acc {
+      background: var(--phone-card);
+      border: 1px solid var(--phone-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .urg-acc.alerts {
+      background: var(--alert-bg);
+      border-color: var(--alert-border);
+      color: var(--alert-fg);
+    }
+    .urg-acc-hdr {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .urg-acc-chev {
+      display: inline-flex;
+      opacity: 0.75;
+      transition: transform 0.14s ease;
+      flex-shrink: 0;
+    }
+    .urg-acc-body {
+      padding: 10px 13px;
+      border-top: 1px solid var(--phone-border);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .urg-acc.alerts .urg-acc-body { border-top-color: var(--alert-border); }
+    .urg-bullet-list { display: flex; flex-direction: column; gap: 6px; }
+    .urg-bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .urg-bullet-item.hl { background: var(--hl-bg); }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip {
       border: 1px solid var(--phone-border);
@@ -525,31 +852,27 @@
       <div class="feature-grid">
         <div class="feature-item" onclick="go('home')">
           <strong>Accueil &amp; 7 spécialités</strong>
-          <span>Chapitres codés par couleur, recherche instantanée et accès récents.</span>
+          <span>Grille 2 × 4 harmonisée avec le logo Vitalis, prête pour votre contenu.</span>
+        </div>
+        <div class="feature-item" onclick="go('chapter', {id:'urgences'})">
+          <strong>Urgences au bloc (27 fiches)</strong>
+          <span>Classées en 3 sous-rubriques avec algorithmes natifs (.algo.json) + SVG.</span>
         </div>
         <div class="feature-item" onclick="go('techniques')">
-          <strong>Techniques (nouvelle rubrique)</strong>
-          <span>Placée juste avant Actualités, prête pour votre table des matières.</span>
+          <strong>Techniques</strong>
+          <span>Rubrique placée avant Anti-infectieux, prête pour vos gestes techniques.</span>
         </div>
-        <div class="feature-item" onclick="go('protocol', {id:'urg_anaphylaxie'})">
-          <strong>Lecteur de protocole</strong>
-          <span>Alertes critiques, mode surlignage persistant, gomme, favoris, A− / A+.</span>
+        <div class="feature-item" onclick="go('anti_infectieux')">
+          <strong>Anti-infectieux</strong>
+          <span>Rubrique dédiée prête pour vos protocoles d’antibiothérapie.</span>
         </div>
         <div class="feature-item" onclick="go('index')">
-          <strong>Index &amp; Recherche (en tête)</strong>
-          <span>Placé en #1 du menu : recherche sans accents sur 40 médicaments et 84 protocoles (dont 20 en Urgences).</span>
-        </div>
-        <div class="feature-item" onclick="go('drug', {id:'vancomycine'})">
-          <strong>Fiche médicament &amp; Rein</strong>
-          <span>Adulte, pédiatrie, paliers 30–15 / &lt;15 / CVVHD, dialysable et légendes.</span>
+          <strong>Index &amp; Recherche</strong>
+          <span>Recherche insensible aux accents sur vos futurs protocoles et médicaments.</span>
         </div>
         <div class="feature-item" onclick="go('calculators', {tab:1})">
           <strong>Medi-Calculs (3 calculateurs)</strong>
           <span>Posologie/IVSE (mL/h), Cockcroft-Gault (µmol/L &amp; mg/dL), Poids idéal &amp; Vt.</span>
-        </div>
-        <div class="feature-item" onclick="go('news')">
-          <strong>Actualités (non lues)</strong>
-          <span>Cartes dépliables avec pastille non lue persistante.</span>
         </div>
         <div class="feature-item" onclick="go('about')">
           <strong>Aide, Historique &amp; Thème</strong>
@@ -559,7 +882,7 @@
 
       <h3 style="margin:0 0 10px;font-size:15px;">Fichiers créés dans le workspace Vitalis</h3>
       <div class="file-list">
-        <div class="file-row"><span>app/src/main/assets/vitalis_content.json</span><span class="desc">7 spécialités, 84 protocoles (20 en Urgences), 40 médicaments, Techniques</span></div>
+        <div class="file-row"><span>app/src/main/assets/vitalis_content.json</span><span class="desc">7 spécialités, 27 fiches Urgences (.algo.json) + 4 SVG natifs</span></div>
         <div class="file-row"><span>app/src/main/res/drawable/vitalis_logo.png</span><span class="desc">Logo Vitalis intégré (Accueil + Tiroir)</span></div>
         <div class="file-row"><span>data/VitalisModels.kt &amp; VitalisRepository.kt</span><span class="desc">Modèles JSON + recherche insensible aux accents</span></div>
         <div class="file-row"><span>data/VitalisPreferences.kt</span><span class="desc">Favoris, surlignages, police, historique, actus lues, thème</span></div>
@@ -583,10 +906,14 @@
       stack: [],
       drawer: false,
       dark: false,
-      bookmarks: new Set(['urg_anaphylaxie', 'rea_choc_septique']),
-      highlights: { urg_anaphylaxie: new Set(['anaph_b1']) },
+      bookmarks: new Set(),
+      highlights: {},
       highlightMode: false,
       fontScale: 1.0,
+      algoBranch: {},
+      algoDrawer: null,
+      urgAcc: {},
+      expandedSubIdx: null,
       history: [],
       readNews: new Set(),
       expandedNews: null,
@@ -635,7 +962,10 @@
 
     function go(route, params = {}, push = true) {
       state.drawer = false;
-      if (['home','techniques','index','calculators','bookmarks','history','news','help','about'].includes(route)) {
+      state.algoDrawer = null;
+      state.urgAcc = {};
+      state.expandedSubIdx = null;
+      if (['home','techniques','index','calculators','bookmarks','history','anti_infectieux','help','about'].includes(route)) {
         state.stack = [];
         if (route === 'calculators' && typeof params.tab === 'number') state.calcTab = params.tab;
       } else if (push) {
@@ -658,7 +988,243 @@
       if (prev) { state.route = prev.route; state.params = prev.params; }
       else { state.route = 'home'; state.params = {}; }
       state.highlightMode = false;
+      state.algoDrawer = null;
+      state.urgAcc = {};
+      state.expandedSubIdx = null;
       render();
+    }
+
+    function toggleUrgAcc(key) {
+      state.urgAcc[key] = !state.urgAcc[key];
+      render();
+    }
+
+    const ALGO_CACHE = {};
+    const ALGO_LOADING = new Set();
+
+    function safeDiagramAsset(asset) {
+      return String(asset || '').split(/[\\/]/).pop().trim();
+    }
+
+    function isAlgoJson(asset) {
+      return safeDiagramAsset(asset).toLowerCase().endsWith('.algo.json');
+    }
+
+    function diagramUrl(asset) {
+      const clean = String(asset || '').split(/[\\/]/).filter(Boolean).map(encodeURIComponent).join('/');
+      return '../app/src/main/assets/diagrams/' + clean;
+    }
+
+    function mdInline(str) {
+      return esc(str)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    }
+
+    function ensureAlgoLoaded(asset) {
+      const safe = safeDiagramAsset(asset);
+      if (ALGO_CACHE[safe] || ALGO_LOADING.has(safe)) return;
+      ALGO_LOADING.add(safe);
+      fetch(diagramUrl(safe) + '?t=' + Date.now())
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(data => { ALGO_CACHE[safe] = data; ALGO_LOADING.delete(safe); render(); })
+        .catch(err => { ALGO_CACHE[safe] = { _error: String(err) }; ALGO_LOADING.delete(safe); render(); });
+    }
+
+    function setAlgoBranch(safeAsset, key) {
+      const cur = state.algoBranch[safeAsset] || 'all';
+      state.algoBranch[safeAsset] = (cur === key && key !== 'all') ? 'all' : key;
+      render();
+    }
+
+    function openAlgoDrawer(safeAsset, nodeId) {
+      const doc = ALGO_CACHE[safeAsset];
+      if (!doc || !doc.nodes || !doc.nodes[nodeId]) return;
+      state.algoDrawer = { asset: safeAsset, nodeId, openAcc: {} };
+      render();
+    }
+
+    function closeAlgoDrawer(e) {
+      if (e) e.stopPropagation();
+      state.algoDrawer = null;
+      render();
+    }
+
+    function toggleAlgoAcc(idx) {
+      if (!state.algoDrawer) return;
+      state.algoDrawer.openAcc[idx] = !state.algoDrawer.openAcc[idx];
+      render();
+    }
+
+    function algoThemeColor(theme) {
+      return ({ green:'#047857', blush:'#be123c', red:'#b91c1c', amber:'#b45309', teal:'#0f766e', violet:'#6d28d9' }[theme] || '#1d4ed8');
+    }
+
+    function renderAlgoTable(table, hdrColor) {
+      if (!table) return '';
+      return `
+        <div class="algo-table-wrap">
+          ${table.title ? `<div class="algo-table-hdr" style="background:${hdrColor}">${esc(table.title)}</div>` : ''}
+          <table class="algo-table">
+            ${(table.headers || []).length ? `<thead><tr>${table.headers.map(h => `<th>${mdInline(h)}</th>`).join('')}</tr></thead>` : ''}
+            <tbody>${(table.rows || []).map(r => `<tr>${r.map(c => `<td>${mdInline(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function compactSurfaceText(raw) {
+      let text = String(raw ?? '')
+        .replace(/Succinylcholine/g, 'Suxaméthonium')
+        .replace(/succinylcholine/g, 'suxaméthonium')
+        .replace(/Bolus\s+(?:d['’])?adrénaline/g, 'Adrénaline')
+        .replace(/bolus\s+(?:d['’])?adrénaline/g, 'adrénaline')
+        .replace(/[Vv]oie veineuse périphérique/g, 'VVP');
+
+      const verboseRe = /délai|quadriceps|deltoïde|prudence|aspiration|chirurgie|relâcher|surpression|si brady|\bSFAR\b|\bAHA\b|\bESAIC\b|\bPOQI\b|\bERC\b|compresse/i;
+      text = text.replace(/\*?\(([^)]+)\)\*?/g, (full, inner) => {
+        const plain = inner.replace(/\*\*/g, '').replace(/\*/g, '').trim();
+        const isItalic = full.startsWith('*') && full.endsWith('*');
+        if (/\bmax\b/i.test(plain) && plain.length > 22) {
+          const m = inner.match(/\bmax\b[^,;]*/i);
+          if (!m) return '';
+          let cap = m[0].trim().replace(/[\s*]+$/, '');
+          if ((cap.match(/\*/g) || []).length % 2 !== 0) cap = cap.replace(/\*\*/g, '');
+          return isItalic ? `*(${cap})*` : `(${cap})`;
+        }
+        if (plain.length > 22 || verboseRe.test(plain)) return '';
+        return full;
+      });
+      return text.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();
+    }
+
+    function renderAlgoElement(el, doc, safeAsset, activeBranch, ruleMap, fallbackColor) {
+      if (!el || typeof el !== 'object') return '';
+      const t = el.type;
+      if (t === 'group') {
+        const rule = ruleMap[el.key] || 'normal';
+        const cls = rule === 'dim' ? 'state-dim' : rule === 'soft' ? 'state-soft' : (rule.startsWith('hl-') ? rule : '');
+        return `<div class="algo-group ${cls}">${(el.children || []).map(c => renderAlgoElement(c, doc, safeAsset, activeBranch, ruleMap, fallbackColor)).join('')}</div>`;
+      }
+      if (t === 'box') {
+        const hasNode = !!(el.node && doc.nodes && doc.nodes[el.node]);
+        const theme = el.theme || 'blue';
+        const clickAttr = hasNode ? `onclick="openAlgoDrawer('${esc(safeAsset)}','${esc(el.node)}')"` : '';
+        const title = el.title ? compactSurfaceText(el.title) : '';
+        const sub = el.sub ? compactSurfaceText(el.sub) : '';
+        const iconLines = (el.iconLines || []).map(il => ({ ...il, text: compactSurfaceText(il.text) })).filter(il => il.text);
+        const bullets = (el.bullets || []).map(compactSurfaceText).filter(Boolean);
+        const note = el.note ? compactSurfaceText(el.note) : '';
+        return `
+          <div class="algo-box t-${esc(theme)} ${hasNode ? 'clickable' : ''}" ${clickAttr}>
+            ${(el.step || el.tag || hasNode) ? `
+              <div class="algo-box-top">
+                <div class="algo-badges">
+                  ${el.step ? `<span class="algo-step">${esc(el.step)}</span>` : ''}
+                  ${el.tag ? `<span class="algo-tag-pill">${esc(el.tag)}</span>` : ''}
+                </div>
+                ${hasNode ? `<span style="font-weight:700;opacity:0.85;">›</span>` : ''}
+              </div>` : ''}
+            ${title ? `<div class="algo-box-title">${mdInline(title)}</div>` : ''}
+            ${sub ? `<div class="algo-box-sub">${mdInline(sub)}</div>` : ''}
+            ${iconLines.map(il => `<div class="algo-iconline"><span>•</span><span style="${il.bold ? 'font-weight:700;' : ''}">${mdInline(il.text)}</span></div>`).join('')}
+            ${bullets.length ? `<ul class="algo-bullets">${bullets.map(b => `<li>${mdInline(b)}</li>`).join('')}</ul>` : ''}
+            ${note ? `<div class="algo-box-sub" style="margin-top:4px;">${mdInline(note)}</div>` : ''}
+            ${el.miniTable ? renderAlgoTable(el.miniTable, algoThemeColor(theme)) : ''}
+            ${el.illustration ? `<img class="algo-illus" src="${diagramUrl(el.illustration)}" alt="" />` : ''}
+          </div>`;
+      }
+      if (t === 'split') {
+        const hasNode = !!(el.node && doc.nodes && doc.nodes[el.node]);
+        const theme = el.theme || 'blue';
+        const title = el.title ? compactSurfaceText(el.title) : '';
+        const sub = el.sub ? compactSurfaceText(el.sub) : '';
+        const act = hasNode ? `onclick="openAlgoDrawer('${esc(safeAsset)}','${esc(el.node)}')"` : 'style="cursor:default;"';
+        return `
+          <button type="button" class="algo-split t-${esc(theme)}" ${act}>
+            <div style="flex:1;min-width:0;">
+              ${title ? `<div style="font-weight:700;font-size:12px;">${mdInline(title)}</div>` : ''}
+              ${sub ? `<div style="font-size:11px;opacity:0.9;">${mdInline(sub)}</div>` : ''}
+            </div>
+            ${hasNode ? '<span>›</span>' : ''}
+          </button>`;
+      }
+      if (t === 'arrow') return `<div class="algo-arrow">↓</div>`;
+      if (t === 'fork') return `<div class="algo-fork">↓</div>`;
+      if (t === 'gap') return `<div style="height:6px;"></div>`;
+      if (t === 'divider') return `<div class="algo-divider">${esc(el.text || '')}</div>`;
+      if (t === 'poster_table') {
+        const tbl = el.table ? Object.assign({}, el.table, { title: el.title || el.table.title }) : null;
+        return renderAlgoTable(tbl, fallbackColor);
+      }
+      if (t === 'cols') {
+        const renderedCols = (el.columns || []).map(col => `<div class="algo-col">${col.map(c => renderAlgoElement(c, doc, safeAsset, activeBranch, ruleMap, fallbackColor)).join('')}</div>`);
+        return `<div class="algo-cols">${renderedCols.join('<div class="algo-col-sep"><span>OU</span></div>')}</div>`;
+      }
+      if (t === 'side_pair') {
+        return `<div class="algo-side-pair">${renderAlgoElement(el.leftEl, doc, safeAsset, activeBranch, ruleMap, fallbackColor)}${renderAlgoElement(el.rightEl, doc, safeAsset, activeBranch, ruleMap, fallbackColor)}</div>`;
+      }
+      return '';
+    }
+
+    function renderNativeAlgoCard(d, fallbackColor) {
+      const safe = safeDiagramAsset(d.asset);
+      ensureAlgoLoaded(safe);
+      const doc = ALGO_CACHE[safe];
+      if (!doc) {
+        return `<div class="algo-card"><div class="algo-body" style="color:var(--phone-muted);font-size:12px;">Chargement de l’algorithme natif…</div></div>`;
+      }
+      if (doc._error) {
+        return `<div class="algo-card"><div class="algo-body" style="color:#b91c1c;font-size:12px;">Erreur : ${esc(doc._error)}</div></div>`;
+      }
+      const ruleMap = {};
+      const footerLines = Array.isArray(doc.footer) ? doc.footer : (doc.footer ? [doc.footer] : []);
+      return `
+        <div class="algo-card">
+          <div class="algo-body">
+            ${(doc.layout || []).map(el => renderAlgoElement(el, doc, safe, 'all', ruleMap, fallbackColor)).join('')}
+            ${footerLines.length ? `<div class="algo-footer">${footerLines.map(l => `<div>${mdInline(l)}</div>`).join('')}</div>` : ''}
+          </div>
+        </div>`;
+    }
+
+    function renderAlgoDrawer() {
+      const m = state.algoDrawer;
+      if (!m) return '';
+      const doc = ALGO_CACHE[m.asset];
+      const detail = doc && doc.nodes && doc.nodes[m.nodeId];
+      if (!detail) return '';
+      const hdrColor = algoThemeColor(detail.theme);
+      return `
+        <div class="algo-drawer-backdrop" onclick="closeAlgoDrawer()">
+          <div class="algo-drawer" role="dialog" aria-label="${esc(detail.title)}" onclick="event.stopPropagation()">
+            <div class="algo-drawer-hdr" style="background:${hdrColor}">
+              <div style="flex:1;min-width:0;">
+                ${detail.badge ? `<div style="font-size:10px;font-weight:700;opacity:0.88;">${esc(detail.badge)}</div>` : ''}
+                <div style="font-size:15px;font-weight:700;">${esc(detail.title)}</div>
+              </div>
+              <button type="button" onclick="closeAlgoDrawer(event)" title="Fermer">✕</button>
+            </div>
+            <div class="algo-drawer-body">
+              ${detail.danger ? `<div class="algo-callout danger"><strong>ALERTE CRITIQUE :</strong> ${mdInline(detail.danger)}</div>` : ''}
+              ${detail.warn ? `<div class="algo-callout"><strong>ATTENTION :</strong> ${mdInline(detail.warn)}</div>` : ''}
+              ${detail.callout ? `<div class="algo-callout ${detail.callout.tone === 'danger' ? 'danger' : ''}">${detail.callout.label ? `<strong>${esc(detail.callout.label)} :</strong> ` : ''}${mdInline(detail.callout.text)}</div>` : ''}
+              ${(detail.points || []).length ? `<ul style="margin:0;padding-left:18px;">${detail.points.map(pt => `<li style="margin-bottom:5px;">${mdInline(pt)}</li>`).join('')}</ul>` : ''}
+              ${(detail.tables || []).map(tbl => renderAlgoTable(tbl, hdrColor)).join('')}
+              ${(detail.accordions || []).map((acc, idx) => {
+                const open = !!m.openAcc[idx];
+                return `
+                  <div class="algo-acc">
+                    <button type="button" class="algo-acc-hdr" onclick="toggleAlgoAcc(${idx})">
+                      ${acc.group ? `<span class="algo-step" style="background:${hdrColor}">${esc(acc.group)}</span>` : ''}
+                      <span style="flex:1;">${esc(acc.title)}</span>
+                      <span>${open ? '▾' : '›'}</span>
+                    </button>
+                    ${open ? `<div class="algo-acc-body"><ul style="margin:0;padding-left:16px;">${(acc.points || []).map(pt => `<li style="margin-bottom:3px;">${mdInline(pt)}</li>`).join('')}</ul></div>` : ''}
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>`;
     }
 
     function recordVisit(kind, id, title, subtitle) {
@@ -693,7 +1259,6 @@
 
     function renderDrawer() {
       if (!state.drawer) return '';
-      const unread = CATALOG.news.filter(n => !state.readNews.has(n.id)).length;
       const items = [
         ['index', 'Index'],
         ['home', 'Accueil'],
@@ -701,7 +1266,7 @@
         ['calculators', 'Medi-Calculs'],
         ['history', 'Historique'],
         ['techniques', 'Techniques'],
-        ['news', 'Actualités', unread || ''],
+        ['anti_infectieux', 'Anti-infectieux'],
         null,
         ['help', 'Aide'],
         ['about', 'Crédits & Réglages'],
@@ -710,7 +1275,7 @@
         <div class="drawer-backdrop" onclick="state.drawer=false;render();">
           <div class="drawer" onclick="event.stopPropagation()">
             <div class="drawer-brand" style="display:flex;align-items:center;gap:12px;">
-              <img src="vitalis-logo.png" alt="Logo Vitalis" style="width:42px;height:42px;border-radius:10px;flex-shrink:0;object-fit:contain;background:#fff;" />
+              <img src="vitalis-logo.png?v=2" alt="Logo Vitalis" style="width:42px;height:42px;border-radius:10px;flex-shrink:0;object-fit:cover;border:1px solid rgba(255,255,255,0.3);" />
               <div>
                 <h2>Vitalis</h2>
                 <p>${esc(CATALOG.edition)}</p>
@@ -734,14 +1299,11 @@
 
       let html = '';
       if (state.route === 'home') {
-        const recent = state.history.slice(0, 4);
         const tiles = CATALOG.specialties.map(s => ({
           id: s.id,
           title: s.name,
           color: s.colorHex,
           ink: '#ffffff',
-          badgeBg: 'rgba(255,255,255,0.2)',
-          count: CATALOG.protocols.filter(p => p.specialtyId === s.id).length,
           icon: TILE_ICONS[s.id] || ICONS.doc,
           onclick: `go('chapter',{id:'${s.id}'})`
         })).concat([{
@@ -749,29 +1311,21 @@
           title: 'Techniques',
           color: '#f5da11',
           ink: '#1e293b',
-          badgeBg: 'rgba(30,41,59,0.14)',
-          count: (CATALOG.techniques || []).length,
           icon: TILE_ICONS.techniques,
           onclick: `go('techniques')`
         }]);
         html = `
           <div class="topbar">
             <button class="icon-btn" onclick="state.drawer=true;render();" aria-label="Menu">${ICONS.menu}</button>
-            <img src="vitalis-logo.png" alt="Logo Vitalis" style="width:30px;height:30px;border-radius:7px;flex-shrink:0;object-fit:contain;background:#fff;" />
+            <img src="vitalis-logo.png?v=2" alt="Logo Vitalis" style="width:32px;height:32px;border-radius:8px;flex-shrink:0;object-fit:cover;border:1px solid rgba(255,255,255,0.3);" />
             <div class="topbar-title"><h1>Vitalis</h1><small>${esc(CATALOG.edition)}</small></div>
             <button class="icon-btn" onclick="go('index')" aria-label="Rechercher">${ICONS.search}</button>
           </div>
           <div class="phone-body">
             <button class="search-trigger" style="margin-top:0;" onclick="go('index')">${ICONS.search}<span>Article, molécule, marque…</span></button>
-            ${recent.length ? `
-              <div style="font-size:12px;font-weight:700;color:var(--phone-muted);margin-bottom:7px;">Consultés récemment</div>
-              <div class="chips" style="margin-bottom:14px;">
-                ${recent.map(r => `<button class="chip" onclick="go('${r.kind}',{id:'${r.id}'})">${esc(r.title)}</button>`).join('')}
-              </div>` : ''}
             <div class="tile-grid">
               ${tiles.map(t => `
                 <button class="home-tile" style="background:${t.color};color:${t.ink};" onclick="${t.onclick}">
-                  ${t.count > 0 ? `<span class="home-tile-badge" style="background:${t.badgeBg};color:${t.ink};">${t.count}</span>` : ''}
                   ${t.icon}
                   <span class="home-tile-title">${esc(t.title)}</span>
                 </button>`).join('')}
@@ -800,43 +1354,145 @@
         const protos = CATALOG.protocols.filter(p => p.specialtyId === s.id);
         const groups = {};
         protos.forEach(p => { const g = p.subchapter || 'Protocoles'; (groups[g] = groups[g] || []).push(p); });
+        const subNames = [];
+        (s.subchapters || []).forEach(name => { if (!subNames.includes(name)) subNames.push(name); });
+        Object.keys(groups).forEach(name => { if (!subNames.includes(name)) subNames.push(name); });
+        const subTitle = (subNames.length > 0 && protos.length === 0)
+          ? `${subNames.length} sous-rubrique${subNames.length > 1 ? 's' : ''}`
+          : `${protos.length} fiche${protos.length > 1 ? 's' : ''}`;
         html = `
           <div class="topbar" style="background:${s.colorHex}">
             <button class="icon-btn" onclick="goBack()">${ICONS.back}</button>
-            <div class="topbar-title"><h1>${esc(s.name)}</h1><small>${protos.length} protocoles</small></div>
+            <div class="topbar-title"><h1>${esc(s.name)}</h1><small>${subTitle}</small></div>
           </div>
           <div class="phone-body flush">
             <div style="padding:11px 14px;background:var(--phone-muted-bg);font-size:12px;color:var(--phone-muted);border-bottom:1px solid var(--phone-border);">${esc(s.description)}</div>
-            ${Object.entries(groups).map(([sub, list]) => `
-              <div class="sticky-strip" style="color:${s.colorHex}">${esc(sub)} (${list.length})</div>
-              ${list.map(p => `
-                <div class="list-row" onclick="go('protocol',{id:'${p.id}'})">
-                  <div class="meta">
-                    ${p.updatedTag ? `<span style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--phone-muted-bg);color:var(--phone-muted);margin-bottom:3px;">${esc(p.updatedTag)}</span>` : ''}
-                    <strong>${esc(p.title)}</strong>
-                    <small>${esc(p.subtitle)}</small>
-                  </div>
-                  <button class="icon-btn" style="color:${state.bookmarks.has(p.id)?'#d97706':'var(--phone-muted)'}" onclick="toggleBookmark('${p.id}',event)">
-                    ${state.bookmarks.has(p.id)?ICONS.star:ICONS.starOut}
+            ${subNames.length ? subNames.map((sub, idx) => {
+              const list = groups[sub] || [];
+              const exp = state.expandedSubIdx === idx;
+              return `
+                <div class="subchapter-card" style="border-left:4px solid ${s.colorHex};">
+                  <button type="button" class="subchapter-hdr" onclick="state.expandedSubIdx=(state.expandedSubIdx===${idx}?null:${idx});render();">
+                    <span style="flex:1;">${esc(sub)}</span>
+                    ${list.length ? `<span class="subchapter-cnt">${list.length}</span>` : ''}
+                    <span style="color:${s.colorHex};transform:rotate(${exp ? 90 : 0}deg);display:inline-flex;">${ICONS.chev}</span>
                   </button>
-                </div>
-              `).join('')}
-            `).join('')}
+                  ${exp ? (list.length ? list.map(p => `
+                    <div class="list-row" style="border-top:1px solid var(--phone-border);border-bottom:none;" onclick="go('protocol',{id:'${p.id}'})">
+                      <div class="meta">
+                        ${p.updatedTag ? `<span style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--phone-muted-bg);color:var(--phone-muted);margin-bottom:3px;">${esc(p.updatedTag)}</span>` : ''}
+                        <strong>${esc(p.title)}</strong>
+                        <small>${esc(p.subtitle)}</small>
+                      </div>
+                      <button class="icon-btn" style="color:${state.bookmarks.has(p.id)?'#d97706':'var(--phone-muted)'}" onclick="toggleBookmark('${p.id}',event)">
+                        ${state.bookmarks.has(p.id)?ICONS.star:ICONS.starOut}
+                      </button>
+                    </div>
+                  `).join('') : '<div class="subchapter-empty">Sous-rubrique prête — aucune fiche enregistrée pour le moment.</div>') : ''}
+                </div>`;
+            }).join('') : `
+              <div style="padding:48px 24px;text-align:center;color:var(--phone-muted);">
+                <div style="font-size:15px;font-weight:700;color:var(--phone-fg);margin-bottom:8px;">Rubrique prête</div>
+                <div style="font-size:13px;line-height:1.5;">Aucune fiche enregistrée dans ${esc(s.name)} pour le moment.</div>
+              </div>`}
           </div>`;
       } else if (state.route === 'protocol') {
-        const p = CATALOG.protocols.find(x => x.id === state.params.id) || CATALOG.protocols[0];
+        const allProtos = (CATALOG.protocols || []).concat(CATALOG.techniques || []).concat(CATALOG.antiInfectieux || []);
+        const p = allProtos.find(x => x.id === state.params.id) || allProtos[0];
+        if (!p) {
+          html = `
+            <div class="topbar">
+              <button class="icon-btn" onclick="goBack()">${ICONS.back}</button>
+              <div class="topbar-title"><h1>Fiche</h1></div>
+            </div>
+            <div class="phone-body" style="text-align:center;padding:48px 24px;color:var(--phone-muted);">Aucune fiche disponible.</div>`;
+        } else {
         const s = specById(p.specialtyId);
-        const hColor = s ? s.colorHex : '#0f2443';
+        const hColor = s ? s.colorHex : '#028a78';
         const hlSet = state.highlights[p.id] || new Set();
         const fs = Math.round(14 * state.fontScale);
         const linked = (p.linkedDrugIds || []).map(id => CATALOG.drugs.find(d => d.id === id)).filter(Boolean);
-        html = `
-          <div class="topbar" style="background:${hColor}">
-            <button class="icon-btn" onclick="goBack()">${ICONS.back}</button>
-            <div class="topbar-title"><h1>${esc(p.title)}</h1><small>${esc(s?.name || '')}</small></div>
-          </div>
-          <div class="phone-body" style="font-size:${fs}px;">
-            <div style="color:var(--phone-muted);margin-bottom:12px;">${esc(p.subtitle)}</div>
+        const isUrgences = p.specialtyId === 'urgences';
+        const diagramsHtml = (p.diagrams || []).map(d => isAlgoJson(d.asset)
+          ? renderNativeAlgoCard(d, hColor)
+          : `
+            <div class="diagram-card">
+              <div class="diagram-card-hdr" style="background:${hColor}"><span>${esc(d.title)}</span></div>
+              <div class="diagram-preview"><img src="${diagramUrl(d.asset)}" alt="${esc(d.title)}" /></div>
+            </div>`).join('');
+        const bodyHtml = isUrgences ? `
+            ${diagramsHtml}
+            ${p.alerts?.length ? `
+              <div class="urg-acc alerts">
+                <button type="button" class="urg-acc-hdr" onclick="toggleUrgAcc('alerts')">
+                  <span style="display:flex;align-items:center;gap:6px;">${ICONS.warn}<span>Points critiques</span></span>
+                  <span class="urg-acc-chev" style="transform:rotate(${state.urgAcc.alerts ? 90 : 0}deg);">${ICONS.chev}</span>
+                </button>
+                ${state.urgAcc.alerts ? `
+                  <div class="urg-acc-body">
+                    <div class="urg-bullet-list">
+                      ${p.alerts.map(a => `<div class="urg-bullet-item"><span style="font-weight:700;">•</span><span>${esc(a)}</span></div>`).join('')}
+                    </div>
+                  </div>` : ''}
+              </div>` : ''}
+            ${p.sections.map((sec, sIdx) => {
+              const skey = 'sec_' + sIdx;
+              const open = !!state.urgAcc[skey];
+              return `
+                <div class="urg-acc">
+                  <button type="button" class="urg-acc-hdr" style="color:${hColor}" onclick="toggleUrgAcc('${skey}')">
+                    <span>${esc(sec.heading)}</span>
+                    <span class="urg-acc-chev" style="transform:rotate(${open ? 90 : 0}deg);">${ICONS.chev}</span>
+                  </button>
+                  ${open ? `
+                    <div class="urg-acc-body">
+                      <div class="urg-bullet-list">
+                        ${sec.blocks.map(b => `
+                          <div class="urg-bullet-item ${hlSet.has(b.id)?'hl':''}" onclick="toggleHighlight('${p.id}','${b.id}')">
+                            <span style="font-weight:700;color:${hColor};">•</span>
+                            <span>${esc(b.text)}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>` : ''}
+                </div>`;
+            }).join('')}
+            ${p.dosageTable?.length ? `
+              <div class="urg-acc">
+                <button type="button" class="urg-acc-hdr" style="color:${hColor}" onclick="toggleUrgAcc('dosage')">
+                  <span>Tableau de posologies</span>
+                  <span class="urg-acc-chev" style="transform:rotate(${state.urgAcc.dosage ? 90 : 0}deg);">${ICONS.chev}</span>
+                </button>
+                ${state.urgAcc.dosage ? `
+                  <div class="urg-acc-body" style="padding:4px 13px;">
+                    ${p.dosageTable.map(r => `
+                      <div style="padding:8px 0;border-bottom:1px solid var(--phone-border);">
+                        <div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;">
+                          <span>${esc(r.drug)}</span>
+                          <span style="color:${hColor};font-variant-numeric:tabular-nums;">${esc(r.dose)}</span>
+                        </div>
+                        <div style="font-size:12px;color:var(--phone-muted);margin-top:2px;">${esc(r.route)} · ${esc(r.notes)}</div>
+                      </div>
+                    `).join('')}
+                  </div>` : ''}
+              </div>` : ''}
+            ${linked.length ? `
+              <div style="font-size:12px;font-weight:700;color:var(--phone-muted);margin:10px 0 6px;">Fiches médicaments associées</div>
+              <div class="chips" style="margin-bottom:12px;">
+                ${linked.map(d => `<button class="chip" onclick="go('drug',{id:'${d.id}'})">${esc(d.dci)}</button>`).join('')}
+              </div>` : ''}
+            ${p.sources?.length ? `
+              <div class="urg-acc">
+                <button type="button" class="urg-acc-hdr" style="color:${hColor}" onclick="toggleUrgAcc('sources')">
+                  <span>Sources${p.updatedTag ? ` (${esc(p.updatedTag)})` : ''}</span>
+                  <span class="urg-acc-chev" style="transform:rotate(${state.urgAcc.sources ? 90 : 0}deg);">${ICONS.chev}</span>
+                </button>
+                ${state.urgAcc.sources ? `
+                  <div class="urg-acc-body" style="font-size:12px;color:var(--phone-muted);">
+                    ${p.sources.map(src => `<div style="margin-bottom:4px;">• ${esc(src)}</div>`).join('')}
+                  </div>` : ''}
+              </div>` : ''}
+        ` : `
             ${p.alerts?.length ? `
               <div class="alert-box">
                 <div style="display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:5px;">${ICONS.warn}<span>Points critiques</span></div>
@@ -848,6 +1504,7 @@
                 <div class="block-item ${hlSet.has(b.id)?'hl':''}" onclick="toggleHighlight('${p.id}','${b.id}')">${esc(b.text)}</div>
               `).join('')}
             `).join('')}
+            ${diagramsHtml}
             ${p.dosageTable?.length ? `
               <div class="card" style="margin-top:14px;">
                 <div class="card-hdr" style="background:${hColor};color:#fff;">Repères posologiques</div>
@@ -875,7 +1532,17 @@
                   ${p.sources.map(src => `<div style="margin-bottom:4px;">• ${esc(src)}</div>`).join('')}
                 </div>
               </div>` : ''}
-            <div style="font-size:11px;color:var(--phone-muted);padding-top:6px;">${esc(CATALOG.disclaimer)}</div>
+        `;
+        const topSubtitle = (isUrgences && p.updatedTag) ? p.updatedTag : (s?.name || '');
+        html = `
+          <div class="topbar" style="background:${hColor}">
+            <button class="icon-btn" onclick="goBack()">${ICONS.back}</button>
+            <div class="topbar-title"><h1>${esc(p.title)}</h1>${topSubtitle ? `<small>${esc(topSubtitle)}</small>` : ''}</div>
+          </div>
+          <div class="phone-body ${isUrgences ? 'urg-proto-body' : ''}" style="font-size:${fs}px;">
+            ${isUrgences ? '' : `<div style="color:var(--phone-muted);margin-bottom:12px;">${esc(p.subtitle)}</div>`}
+            ${bodyHtml}
+            <div style="font-size:11px;color:var(--phone-muted);padding-top:10px;">${esc(CATALOG.disclaimer)}</div>
           </div>
           <div class="reader-bar">
             ${state.highlightMode ? '<div class="reader-bar-banner">Mode surlignage actif — touchez un paragraphe</div>' : ''}
@@ -887,6 +1554,7 @@
               <button title="Agrandir police" onclick="state.fontScale=Math.min(1.45,+(state.fontScale+0.1).toFixed(2));render();">A+</button>
             </div>
           </div>`;
+        }
       } else if (state.route === 'index') {
         const q = norm(state.indexQuery);
         const drugs = state.indexFilter === 'protocols' ? [] : CATALOG.drugs.filter(d => !q || norm(d.dci).includes(q) || norm(d.therapeuticClass).includes(q) || d.brandNames.some(b => norm(b).includes(q)) || (d.keywords||[]).some(k => norm(k).includes(q)));
@@ -916,37 +1584,46 @@
                 <span style="color:${specById(p.specialtyId)?.colorHex || '#0f2443'}">${ICONS.doc}</span>
                 <div class="meta"><strong>${esc(p.title)}</strong><small>${esc(specById(p.specialtyId)?.name || '')}</small></div>
               </div>`).join('') : ''}
-            ${(!drugs.length && !protos.length) ? '<div style="padding:36px 20px;text-align:center;color:var(--phone-muted);">Aucun résultat</div>' : ''}
+            ${(!drugs.length && !protos.length) ? `<div style="padding:36px 20px;text-align:center;color:var(--phone-muted);">${(!CATALOG.drugs.length && !CATALOG.protocols.length) ? 'Index vide — prêt à recevoir vos fiches et médicaments.' : 'Aucun résultat'}</div>` : ''}
           </div>
           ${renderBottomNav()}`;
       } else if (state.route === 'drug') {
         const d = CATALOG.drugs.find(x => x.id === state.params.id) || CATALOG.drugs[0];
-        html = `
-          <div class="topbar">
-            <button class="icon-btn" onclick="goBack()">${ICONS.back}</button>
-            <div class="topbar-title"><h1>${esc(d.dci)}</h1></div>
-          </div>
-          <div class="phone-body">
-            <div class="card"><div class="card-body">
-              <div style="color:var(--cyan);font-weight:700;margin-bottom:4px;">${esc(d.therapeuticClass)}</div>
-              ${d.brandNames?.length ? `<div style="margin-bottom:8px;">Appellations commerciales : ${esc(d.brandNames.join(', '))}</div>` : ''}
-              <span class="pill" style="background:${d.dialysable?'#0d9488':'#d97706'}">${d.dialysable?'Dialysable (+)':'Non dialysable (−)'}</span>
-              <div style="font-size:12px;color:var(--phone-muted);margin-top:6px;">${esc(d.dialysableNote)}</div>
-            </div></div>
-            <div class="card"><div class="card-hdr">Posologie adulte (dose maximale / 24 h)</div><div class="card-body">
-              <div><strong>Schéma usuel :</strong> ${esc(d.adultDose)}</div>
-              <div style="margin-top:6px;"><strong>Plafond / 24 h :</strong> ${esc(d.adultMax24h)}</div>
-            </div></div>
-            <div class="card"><div class="card-hdr">Posologie enfant (mg/kg/j)</div><div class="card-body">${esc(d.pediatricDose)}</div></div>
-            <div class="card"><div class="card-hdr">Insuffisance rénale</div><div class="card-body">
-              <div style="margin-bottom:8px;"><strong style="color:var(--cyan);display:block;font-size:12px;">Clairance créatinine de 30 à 15 mL/min</strong>${esc(d.renal30to15)}</div>
-              <div style="margin-bottom:8px;"><strong style="color:var(--cyan);display:block;font-size:12px;">Clairance &lt; 15 mL/min ou hémodialyse intermittente</strong>${esc(d.renalUnder15OrHd)}</div>
-              <div><strong style="color:var(--cyan);display:block;font-size:12px;">Continuous VenoVenous Hemodialysis (CVVHD)</strong>${esc(d.renalCvvHd)}</div>
-            </div></div>
-            <div class="card"><div class="card-hdr">Légendes &amp; précautions</div><div class="card-body">${esc(d.legends)}</div></div>
-            ${d.sources?.length ? `<div class="card"><div class="card-hdr">Sources &amp; références</div><div class="card-body" style="font-size:12px;color:var(--phone-muted);">${d.sources.map(src => `<div>• ${esc(src)}</div>`).join('')}</div></div>` : ''}
-            <button class="primary-btn" onclick="go('calculators',{tab:1})">Calculer la clairance (Cockcroft-Gault)</button>
-          </div>`;
+        if (!d) {
+          html = `
+            <div class="topbar">
+              <button class="icon-btn" onclick="goBack()">${ICONS.back}</button>
+              <div class="topbar-title"><h1>Médicament</h1></div>
+            </div>
+            <div class="phone-body" style="text-align:center;padding:48px 24px;color:var(--phone-muted);">Aucune fiche médicament disponible.</div>`;
+        } else {
+          html = `
+            <div class="topbar">
+              <button class="icon-btn" onclick="goBack()">${ICONS.back}</button>
+              <div class="topbar-title"><h1>${esc(d.dci)}</h1></div>
+            </div>
+            <div class="phone-body">
+              <div class="card"><div class="card-body">
+                <div style="color:var(--cyan);font-weight:700;margin-bottom:4px;">${esc(d.therapeuticClass)}</div>
+                ${d.brandNames?.length ? `<div style="margin-bottom:8px;">Appellations commerciales : ${esc(d.brandNames.join(', '))}</div>` : ''}
+                <span class="pill" style="background:${d.dialysable?'#0d9488':'#d97706'}">${d.dialysable?'Dialysable (+)':'Non dialysable (−)'}</span>
+                <div style="font-size:12px;color:var(--phone-muted);margin-top:6px;">${esc(d.dialysableNote)}</div>
+              </div></div>
+              <div class="card"><div class="card-hdr">Posologie adulte (dose maximale / 24 h)</div><div class="card-body">
+                <div><strong>Schéma usuel :</strong> ${esc(d.adultDose)}</div>
+                <div style="margin-top:6px;"><strong>Plafond / 24 h :</strong> ${esc(d.adultMax24h)}</div>
+              </div></div>
+              <div class="card"><div class="card-hdr">Posologie enfant (mg/kg/j)</div><div class="card-body">${esc(d.pediatricDose)}</div></div>
+              <div class="card"><div class="card-hdr">Insuffisance rénale</div><div class="card-body">
+                <div style="margin-bottom:8px;"><strong style="color:var(--cyan);display:block;font-size:12px;">Clairance créatinine de 30 à 15 mL/min</strong>${esc(d.renal30to15)}</div>
+                <div style="margin-bottom:8px;"><strong style="color:var(--cyan);display:block;font-size:12px;">Clairance &lt; 15 mL/min ou hémodialyse intermittente</strong>${esc(d.renalUnder15OrHd)}</div>
+                <div><strong style="color:var(--cyan);display:block;font-size:12px;">Continuous VenoVenous Hemodialysis (CVVHD)</strong>${esc(d.renalCvvHd)}</div>
+              </div></div>
+              <div class="card"><div class="card-hdr">Légendes &amp; précautions</div><div class="card-body">${esc(d.legends)}</div></div>
+              ${d.sources?.length ? `<div class="card"><div class="card-hdr">Sources &amp; références</div><div class="card-body" style="font-size:12px;color:var(--phone-muted);">${d.sources.map(src => `<div>• ${esc(src)}</div>`).join('')}</div></div>` : ''}
+              <button class="primary-btn" onclick="go('calculators',{tab:1})">Calculer la clairance (Cockcroft-Gault)</button>
+            </div>`;
+        }
       } else if (state.route === 'calculators') {
         const c = state.calc;
         let calcBody = '';
@@ -1085,25 +1762,22 @@
                 <div class="meta"><strong>${esc(h.title)}</strong><small>${esc(h.subtitle)}</small></div>
               </div>`).join('') : '<div style="padding:40px 20px;text-align:center;color:var(--phone-muted);">Historique vide — ouvrez un protocole ou un médicament.</div>'}
           </div>`;
-      } else if (state.route === 'news') {
+      } else if (state.route === 'anti_infectieux') {
+        const list = CATALOG.antiInfectieux || [];
         html = `
           <div class="topbar">
             <button class="icon-btn" onclick="state.drawer=true;render();">${ICONS.menu}</button>
-            <div class="topbar-title"><h1>Actualités</h1></div>
+            <div class="topbar-title"><h1>Anti-infectieux</h1></div>
           </div>
-          <div class="phone-body">
-            ${CATALOG.news.map(n => {
-              const read = state.readNews.has(n.id);
-              const exp = state.expandedNews === n.id;
-              return `
-                <div class="card" style="cursor:pointer;" onclick="state.readNews.add('${n.id}');state.expandedNews=(state.expandedNews==='${n.id}'?null:'${n.id}');render();">
-                  <div class="card-body">
-                    <div style="font-size:11px;color:var(--phone-muted);margin-bottom:4px;">${read?'':'<span class="dot-unread"></span>'}${esc(n.category)} · ${esc(n.date)}</div>
-                    <strong style="display:block;font-size:14px;margin-bottom:5px;">${esc(n.title)}</strong>
-                    <div style="color:var(--phone-muted);font-size:13px;">${esc(exp ? n.body : n.summary)}</div>
-                  </div>
-                </div>`;
-            }).join('')}
+          <div class="phone-body flush">
+            ${list.length ? list.map(t => `
+              <div class="list-row" onclick="go('protocol',{id:'${t.id}'})">
+                <div class="meta"><strong>${esc(t.title)}</strong><small>${esc(t.subtitle)}</small></div>
+              </div>`).join('') : `
+              <div style="padding:48px 24px;text-align:center;color:var(--phone-muted);">
+                <div style="font-size:15px;font-weight:700;color:var(--phone-fg);margin-bottom:8px;">Rubrique Anti-infectieux prête</div>
+                <div style="font-size:13px;line-height:1.5;">En attente de votre table des matières des protocoles anti-infectieux.</div>
+              </div>`}
           </div>`;
       } else if (state.route === 'help') {
         html = `
@@ -1141,8 +1815,12 @@
           </div>`;
       }
 
-      root.innerHTML = html + renderDrawer();
+      root.innerHTML = html + renderDrawer() + renderAlgoDrawer();
     }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && state.algoDrawer) closeAlgoDrawer();
+    });
 
     fetch('../app/src/main/assets/vitalis_content.json?t=' + Date.now())
       .then(r => r.json())

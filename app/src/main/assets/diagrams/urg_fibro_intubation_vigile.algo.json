@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_fibro_intubation_vigile",
+  "title": "FIBRO-INTUBATION VIGILE (PROTOCOLE sTOP)",
+  "subtitle": "Adulte",
+  "updatedTag": "DAS ATI / SFAR 2026",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "stop",
+      "label": "Check-list sTOP",
+      "tone": "blue"
+    },
+    {
+      "key": "perf",
+      "label": "Geste & Double check",
+      "tone": "green"
+    },
+    {
+      "key": "fail",
+      "label": "Échec (3 + 1)",
+      "tone": "red"
+    }
+  ],
+  "branchRules": {
+    "stop": {
+      "stop": "hl-blue",
+      "perf": "dim",
+      "fail": "dim"
+    },
+    "perf": {
+      "stop": "soft",
+      "perf": "hl-green",
+      "fail": "dim"
+    },
+    "fail": {
+      "stop": "soft",
+      "perf": "dim",
+      "fail": "hl-red"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "stop",
+      "children": [
+        {
+          "type": "box",
+          "node": "stop_b",
+          "theme": "blue",
+          "title": "Protocole sTOP — Position demi-assise · 2e opérateur · eFONA repérée",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "**s — Sédation (optionnelle, 1 seul agent) :** rémifentanil AIVOC **1–3 ng/mL** OU dexmédétomidine (patient réactif)",
+            "**T — Topique (TESTÉE avant geste) :** lidocaïne **≤ 9 mg/kg poids maigre** *(spray + spray-as-you-go 2 %)*",
+            "**O — Oxygénation continue :** **ONHD 30–70 L/min** dès l’installation",
+            "**P — Performance :** sonde souple/armée · fibroscope ou VL vigile"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 2
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2-stretch",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "perf",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "green",
+                "branch": "perf",
+                "node": "perf_det",
+                "title": "Intubation & Double confirmation",
+                "sub": "Avant toute induction d’AG"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "perf_det",
+                "theme": "green",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "Butée aryténoïdes → reculer légèrement + **rotation 90° antihoraire**",
+                  "**1. Vision carène** (fibro) ou cordes vocales (VL)",
+                  "**2. Capnogramme soutenu** (EtCO₂ +)",
+                  "**Seulement ensuite :** induire l’anesthésie générale"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "fail",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "red",
+                "branch": "fail",
+                "node": "fail_det",
+                "title": "Échec (max 3 + 1 essais)",
+                "sub": "Stopper · O₂ 100 % · Reverser",
+                "icon": "alert"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "fail_det",
+                "theme": "red",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "**Arrêter après 3 + 1 essais** · appel à l’aide · **O₂ 100 %**",
+                  "Arrêter / reverser la sédation (ex. naloxone)",
+                  "Discuter **report** (chirurgie réglée) ou **trachéotomie vigile**",
+                  "Si signes de **LAST** → basculer sur fiche Intoxication AL"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "nodes": {
+    "stop_b": {
+      "title": "Préparation optimale d’une intubation vigile",
+      "theme": "blue",
+      "badge": "Check-list sTOP · DAS ATI",
+      "branch": "stop",
+      "points": [
+        "Réaliser en salle d’opération (équipe, éclairage, chariot ID, repérage cervical préalable).",
+        "Tester la qualité de l’anesthésie topique par une aspiration douce avant d’introduire le fibroscope.",
+        "Comptabiliser strictement la dose totale de lidocaïne (≤ 9 mg/kg de poids maigre) et ne jamais compenser une topique insuffisante par une sur-sédation."
+      ]
+    },
+    "perf_det": {
+      "title": "Passage de sonde et double vérification",
+      "theme": "green",
+      "badge": "Confirmation · Sécurité",
+      "branch": "perf",
+      "points": [
+        "Privilégier une sonde souple/armée adaptée au fibroscope pour limiter l’accrochage aryténoïdien.",
+        "Ne jamais induire l’AG avant la double confirmation : visualisation de la lumière trachéale/carène ET capnographie positive."
+      ]
+    },
+    "fail_det": {
+      "title": "Conduite devant un échec d’intubation vigile",
+      "theme": "red",
+      "badge": "Limite 3 + 1 essais",
+      "branch": "fail",
+      "points": [
+        "Arrêter au maximum après 3 tentatives (+ 1 par senior), maintenir O₂ 100 %, stopper et reverser la sédation si nécessaire.",
+        "Réévaluer le rapport bénéfice/risque : reporter la chirurgie réglée ou réaliser un abord trachéal vigile sous AL."
+      ]
+    }
+  },
+  "footer": "DAS Awake Tracheal Intubation Guidelines · RFE SFAR/HAS 2026 · Aide cognitive SFAR."
+}

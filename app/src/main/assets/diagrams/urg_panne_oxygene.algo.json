@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_panne_oxygene",
+  "title": "PANNE D’ALIMENTATION EN OXYGÈNE",
+  "subtitle": "Bloc / Adulte",
+  "updatedTag": "SFAR / CAMR",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "pat",
+      "label": "Patient & Secours",
+      "tone": "red"
+    },
+    {
+      "key": "org",
+      "label": "Économie & Bloc",
+      "tone": "blue"
+    }
+  ],
+  "branchRules": {
+    "pat": {
+      "pat": "hl-red",
+      "org": "dim"
+    },
+    "org": {
+      "pat": "soft",
+      "org": "hl-blue"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "pat",
+      "children": [
+        {
+          "type": "box",
+          "node": "sec_o2",
+          "theme": "red",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "Couper le **N₂O** · si doute sur **contamination gaz**, débrancher le tuyau mural",
+            "Si passage au **BAVU** : relais **anesthésie IV (propofol)**"
+          ],
+          "iconLines": [
+            {
+              "icon": "alert",
+              "text": "Alarme pression O₂ / chute FiO₂ : ouvrir l’obus d’O₂ de secours (ou BAVU + obus externe)",
+              "bold": true
+            },
+            {
+              "icon": "phone",
+              "text": "Alerter immédiatement chef de bloc, autres salles et services techniques *(panne souvent collective)*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arrow"
+    },
+    {
+      "type": "group",
+      "key": "org",
+      "children": [
+        {
+          "type": "box",
+          "node": "econ_o2",
+          "theme": "blue",
+          "title": "Économie d’O₂, autonomie & conduite du programme",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "**Circuit fermé bas débit (0,5–1 L/min)** + surveiller **FiO₂ réelle** et SpO₂",
+            "**Autonomie obus :** `Pression (bar) × Contenance (L)` *(ex. 5 L × 100 bar = 500 L)*",
+            "Approvisionner des **obus pleins** en avance · **suspendre nouvelles inductions**",
+            "Coordonner avec le chirurgien : **écourter / finir au plus vite** · déclarer EIG"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "sec_o2": {
+      "title": "Assurer immédiatement l’oxygénation",
+      "theme": "red",
+      "badge": "Urgence technique",
+      "branch": "pat",
+      "points": [
+        "Ouvrir la bouteille d’O₂ de secours intégrée au respirateur ; si le respirateur ne fonctionne plus sans O₂ mural, ventiler immédiatement au BAVU relié à un obus externe.",
+        "En cas de suspicion d’inversion/contamination de gaz mural, débrancher physiquement le raccord mural O₂.",
+        "Assurer l’entretien anesthésique par voie IV (propofol) si le circuit halogéné est interrompu."
+      ]
+    },
+    "econ_o2": {
+      "title": "Économiser l’O₂ et gérer le bloc",
+      "theme": "blue",
+      "badge": "Gestion d’autonomie",
+      "branch": "org",
+      "points": [
+        "Passer à 0,5–1 L/min en circuit fermé multiplie l’autonomie d’un obus par 10 à 15 par rapport à un haut débit.",
+        "Prévoir un roulement d’obus pleins avec la pharmacie/services techniques et stopper toute nouvelle induction non vitale jusqu’au rétablissement."
+      ]
+    }
+  },
+  "footer": "Aide cognitive SFAR / CAMR — Panne d’alimentation en oxygène."
+}

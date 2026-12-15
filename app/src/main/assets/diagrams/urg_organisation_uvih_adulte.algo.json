@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_organisation_uvih_adulte",
+  "title": "URGENCES VITALES INTRA-HOSPITALIÈRES (ADULTE)",
+  "subtitle": "Adulte / Hôpital",
+  "updatedTag": "SFAR / ERC 2025",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "temoin",
+      "label": "1er témoin (T0)",
+      "tone": "red"
+    },
+    {
+      "key": "renfort",
+      "label": "Renfort & Relais",
+      "tone": "blue"
+    }
+  ],
+  "branchRules": {
+    "temoin": {
+      "temoin": "hl-red",
+      "renfort": "dim"
+    },
+    "renfort": {
+      "temoin": "soft",
+      "renfort": "hl-blue"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "temoin",
+      "children": [
+        {
+          "type": "box",
+          "node": "t0",
+          "theme": "red",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "Amener le **chariot d’urgence** + défibrillateur · dégager l’accès à la chambre",
+            "Préparer le **dossier médical** (antécédents, traitements, projet de soins / LATA)"
+          ],
+          "iconLines": [
+            {
+              "icon": "phone",
+              "text": "Déclencher le numéro d’alerte unique UViH (bâtiment, étage, chambre, motif)",
+              "bold": true
+            },
+            {
+              "icon": "alert",
+              "text": "Agir **SANS attendre le renfort** : ACR → **MCE + DAE < 3 min** · Détresse → **ABCDE + O₂**"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arrow"
+    },
+    {
+      "type": "group",
+      "key": "renfort",
+      "children": [
+        {
+          "type": "box",
+          "node": "renf",
+          "theme": "blue",
+          "title": "Arrivée de l’équipe d’urgence vitale & suites",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "**Transmission SAED (< 30 s)** sans interrompre les compressions",
+            "Désigner le **leader** · répartir les rôles (VA, MCE /2 min, VVP/drogues, temps)",
+            "Organiser le **transfert sécurisé** (réa / USIC / bloc) + monitorage",
+            "**Réapprovisionner et resceller le chariot** · débriefing d’équipe"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "t0": {
+      "title": "Alerter vite et initier les gestes salvateurs",
+      "theme": "red",
+      "badge": "Premier témoin · T0",
+      "branch": "temoin",
+      "points": [
+        "Indiquer clairement l’emplacement exact pour guider l’équipe d’urgence vitale sans perte de temps.",
+        "En cas d’ACR intra-hospitalier, viser un premier choc en moins de 3 minutes."
+      ]
+    },
+    "renf": {
+      "title": "Passation SAED et transfert sécurisé",
+      "theme": "blue",
+      "badge": "Coordination & Relais",
+      "branch": "renfort",
+      "points": [
+        "Transmettre l’essentiel (SAED) et vérifier immédiatement le niveau de soins documenté.",
+        "Après l’événement, recompléter et sceller le chariot d’urgence sans délai."
+      ]
+    }
+  },
+  "footer": "Aide cognitive SFAR / CAMR — UViH Adulte · ERC 2025."
+}

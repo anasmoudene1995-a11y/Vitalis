@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object HistoryKey : NavKey
 
-@Serializable data object NewsKey : NavKey
+@Serializable data object AntiInfectieuxKey : NavKey
 
 @Serializable data object HelpKey : NavKey
 

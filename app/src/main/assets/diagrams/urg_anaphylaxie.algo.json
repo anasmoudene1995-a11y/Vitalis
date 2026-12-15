@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_anaphylaxie",
+  "title": "CHOC ANAPHYLACTIQUE AU BLOC OPÉRATOIRE",
+  "subtitle": "Adulte",
+  "updatedTag": "SFAR / SFA 2025",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "g12",
+      "label": "Grades I–II",
+      "tone": "amber"
+    },
+    {
+      "key": "g34",
+      "label": "Grades III–IV",
+      "tone": "red"
+    },
+    {
+      "key": "refrac",
+      "label": "Réfractaire / Broncho.",
+      "tone": "violet"
+    },
+    {
+      "key": "bilan",
+      "label": "Bilan & Suivi",
+      "tone": "blue"
+    }
+  ],
+  "branchRules": {
+    "g12": {
+      "top": "soft",
+      "g12": "hl-amber",
+      "g34": "dim",
+      "refrac": "dim",
+      "bilan": "soft"
+    },
+    "g34": {
+      "top": "soft",
+      "g12": "dim",
+      "g34": "hl-red",
+      "refrac": "soft",
+      "bilan": "soft"
+    },
+    "refrac": {
+      "top": "dim",
+      "g12": "dim",
+      "g34": "soft",
+      "refrac": "hl-violet",
+      "bilan": "dim"
+    },
+    "bilan": {
+      "top": "dim",
+      "g12": "dim",
+      "g34": "dim",
+      "refrac": "dim",
+      "bilan": "hl-blue"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "top",
+      "children": [
+        {
+          "type": "box",
+          "node": "recog",
+          "theme": "green",
+          "title": "Suspicion d’anaphylaxie périopératoire",
+          "sub": "Hypotension brutale · **chute EtCO₂** · bronchospasme · tachy/bradycardie · signes cutanés *(parfois absents)*",
+          "width": "md"
+        },
+        {
+          "type": "arrow"
+        },
+        {
+          "type": "box",
+          "node": "imm",
+          "theme": "red",
+          "note": "RFE 2025 : **ne pas utiliser le sugammadex** pour traiter une anaphylaxie au rocuronium.",
+          "width": "lg",
+          "left": true,
+          "iconLines": [
+            {
+              "icon": "phone",
+              "text": "Appel à l’aide · STOP agent suspecté (perfusions, ATB, curare, antiseptique, latex)",
+              "bold": true
+            },
+            {
+              "icon": "lungs",
+              "text": "**FiO₂ 100 %** · sécuriser les VA · surélever les MI · prévenir le chirurgien *(écourter/stopper)*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 2
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2-stretch",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "g12",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "amber",
+                "branch": "g12",
+                "node": "g12_det",
+                "title": "Grades I & II",
+                "sub": "Cutané isolé ou atteinte modérée"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "g12_det",
+                "theme": "amber",
+                "note": "Sans VVP : **adrénaline 0,5 mg IM** face antérolatérale cuisse (/5 min).",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "**Grade I (cutané isolé) :** pas d’adrénaline · surveillance rapprochée",
+                  "**Grade II** (PAS < 70 ou −20–30 %, hyperréactivité bronchique) :",
+                  "**Adrénaline 10–20 µg IVD** (/1–2 min, *dilution 10 µg/mL*)",
+                  "**Cristalloïdes 10–20 mL/kg** rapide"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "g34",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "red",
+                "branch": "g34",
+                "node": "g34_det",
+                "title": "Grades III & IV",
+                "sub": "Collapsus, bronchospasme sévère ou ACR",
+                "icon": "alert"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "g34_det",
+                "theme": "red",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "**Grade III :** **Adrénaline 100–200 µg IVD** (/1–2 min, *100 µg/mL*) + **20–30 mL/kg** (1–2 L)",
+                  "**Relais IVSE précoce** : **0,05–0,1 µg/kg/min** dès bolus répétés",
+                  "**Grade IV (ACR) :** **MCE immédiat** + **adrénaline 1 mg IV/IO** + remplissage massif",
+                  "Discuter précocement **ECMO VA** si ACR ou choc réfractaire"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "divider",
+      "text": "FORMES RÉFRACTAIRES · BRONCHOSPASME · BILAN SFAR / SFA 2025"
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2-stretch",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "refrac",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "node": "refrac_det",
+                "theme": "violet",
+                "title": "Choc réfractaire & bronchospasme",
+                "tag": "Recours",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**Sous β-bloquant :** **glucagon 1–2 mg IVL** (/5 min) puis 1–5 mg/h",
+                  "**Vasoplégie :** **noradrénaline** (0,05–0,1 µg/kg/min) · **vasopressine** (1–2 UI puis 0,01–0,04 UI/min) · **bleu de méthylène** (1–2 mg/kg)",
+                  "**Bronchospasme :** adrénaline **avant** salbutamol ; puis salbutamol inhalé/IV",
+                  "**Corticoïdes / anti-H1 :** jamais en 1re intention"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "bilan",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "node": "bilan_det",
+                "theme": "blue",
+                "title": "Bilan biologique & suivi allergo",
+                "tag": "SFAR 2025",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**Tryptase** : pic **30 min–2 h** (max 3 h) + **basale ≥ 24 h** *(normale ≠ exclusion)*",
+                  "**Histamine** < 30 min (EDTA sur glace) *(faux négatifs grossesse T2+ / héparine)*",
+                  "**IgE spécifiques** sans délai (ammoniums IV, latex, chlorhexidine)",
+                  "**Soins critiques ≥ 24 h** (G III–IV) · CRPV · **bilan allergo ≥ 4 sem.**"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "nodes": {
+    "recog": {
+      "title": "Reconnaître une anaphylaxie au bloc opératoire",
+      "theme": "green",
+      "badge": "Reconnaissance · RFE SFAR/SFA 2025",
+      "points": [
+        "Les signes cutanés sont fréquemment masqués par les champs ou absents en cas de vasoplégie/collapsus majeur.",
+        "La chute brutale et inexpliquée de l’EtCO₂ (R4.2) est un signe d’alerte précoce de Grade III–IV.",
+        "Principaux agents en France : curares (suxaméthonium, rocuronium), antibiotiques (céfazoline en tête), chlorhexidine, colorants bleus, latex."
+      ],
+      "warn": "Penser aux allergènes cachés : cathéters ou gels imprégnés de chlorhexidine, colles biologiques, excipients (PEG, polysorbate)."
+    },
+    "imm": {
+      "title": "Mesures immédiates transversales",
+      "theme": "red",
+      "badge": "Actions immédiates",
+      "points": [
+        "Appeler de l’aide, stopper immédiatement tout médicament/perfusion/antiseptique en cours (ne pas retirer une VVP fonctionnelle, purger ou changer la tubulure).",
+        "Mettre en FiO₂ 100 %, sécuriser les voies aériennes (IOT si non intubé et détresse/angiœdème), surélever les membres inférieurs.",
+        "Informer le chirurgien pour raccourcir, différer ou interrompre la procédure."
+      ],
+      "danger": "RFE SFAR/SFA 2025 : ne PAS administrer de sugammadex 16 mg/kg pour traiter une anaphylaxie au rocuronium (inefficace sur la cascade médiatrice et risque de retard à l’adrénaline)."
+    },
+    "g12_det": {
+      "title": "Prise en charge des Grades I et II",
+      "theme": "amber",
+      "badge": "Grades I & II · Ring & Messmer",
+      "branch": "g12",
+      "points": [
+        "Grade I : signes cutanéo-muqueux isolés → arrêt de l’agent suspect, surveillance étroite, pas d’adrénaline.",
+        "Grade II : hypotension (PAS < 70 mmHg ou baisse > 20–30 %), tachycardie ≥ 30 %, toux/bronchospasme modéré → adrénaline IV titrée 10–20 µg toutes les 1–2 min + cristalloïdes 10–20 mL/kg.",
+        "En l’absence de voie veineuse : adrénaline IM 0,5 mg (solution 1 mg/mL) dans le tiers moyen de la face antérolatérale de la cuisse, à répéter à 5 min."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Objectif",
+            "Préparation (NaCl 0,9 %)",
+            "Concentration",
+            "Volume / bolus"
+          ],
+          "rows": [
+            [
+              "Grade II (10–20 µg)",
+              "1 mL de 100 µg/mL + 9 mL",
+              "10 µg/mL",
+              "1 à 2 mL"
+            ],
+            [
+              "Grade III (100–200 µg)",
+              "1 mg (1 mL) + 9 mL",
+              "100 µg/mL",
+              "1 à 2 mL"
+            ]
+          ],
+          "title": "Préparation sûre des dilutions d’adrénaline*",
+          "caption": "*Étiqueter immédiatement chaque seringue et vérifier la concentration selon le protocole local."
+        }
+      ]
+    },
+    "g34_det": {
+      "title": "Prise en charge des Grades III et IV",
+      "theme": "red",
+      "badge": "Grades III & IV · Urgence vitale",
+      "branch": "g34",
+      "points": [
+        "Grade III : adrénaline IV titrée 100 à 200 µg toutes les 1–2 min, en escaladant rapidement les doses si réponse insuffisante.",
+        "Remplissage vasculaire massif par cristalloïdes isotoniques 20 à 30 mL/kg (1 à 2 L) en débit libre, répété selon la réponse.",
+        "Démarrer précocement l’adrénaline en IVSE (0,05–0,1 µg/kg/min, ou 0,2 mg/h puis titrer sur la PAM) dès que plusieurs bolus sont nécessaires.",
+        "Grade IV (ACR) : MCE immédiat + adrénaline 1 mg IV/IO toutes les 3–5 min + remplissage massif ; alerte précoce ECMO VA si réfractaire."
+      ]
+    },
+    "refrac_det": {
+      "title": "Anaphylaxie réfractaire & bronchospasme",
+      "theme": "violet",
+      "badge": "Recours · Formes réfractaires",
+      "branch": "refrac",
+      "points": [
+        "Patient sous bêtabloquants : augmenter les doses d’adrénaline ; si échec, glucagon 1 à 2 mg IVL toutes les 5 min puis relais IVSE 1 à 5 mg/h.",
+        "Vasoplégie réfractaire (en ajout de l’adrénaline) : noradrénaline IVSE (0,05–0,1 µg/kg/min titrée), vasopressine (1–2 UI IV puis 0,01–0,04 UI/min) ou bleu de méthylène (1–2 mg/kg IVL sur 15–20 min).",
+        "Bronchospasme : traiter d’abord par adrénaline si hypotension. Si persistant à PAM stabilisée : salbutamol 10–15 bouffées dans la sonde ou 100–200 µg IVD puis 0,3–1,5 mg/h IVSE."
+      ],
+      "warn": "Les corticoïdes et antihistaminiques n’ont aucune indication en 1re intention et ne préviennent pas de façon démontrée la réaction biphasique."
+    },
+    "bilan_det": {
+      "title": "Bilan biologique et suivi post-crise",
+      "theme": "blue",
+      "badge": "Biologie & Allergologie · SFAR / SFA 2025",
+      "branch": "bilan",
+      "points": [
+        "Tryptase (Grade 1) : 1er tube entre 30 min et 2 h (toléré jusqu’à 3 h), 2e tube basal ≥ 24 h après résolution. Positif si Tryptase aiguë > (1,2 × basale) + 2 µg/L.",
+        "Histamine plasmatique (< 30 min, EDTA sur glace) : maintenir uniquement si délai pré-analytique < 1 h garanti ; faux négatifs chez la femme enceinte dès le T2 et sous héparine.",
+        "IgE spécifiques prélevables immédiatement (ammoniums quaternaires, latex, chlorhexidine). En cas de décès : prélever tryptase et histamine pendant/à l’arrêt de la RCP.",
+        "Surveillance soins critiques ≥ 24 h (grades III–IV), déclaration CRPV, carte d’allergie provisoire, bilan allergo-anesthésie à ≥ 4 semaines (dès J4 si chirurgie urgente : seuls les tests positifs sont alors interprétables)."
+      ],
+      "callout": "Une tryptase normale n’élimine jamais une anaphylaxie et ne doit pas empêcher d’adresser le patient en consultation d’allergo-anesthésie."
+    }
+  },
+  "footer": "RFE SFAR / SFA 2025 (HSI périopératoire) · ERC 2025 · Vérifier concentrations et protocoles locaux."
+}

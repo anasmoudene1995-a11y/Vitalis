@@ -10,6 +10,7 @@ data class VitalisCatalog(
   val protocols: List<Protocol>,
   val drugs: List<DrugMonograph>,
   val techniques: List<Protocol> = emptyList(),
+  val antiInfectieux: List<Protocol> = emptyList(),
   val news: List<NewsArticle> = emptyList(),
   val helpTopics: List<HelpTopic> = emptyList(),
 )
@@ -39,6 +40,14 @@ data class Specialty(
   val colorHex: String,
   val icon: String,
   val description: String,
+  val subchapters: List<String> = emptyList(),
+)
+
+@Serializable
+data class ProtocolDiagram(
+  val id: String,
+  val title: String,
+  val asset: String,
 )
 
 @Serializable
@@ -53,6 +62,7 @@ data class Protocol(
   val keywords: List<String> = emptyList(),
   val alerts: List<String> = emptyList(),
   val sections: List<ProtocolSection> = emptyList(),
+  val diagrams: List<ProtocolDiagram> = emptyList(),
   val dosageTable: List<DosageRow> = emptyList(),
   val linkedDrugIds: List<String> = emptyList(),
 )

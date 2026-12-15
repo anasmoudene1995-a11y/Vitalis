@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_catheter_intra_osseux",
+  "title": "CATHÉTER INTRA-OSSEUX (ADULTE)",
+  "subtitle": "Adulte",
+  "updatedTag": "ERC 2025 / SFAR",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "sites",
+      "label": "Sites & CI",
+      "tone": "blue"
+    },
+    {
+      "key": "pose",
+      "label": "Pose & Flush",
+      "tone": "red"
+    },
+    {
+      "key": "surv",
+      "label": "Surveillance 24 h",
+      "tone": "green"
+    }
+  ],
+  "branchRules": {
+    "sites": {
+      "sites": "hl-blue",
+      "pose": "dim",
+      "surv": "dim"
+    },
+    "pose": {
+      "sites": "soft",
+      "pose": "hl-red",
+      "surv": "dim"
+    },
+    "surv": {
+      "sites": "dim",
+      "pose": "soft",
+      "surv": "hl-green"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "sites",
+      "children": [
+        {
+          "type": "box",
+          "node": "ind_io",
+          "theme": "blue",
+          "title": "1. Indication (échec VVP en urgence vitale) & Choix du site",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "**Tibia proximal (défaut) :** 2 cm sous & en dedans de la tubérosité tibiale *(aiguille 25 mm bleue / 45 mm si obèse)*",
+            "**Humérus proximal (débit max) :** bras rotation interne, main sur abdomen · **aiguille 45 mm jaune**",
+            "**CI locales :** fracture, prothèse/matériel, infection, pose IO même os < 48 h"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arrow"
+    },
+    {
+      "type": "group",
+      "key": "pose",
+      "children": [
+        {
+          "type": "box",
+          "node": "pose_b",
+          "theme": "red",
+          "title": "2. Pose, contrôle, lidocaïne & flush sous pression",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "Asepsie · contact osseux manuel (repère 5 mm visible) · percer à **90°** jusqu’à perte de résistance",
+            "Vérifier **stabilité** (tient seul) ± aspiration médullaire",
+            "**Si conscient :** **lidocaïne 2 % sans conservateur 20–40 mg** lente (1–2 min), attendre 60 s",
+            "**Flush franc 10 mL NaCl 0,9 %** obligatoire + **poche de contre-pression**"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arrow"
+    },
+    {
+      "type": "group",
+      "key": "surv",
+      "children": [
+        {
+          "type": "box",
+          "node": "surv_b",
+          "theme": "green",
+          "title": "3. Sécurisation & ablation ≤ 24 h",
+          "width": "md",
+          "left": true,
+          "bullets": [
+            "Fixation dédiée + **noter heure de pose** (bracelet/dossier)",
+            "Surveiller régulièrement le membre (**extravasation / syndrome des loges**)",
+            "Relais VVP/VVC dès que possible et **retrait ≤ 24 h**"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "ind_io": {
+      "title": "Choisir le bon site et la bonne longueur d’aiguille",
+      "theme": "blue",
+      "badge": "Sites & CI · ERC 2025",
+      "branch": "sites",
+      "points": [
+        "ERC 2025 : tenter d’abord une VVP, mais passer sans délai à l’IO après échec (2 essais ou > 60–90 s).",
+        "Le tibia proximal offre le taux de placement correct le plus élevé ; l’humérus proximal (aiguille 45 mm, bras immobilisé en rotation interne) offre le débit maximal."
+      ]
+    },
+    "pose_b": {
+      "title": "Réussir le flush et prévenir la douleur",
+      "theme": "red",
+      "badge": "Technique & Analgésie",
+      "branch": "pose",
+      "points": [
+        "Sans flush rapide de 10 mL de NaCl 0,9 %, la résistance médullaire empêche toute perfusion efficace.",
+        "Chez le patient conscient, la douleur est liée à la pression de perfusion : injecter 20 à 40 mg de lidocaïne 2 % sans conservateur lentement, attendre 60 s, puis flusher.",
+        "Perfuser sous poche de contre-pression et rincer chaque bolus médicamenteux."
+      ]
+    },
+    "surv_b": {
+      "title": "Surveillance et retrait précoce",
+      "theme": "green",
+      "badge": "Sécurité · Limite 24 h",
+      "branch": "surv",
+      "points": [
+        "Inspecter régulièrement la face postérieure et les loges du membre (extravasation parfois silencieuse).",
+        "Retirer impérativement le cathéter intra-osseux dans les 24 heures (risque infectieux/ostéomyélite)."
+      ]
+    }
+  },
+  "footer": "ERC 2025 · Aide cognitive SFAR / CAMR · Vérifier le modèle d’aiguille disponible dans le service."
+}

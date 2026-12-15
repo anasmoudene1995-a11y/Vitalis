@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -25,6 +24,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
@@ -39,6 +39,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -117,7 +121,10 @@ fun HomeScreen(
             Image(
               painter = painterResource(id = R.drawable.vitalis_logo),
               contentDescription = "Logo Vitalis",
-              modifier = Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)),
+              modifier =
+                Modifier.size(32.dp)
+                  .clip(RoundedCornerShape(8.dp))
+                  .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(8.dp)),
             )
             Spacer(modifier = Modifier.width(10.dp))
             Column {
@@ -195,51 +202,6 @@ fun HomeScreen(
         }
       }
 
-      if (recentHistory.isNotEmpty()) {
-        item {
-          Column(modifier = Modifier.fillMaxWidth().padding(bottom = 2.dp)) {
-            Text(
-              text = "Consultés récemment",
-              style = MaterialTheme.typography.titleSmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-              modifier = Modifier.padding(bottom = 8.dp),
-            )
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-              items(recentHistory.take(6), key = { "${it.kind}_${it.itemId}" }) { entry ->
-                Surface(
-                  modifier =
-                    Modifier.clip(RoundedCornerShape(10.dp))
-                      .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(10.dp))
-                      .clickable {
-                        when (entry.kind) {
-                          HistoryItemKind.PROTOCOL -> onOpenProtocol(entry.itemId)
-                          HistoryItemKind.DRUG -> onOpenDrug(entry.itemId)
-                        }
-                      },
-                  color = MaterialTheme.colorScheme.surface,
-                ) {
-                  Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)) {
-                    Text(
-                      text = entry.title,
-                      style = MaterialTheme.typography.labelLarge,
-                      color = MaterialTheme.colorScheme.onSurface,
-                      maxLines = 1,
-                      overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                      text = entry.subtitle,
-                      style = MaterialTheme.typography.bodySmall,
-                      color = MaterialTheme.colorScheme.onSurfaceVariant,
-                      maxLines = 1,
-                    )
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-
       items(tiles.chunked(2), key = { row -> row.joinToString("_") { it.id } }) { rowTiles ->
         Row(
           modifier = Modifier.fillMaxWidth(),
@@ -272,18 +234,6 @@ private fun HomeDashboardTile(
     shadowElevation = 2.dp,
   ) {
     Box(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-      if (tile.badgeCount > 0) {
-        Text(
-          text = "${tile.badgeCount}",
-          style = MaterialTheme.typography.labelSmall,
-          fontWeight = FontWeight.Bold,
-          color = tile.contentColor,
-          modifier =
-            Modifier.align(Alignment.TopEnd)
-              .background(tile.contentColor.copy(alpha = 0.16f), RoundedCornerShape(8.dp))
-              .padding(horizontal = 7.dp, vertical = 2.dp),
-        )
-      }
       Column(
         modifier = Modifier.align(Alignment.Center).fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -360,29 +310,104 @@ fun ChapterDetailScreen(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
       }
       val grouped = protocols.groupBy { it.subchapter.ifBlank { "Protocoles" } }
-      grouped.forEach { (sub, subProtocols) ->
-        item(key = "sub_$sub") {
-          Text(
-            text = sub,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = accentColor,
+      val subchapterNames =
+        buildList {
+          specialty.subchapters.forEach { if (!contains(it)) add(it) }
+          grouped.keys.forEach { if (!contains(it)) add(it) }
+        }
+      var expandedSubchapter by remember(specialty.id) { mutableStateOf<String?>(null) }
+
+      if (subchapterNames.isEmpty()) {
+        item {
+          Column(
+            modifier = Modifier.fillMaxWidth().padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            Text(
+              text = "Rubrique prête",
+              style = MaterialTheme.typography.titleMedium,
+              color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+              text = "Aucune fiche enregistrée dans ${specialty.name} pour le moment.",
+              style = MaterialTheme.typography.bodyMedium,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              textAlign = TextAlign.Center,
+            )
+          }
+        }
+      } else {
+        items(subchapterNames, key = { "subcard_$it" }) { sub ->
+          val subProtocols = grouped[sub].orEmpty()
+          val isExpanded = expandedSubchapter == sub
+          Surface(
             modifier =
               Modifier.fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
-                .padding(horizontal = 16.dp, vertical = 9.dp),
-          )
-          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        }
-        items(subProtocols, key = { it.id }) { protocol ->
-          ProtocolListRow(
-            protocol = protocol,
-            isBookmarked = bookmarkedIds.contains(protocol.id),
-            onClick = { onOpenProtocol(protocol.id) },
-            onToggleBookmark = { onToggleBookmark(protocol.id) },
-            tagText = protocol.updatedTag,
-          )
-          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp)),
+            color = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(12.dp),
+          ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+              Row(
+                modifier =
+                  Modifier.fillMaxWidth()
+                    .clickable { expandedSubchapter = if (isExpanded) null else sub }
+                    .padding(horizontal = 14.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                Box(
+                  modifier =
+                    Modifier.width(4.dp)
+                      .height(22.dp)
+                      .clip(RoundedCornerShape(2.dp))
+                      .background(accentColor),
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                  text = sub,
+                  style = MaterialTheme.typography.titleMedium,
+                  fontWeight = FontWeight.SemiBold,
+                  color = MaterialTheme.colorScheme.onSurface,
+                  modifier = Modifier.weight(1f),
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Icon(
+                  imageVector =
+                    if (isExpanded) Icons.Rounded.KeyboardArrowDown
+                    else Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                  contentDescription = null,
+                  tint = accentColor,
+                )
+              }
+              if (isExpanded) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                if (subProtocols.isEmpty()) {
+                  Text(
+                    text = "Sous-rubrique prête — aucune fiche enregistrée pour le moment.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(14.dp),
+                  )
+                } else {
+                  subProtocols.forEachIndexed { idx, protocol ->
+                    ProtocolListRow(
+                      protocol = protocol,
+                      isBookmarked = bookmarkedIds.contains(protocol.id),
+                      onClick = { onOpenProtocol(protocol.id) },
+                      onToggleBookmark = { onToggleBookmark(protocol.id) },
+                      tagText = protocol.updatedTag,
+                    )
+                    if (idx < subProtocols.lastIndex) {
+                      HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

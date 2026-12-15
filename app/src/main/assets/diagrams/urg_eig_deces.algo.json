@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_eig_deces",
+  "title": "ÉVÉNEMENT INDÉSIRABLE GRAVE / DÉCÈS",
+  "subtitle": "Équipe / Bloc",
+  "updatedTag": "SFAR / HAS",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "secu",
+      "label": "Sécurisation",
+      "tone": "red"
+    },
+    {
+      "key": "fam",
+      "label": "Annonce proches",
+      "tone": "blue"
+    },
+    {
+      "key": "eq",
+      "label": "Équipe & EIGS",
+      "tone": "violet"
+    }
+  ],
+  "branchRules": {
+    "secu": {
+      "secu": "hl-red",
+      "fam": "dim",
+      "eq": "dim"
+    },
+    "fam": {
+      "secu": "soft",
+      "fam": "hl-blue",
+      "eq": "dim"
+    },
+    "eq": {
+      "secu": "dim",
+      "fam": "soft",
+      "eq": "hl-violet"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "secu",
+      "children": [
+        {
+          "type": "box",
+          "node": "secu_b",
+          "theme": "red",
+          "title": "1. Sécurisation immédiate (ne rien jeter ni modifier)",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "Conserver **intacts** : matériel, respirateur (mémoire), ampoules, seringues, PSL",
+            "Alerter **chef de service**, direction / administrateur de garde, gestion des risques",
+            "Rédiger un **compte rendu factuel et chronologique** dans le dossier"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 2
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2-stretch",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "fam",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "blue",
+                "branch": "fam",
+                "node": "fam_b",
+                "title": "2. Annonce aux proches",
+                "sub": "Empathie & transparence"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "fam_b",
+                "theme": "blue",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "Préparer l’entretien · lieu calme · **en binôme** (senior + cadre/soignant)",
+                  "Annonce factuelle, humaine, sans accusation prématurée",
+                  "Proposer soutien psychologique & **nouvel entretien**",
+                  "Vérifier si **obstacle médico-légal** en cas de décès"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "eq",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "violet",
+                "branch": "eq",
+                "node": "eq_b",
+                "title": "3. Équipe & Déclarations",
+                "sub": "Seconde victime & RMM"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "eq_b",
+                "theme": "violet",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "**Ne laisser personne seul** · organiser la **relève du programme**",
+                  "**Defusing** à chaud + proposition de soutien psychologique",
+                  "Déclarations : **EIGS** + vigilances (matério, pharmaco, hémo)",
+                  "Organiser une **RMM systémique et non punitive**"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "nodes": {
+    "secu_b": {
+      "title": "Sécuriser matériel, tracés et dossier",
+      "theme": "red",
+      "badge": "Préservation des faits",
+      "branch": "secu",
+      "points": [
+        "Ne jamais débrancher/réinitialiser les équipements avant récupération des données et avis biomédical.",
+        "Noter uniquement les faits objectifs et datés dans le dossier médical."
+      ]
+    },
+    "fam_b": {
+      "title": "Conduire l’entretien d’annonce avec humanité",
+      "theme": "blue",
+      "badge": "Annonce · HAS",
+      "branch": "fam",
+      "points": [
+        "Être disponible, assis dans une pièce calme, exprimer la compassion de l’équipe et expliquer les faits établis.",
+        "Laisser un contact médical identifiable et programmer un rendez-vous de suivi."
+      ]
+    },
+    "eq_b": {
+      "title": "Soutenir les soignants et analyser le système",
+      "theme": "violet",
+      "badge": "Seconde victime & RMM",
+      "branch": "eq",
+      "points": [
+        "Un soignant confronté à un EIG grave ou un décès au bloc doit pouvoir être relevé immédiatement de la suite du programme.",
+        "La RMM recherche les facteurs contributifs systémiques (organisation, communication, matériel) sans culpabilisation individuelle."
+      ]
+    }
+  },
+  "footer": "Aide cognitive SFAR / CAMR — EIG / décès · Recommandations HAS."
+}

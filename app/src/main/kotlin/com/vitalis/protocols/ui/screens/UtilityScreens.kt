@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -49,7 +48,6 @@ import androidx.compose.ui.unit.dp
 import com.vitalis.protocols.data.HelpTopic
 import com.vitalis.protocols.data.HistoryEntry
 import com.vitalis.protocols.data.HistoryItemKind
-import com.vitalis.protocols.data.NewsArticle
 import com.vitalis.protocols.data.Protocol
 import com.vitalis.protocols.data.Specialty
 import com.vitalis.protocols.data.ThemeMode
@@ -80,9 +78,9 @@ fun BookmarksScreen(
         },
         colors =
           TopAppBarDefaults.topAppBarColors(
-            containerColor = TechniquesYellow,
-            titleContentColor = TechniquesOnYellow,
-            navigationIconContentColor = TechniquesOnYellow,
+            containerColor = NavyPrimary,
+            titleContentColor = Color.White,
+            navigationIconContentColor = Color.White,
           ),
       )
     },
@@ -201,18 +199,15 @@ fun HistoryScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NewsScreen(
-  articles: List<NewsArticle>,
-  readIds: Set<String>,
+fun AntiInfectieuxScreen(
+  protocols: List<Protocol>,
   onOpenDrawer: () -> Unit,
-  onMarkRead: (String) -> Unit,
+  onOpenProtocol: (String) -> Unit,
 ) {
-  var expandedId by remember { mutableStateOf<String?>(null) }
-
   Scaffold(
     topBar = {
       TopAppBar(
-        title = { Text("Actualités", fontWeight = FontWeight.SemiBold) },
+        title = { Text("Anti-infectieux", fontWeight = FontWeight.SemiBold) },
         navigationIcon = {
           IconButton(onClick = onOpenDrawer) {
             Icon(Icons.Rounded.Menu, contentDescription = "Ouvrir le menu")
@@ -220,58 +215,30 @@ fun NewsScreen(
         },
         colors =
           TopAppBarDefaults.topAppBarColors(
-            containerColor = TechniquesYellow,
-            titleContentColor = TechniquesOnYellow,
-            navigationIconContentColor = TechniquesOnYellow,
+            containerColor = NavyPrimary,
+            titleContentColor = Color.White,
+            navigationIconContentColor = Color.White,
           ),
       )
     }
   ) { innerPadding ->
-    LazyColumn(
-      modifier = Modifier.fillMaxSize().padding(innerPadding),
-      contentPadding = PaddingValues(16.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-      items(articles, key = { it.id }) { article ->
-        val isRead = readIds.contains(article.id)
-        val isExpanded = expandedId == article.id
-        Surface(
-          modifier =
-            Modifier.fillMaxWidth()
-              .clip(RoundedCornerShape(12.dp))
-              .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
-              .clickable {
-                expandedId = if (isExpanded) null else article.id
-                onMarkRead(article.id)
-              },
-          color = MaterialTheme.colorScheme.surface,
-        ) {
-          Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-              if (!isRead) {
-                Box(
-                  modifier = Modifier.size(9.dp).clip(CircleShape).background(CyanAccent)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-              }
-              Text(
-                text = "${article.category} · ${article.date}",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-              )
-            }
-            Text(
-              text = article.title,
-              style = MaterialTheme.typography.titleMedium,
-              fontWeight = if (isRead) FontWeight.Medium else FontWeight.Bold,
-              color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-              text = if (isExpanded) article.body else article.summary,
-              style = MaterialTheme.typography.bodyMedium,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          }
+    if (protocols.isEmpty()) {
+      EmptyStateBox(
+        title = "Rubrique Anti-infectieux prête",
+        subtitle = "En attente de votre table des matières des protocoles anti-infectieux.",
+        modifier = Modifier.fillMaxSize().padding(innerPadding),
+      )
+    } else {
+      LazyColumn(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+        items(protocols, key = { it.id }) { item ->
+          ProtocolListRow(
+            protocol = item,
+            isBookmarked = false,
+            onClick = { onOpenProtocol(item.id) },
+            onToggleBookmark = {},
+            tagText = item.updatedTag,
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
       }
     }
@@ -295,9 +262,9 @@ fun HelpScreen(
         },
         colors =
           TopAppBarDefaults.topAppBarColors(
-            containerColor = TechniquesYellow,
-            titleContentColor = TechniquesOnYellow,
-            navigationIconContentColor = TechniquesOnYellow,
+            containerColor = NavyPrimary,
+            titleContentColor = Color.White,
+            navigationIconContentColor = Color.White,
           ),
       )
     }
@@ -355,9 +322,9 @@ fun AboutScreen(
         },
         colors =
           TopAppBarDefaults.topAppBarColors(
-            containerColor = TechniquesYellow,
-            titleContentColor = TechniquesOnYellow,
-            navigationIconContentColor = TechniquesOnYellow,
+            containerColor = NavyPrimary,
+            titleContentColor = Color.White,
+            navigationIconContentColor = Color.White,
           ),
       )
     }

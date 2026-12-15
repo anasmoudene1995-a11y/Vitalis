@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_desaturation_bloc",
+  "title": "DÉSATURATION AU BLOC OPÉRATOIRE",
+  "subtitle": "Adulte",
+  "updatedTag": "SFAR / CAMR 2024",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "no_co2",
+      "label": "EtCO₂ absent",
+      "tone": "red"
+    },
+    {
+      "key": "with_co2",
+      "label": "EtCO₂ présent",
+      "tone": "blue"
+    },
+    {
+      "key": "broncho",
+      "label": "Bronchospasme",
+      "tone": "violet"
+    }
+  ],
+  "branchRules": {
+    "no_co2": {
+      "top": "soft",
+      "no_co2": "hl-red",
+      "with_co2": "dim",
+      "broncho": "dim"
+    },
+    "with_co2": {
+      "top": "soft",
+      "no_co2": "dim",
+      "with_co2": "hl-blue",
+      "broncho": "soft"
+    },
+    "broncho": {
+      "top": "dim",
+      "no_co2": "dim",
+      "with_co2": "soft",
+      "broncho": "hl-violet"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "top",
+      "children": [
+        {
+          "type": "box",
+          "node": "imm",
+          "theme": "red",
+          "width": "lg",
+          "left": true,
+          "iconLines": [
+            {
+              "icon": "phone",
+              "text": "Appel à l’aide · Informer le chirurgien · **FiO₂ 100 %** haut débit",
+              "bold": true
+            },
+            {
+              "icon": "lungs",
+              "text": "Vérifier signal SpO₂, hémodynamique, ligne capnographe et pressions de ventilation"
+            }
+          ]
+        },
+        {
+          "type": "arrow"
+        },
+        {
+          "type": "box",
+          "node": "capno_q",
+          "theme": "amber",
+          "title": "Courbe de capnographie (EtCO₂) présente ?",
+          "sub": "Si patient sous **DSG** : approfondir, repositionner ou retirer → VMF / IOT",
+          "width": "md"
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 2
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2-stretch",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "no_co2",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "red",
+                "branch": "no_co2",
+                "node": "bavu",
+                "title": "Capnographe ABSENT",
+                "sub": "Test BAVU sur O₂ de secours"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "bavu",
+                "theme": "red",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "**Débrancher du respirateur** → ventiler au **BAVU + O₂ secours**",
+                  "**BAVU efficace :** panne respirateur/circuit → changer machine",
+                  "**BAVU inefficace :** **DOPES** (extubation, œsophage, obstruction) → **RÉ-INTUBER**",
+                  "Évoquer aussi **bronchospasme extrême** ou **ACR**"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "with_co2",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "blue",
+                "branch": "with_co2",
+                "node": "ausc",
+                "title": "Capnographe PRÉSENT",
+                "sub": "Auscultation + écho pleuro-pulmonaire"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "ausc",
+                "theme": "blue",
+                "left": true,
+                "fill": true,
+                "bullets": [
+                  "**Asymétrique (écho) :** intubation sélective · **pneumothorax** · atélectasie · épanchement",
+                  "**Symétrique + P élevée (> 40 cmH₂O) :** désadaptation · obstruction · **bronchospasme**",
+                  "**Symétrique + P normale :** **embolie** (gazeuse, EP) · **OAP** · choc · colorants bleus"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "divider",
+      "text": "BRONCHOSPASME SÉVÈRE PEROPÉRATOIRE"
+    },
+    {
+      "type": "group",
+      "key": "broncho",
+      "children": [
+        {
+          "type": "cols",
+          "layout": "grid-2-stretch",
+          "columns": [
+            [
+              {
+                "type": "box",
+                "node": "broncho_rx",
+                "theme": "violet",
+                "title": "Bronchodilatateurs & anaphylaxie",
+                "tag": "Traitement",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "STOP stimulation · approfondir (sévoflurane / **kétamine 0,5–1 mg/kg**)",
+                  "**Stable :** **salbutamol** 10–15 bouffées (ou 100–200 µg IVD puis 0,3–1,5 mg/h)",
+                  "**Si hypotension / réfractaire :** **adrénaline 10–100 µg IVD** *(avant salbutamol !)*",
+                  "2e ligne : **MgSO₄ 2 g IVL** (20 min) + corticoïdes IV"
+                ]
+              }
+            ],
+            [
+              {
+                "type": "box",
+                "node": "broncho_vent",
+                "theme": "amber",
+                "title": "Réglages anti-auto-PEEP",
+                "tag": "Ventilation",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**Vt 6–8 mL/kg** poids idéal · **FR basse 8–10/min**",
+                  "**I/E 1/3 à 1/4** · **PEEP 0–5 cmH₂O** · hypercapnie permissive (pH > 7,20)",
+                  "**Si collapsus (auto-PEEP) :** déconnecter brièvement la sonde **10–20 s**"
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "imm": {
+      "title": "Premières secondes devant une désaturation",
+      "theme": "red",
+      "badge": "Réflexes immédiats · SFAR 2024",
+      "points": [
+        "Passer immédiatement en FiO₂ 100 % et ouvrir le débit de gaz frais.",
+        "Contrôler la qualité du signal de SpO₂ (brassard PNI du même côté, vasoconstriction, vernis, bleu patenté/bleu de méthylène) sans retarder la correction.",
+        "Évaluer simultanément la pression artérielle et la fréquence cardiaque."
+      ]
+    },
+    "capno_q": {
+      "title": "Capnographie et cas du dispositif supraglottique",
+      "theme": "amber",
+      "badge": "Orientation · DSG / Sonde",
+      "points": [
+        "Chez le patient intubé, la présence ou l’absence de courbe EtCO₂ guide immédiatement l’arbre décisionnel.",
+        "Sous dispositif supraglottique (DSG) : approfondir l’anesthésie, curariser si indiqué, vérifier le ballonnet et repositionner ; si la désaturation persiste, retirer le DSG et ventiler au masque facial avant intubation."
+      ]
+    },
+    "bavu": {
+      "title": "Test de ventilation au BAVU sur O₂ de secours",
+      "theme": "red",
+      "badge": "EtCO₂ absent · DOPES",
+      "branch": "no_co2",
+      "points": [
+        "Débrancher le patient du respirateur et ventiler sur la sonde au ballon auto-remplisseur relié à une bouteille d’O₂ de secours.",
+        "Ventilation facile + amélioration → dysfonction du respirateur, fuite de circuit ou défaut d’alimentation O₂.",
+        "Ventilation impossible/difficile → appliquer DOPES (Déplacement, Obstruction, Pneumothorax, Équipement, Spasme) : aspirer/vérifier sonde, puis ré-intuber sans délai en cas de doute."
+      ]
+    },
+    "ausc": {
+      "title": "Orientation par auscultation, pressions et échographie",
+      "theme": "blue",
+      "badge": "EtCO₂ présent · Étiologies",
+      "branch": "with_co2",
+      "points": [
+        "L’échographie pleuro-pulmonaire au lit distingue immédiatement pneumothorax (absence de glissement pleural), intubation sélective, atélectasie et épanchement.",
+        "Pressions de crête élevées (> 40–45 cmH₂O) : morsure/coudure de sonde, bouchon muqueux, désadaptation patient-machine ou bronchospasme.",
+        "Pressions normales : embolie (gazeuse, cruorique, graisseuse, amniotique), OAP cardiogénique, état de choc ou interférence par colorant bleu."
+      ]
+    },
+    "broncho_rx": {
+      "title": "Traitement médicamenteux du bronchospasme",
+      "theme": "violet",
+      "badge": "Bronchospasme sévère",
+      "branch": "broncho",
+      "points": [
+        "Arrêter la stimulation chirurgicale et approfondir l’anesthésie (sévoflurane ou kétamine 0,5–1 mg/kg IV puis 0,5–2 mg/kg/h si instable).",
+        "Si hémodynamique stable : salbutamol 10–15 bouffées dans la sonde (ou 5 mg nébulisés) ± ipratropium 0,5 mg ; si sévère : salbutamol IV 100–200 µg (50 µg/mL) puis 0,3–1,5 mg/h IVSE.",
+        "Si hypotension associée ou résistance : adrénaline IV titrée 10–100 µg (100–200 µg si choc anaphylactique) puis IVSE 0,05–0,1 µg/kg/min. En 2e ligne : MgSO₄ 2 g IVL (20 min) et méthylprednisolone 1–2 mg/kg IV."
+      ],
+      "warn": "Un bronchospasme inaugural sévère avec hypotension doit faire traiter une anaphylaxie (adrénaline avant salbutamol) et prélever la tryptase."
+    },
+    "broncho_vent": {
+      "title": "Prévenir et traiter l’auto-PEEP",
+      "theme": "amber",
+      "badge": "Ventilation protectrice",
+      "branch": "broncho",
+      "points": [
+        "Limiter le piégeage gazeux : Vt 6–8 mL/kg poids idéal, FR basse 8–10/min, temps expiratoire long (I/E 1/3 à 1/4), PEEP basse (0–5 cmH₂O).",
+        "Accepter une hypercapnie permissive tant que le pH reste > 7,20 et l’hémodynamique stable.",
+        "En cas de collapsus brutal par hyperinflation dynamique : déconnecter la sonde pendant 10–20 secondes avec compression thoracique douce."
+      ]
+    }
+  },
+  "footer": "Aide cognitive SFAR / CAMR 2024 (Désaturation au bloc) · SSP1 CFAR · Vérifier protocoles locaux."
+}

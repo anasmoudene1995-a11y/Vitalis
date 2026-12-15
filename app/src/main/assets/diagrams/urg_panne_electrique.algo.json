@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_panne_electrique",
+  "title": "PANNE D’ALIMENTATION ÉLECTRIQUE",
+  "subtitle": "Bloc / Adulte",
+  "updatedTag": "SFAR / CAMR",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "dark"
+    },
+    {
+      "key": "imm",
+      "label": "Batteries & Secours",
+      "tone": "red"
+    },
+    {
+      "key": "relais",
+      "label": "Relais manuel & Bloc",
+      "tone": "blue"
+    }
+  ],
+  "branchRules": {
+    "imm": {
+      "imm": "hl-red",
+      "relais": "dim"
+    },
+    "relais": {
+      "imm": "soft",
+      "relais": "hl-blue"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "imm",
+      "children": [
+        {
+          "type": "box",
+          "node": "bat_check",
+          "theme": "red",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "Éclairage de secours / lampes frontales · débrancher appareils non vitaux",
+            "Prioriser **prises ondulées** pour respirateur, monitorage et PSE critiques"
+          ],
+          "iconLines": [
+            {
+              "icon": "bolt",
+              "text": "Vérifier basculement sur batteries (respirateur, scope, PSE) · Noter l’heure",
+              "bold": true
+            },
+            {
+              "icon": "phone",
+              "text": "Alerter chef de bloc + services techniques (disjoncteur salle vs panne générale)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arrow"
+    },
+    {
+      "type": "group",
+      "key": "relais",
+      "children": [
+        {
+          "type": "box",
+          "node": "relais_b",
+          "theme": "blue",
+          "title": "Anticipation épuisement batteries & programme",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "Préparer **BAVU + obus O₂**, oxymètre autonome et tensiomètre manuel",
+            "Si épuisement PSE : relais **halogénés** ou **bolus IV manuels**",
+            "Sécuriser hémostase / **écourter chirurgie** · suspendre nouvelles inductions",
+            "Vérifier redémarrage normal des équipements au retour secteur · déclarer EIG"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "bat_check": {
+      "title": "Sécuriser l’alimentation des fonctions vitales",
+      "theme": "red",
+      "badge": "Vérification immédiate",
+      "branch": "imm",
+      "points": [
+        "Contrôler immédiatement les voyants de batterie sur respirateur, moniteur et pousse-seringues (vasopresseurs, hypnotiques).",
+        "Vérifier si la coupure est locale (disjoncteur de salle) ou globale (attente basculement groupe électrogène)."
+      ]
+    },
+    "relais_b": {
+      "title": "Préparer le relais manuel et adapter le programme",
+      "theme": "blue",
+      "badge": "Continuité des soins",
+      "branch": "relais",
+      "points": [
+        "Ne jamais attendre l’extinction complète des batteries : préparer BAVU et monitorage manuel dès le début.",
+        "Au retour du courant, revérifier chaque réglage de respirateur et de pousse-seringue."
+      ]
+    }
+  },
+  "footer": "Aide cognitive SFAR / CAMR — Panne d’alimentation électrique."
+}

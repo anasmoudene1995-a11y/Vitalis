@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_hypotension_perop",
+  "title": "Hypotension artérielle peropératoire",
+  "subtitle": "Adulte",
+  "updatedTag": "ESAIC 2025 / POQI 2024",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "slate"
+    },
+    {
+      "key": "acr",
+      "label": "Gravité / Pré-ACR",
+      "tone": "red"
+    },
+    {
+      "key": "cat",
+      "label": "Conduite & Vasopr.",
+      "tone": "blue"
+    },
+    {
+      "key": "etio",
+      "label": "Étiologies & Bilan",
+      "tone": "violet"
+    }
+  ],
+  "branchRules": {
+    "acr": {
+      "top": "normal",
+      "acr": "hl-red",
+      "cat": "soft",
+      "etio": "soft"
+    },
+    "cat": {
+      "top": "normal",
+      "acr": "soft",
+      "cat": "hl-blue",
+      "etio": "soft"
+    },
+    "etio": {
+      "top": "soft",
+      "acr": "dim",
+      "cat": "soft",
+      "etio": "hl-violet"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "top",
+      "children": [
+        {
+          "type": "box",
+          "node": "def",
+          "theme": "green",
+          "title": "PAM < 60–65 mmHg · PAS < 80–90 mmHg · baisse > 20–30 % de base",
+          "sub": "**ESAIC 2025 / POQI XI :** cible plancher **PAM ≥ 60 mmHg** *(marge usuelle ≥ 65 mmHg)* · hors PA d’entrée au bloc",
+          "width": "lg"
+        }
+      ]
+    },
+    {
+      "type": "arrow",
+      "sm": true
+    },
+    {
+      "type": "group",
+      "key": "acr",
+      "children": [
+        {
+          "type": "cols",
+          "layout": "grid-2-stretch",
+          "columns": [
+            [
+              {
+                "type": "box",
+                "node": "gravity",
+                "theme": "red",
+                "title": "Signes de gravité immédiate",
+                "icon": "alert",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**EtCO₂ < 20 mmHg**",
+                  "FC **< 45** ou **> 120/min**",
+                  "PAS **< 60** · PAM **< 40** · **baisse > 40 %**",
+                  "Installation brutale"
+                ]
+              }
+            ],
+            [
+              {
+                "type": "box",
+                "node": "circ_arrest",
+                "theme": "red",
+                "title": "ARRÊT CIRCULATOIRE AU BLOC",
+                "sub": "**PAS < 50 mmHg** persistante + chute **EtCO₂ (< 16 mmHg)**",
+                "tag": "ERC 2025",
+                "note": "**→ DÉMARRER LE MCE** *(cf. ACR adulte · adrénaline 50–100 µg si KTA)*",
+                "small": true,
+                "fill": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "arrow",
+          "sm": true
+        },
+        {
+          "type": "box",
+          "node": "alert",
+          "theme": "blush",
+          "width": "sm",
+          "compact": true,
+          "iconLines": [
+            {
+              "icon": "phone",
+              "text": "Appel à l’aide · Noter l’heure (si gravité)",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 2
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "cat",
+            "children": [
+              {
+                "type": "box",
+                "node": "step1",
+                "theme": "green",
+                "step": "1 · Contrôles immédiats",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "Relancer PNI / vérifier **zéro KTA** + pléthysmographie",
+                  "**FC / rythme :** < 45 → *Bradycardie* · > 120 → *Tachycardie*",
+                  "**Saignement chirurgical** occulte / extériorisé ?"
+                ]
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "step2",
+                "theme": "blush",
+                "step": "2 · Mesures correctrices",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "**Interrompre la chirurgie** si besoin *(exsuffler cœlio, compression cave)*",
+                  "**Alléger** anesthésiques *(halogénés, AIVOC, APD)* · réduire PEP",
+                  "Épreuve **250 mL cristalloïde équilibré** **si hypovolémie** *(VES > 10–15 %)*",
+                  "**Titrer vasopresseur** → objectif **PAM ≥ 60–65 mmHg**"
+                ]
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "step3",
+                "theme": "blue",
+                "step": "3 · Si persistance / réfractaire",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "Lever de jambes passif (*Trendelenburg transitoire*)",
+                  "**2e VVP** · discuter **KTA ± KTC** · monitorage DC",
+                  "**ETT / ETO ciblée** · bleu de méthylène / vasopressine / hydrocortisone si réfractaire"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "etio",
+            "children": [
+              {
+                "type": "box",
+                "node": "etiologies",
+                "theme": "violet",
+                "title": "ÉTIOLOGIES (traiter la cause)",
+                "tag": "Accord 100 %",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "**ANAPHYLAXIE** *(toujours y penser)*",
+                  "**Chirurgie :** saignement, insufflation, compression cave/OD, déclampage, traction mésentérique",
+                  "**Médicaments :** propofol, halogénés, morphiniques, **ALR périmédullaire**, IEC/ARA2, BB",
+                  "**Position :** proclive, DV / génupectoral",
+                  "**Cardio :** SCA, **EP**, défaillance VD/VG, tamponnade",
+                  "**Respi :** pneumothorax, **auto-PEP / PEP excessive**",
+                  "**Autres :** sepsis, **ISA**, embolie graisseuse/gazeuse/amniotique, ciment"
+                ]
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "bilan",
+                "theme": "blue",
+                "title": "Bilan d’orientation & retentissement",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "**Immédiat :** HemoCue®, GDS + **lactates**, ECG 12D, **ETT/ETO**",
+                  "**Complet :** NFS, TP/TCA/Fg, iono, créat., troponine, BHC, CPK",
+                  "Si doute allergie : **tryptase** (30 min–2 h + ≥ 24 h) ± histamine < 30 min"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "group",
+      "key": "cat",
+      "children": [
+        {
+          "type": "poster_table",
+          "title": "Vasopresseurs / inotropes — Posologies CORRIGÉES (2 mg tartrate = 1 mg noradrénaline BASE)",
+          "table": {
+            "headers": [
+              "Agent",
+              "Bolus IV titré",
+              "Perfusion IVSE",
+              "Voie / remarque"
+            ],
+            "rows": [
+              [
+                "Éphédrine",
+                "3–9 mg (max ~30 mg)",
+                "—",
+                "VVP · si FC basse/normale"
+              ],
+              [
+                "Phényléphrine",
+                "50–100 µg",
+                "0,25–1 µg/kg/min",
+                "VVP/KTC · si tachycardie"
+              ],
+              [
+                "Noradrénaline (diluée)",
+                "4–10 µg BASE*",
+                "0,02–0,1 µg/kg/min BASE*",
+                "VVP prox. 10–20 µg/mL (court)"
+              ],
+              [
+                "Noradrénaline (choc)",
+                "—",
+                "0,05–0,5+ µg/kg/min BASE*",
+                "KTC dédié (*×2 en tartrate)"
+              ],
+              [
+                "Adrénaline",
+                "10–20 µg (pré-ACR 50–100)",
+                "0,01–0,5 µg/kg/min",
+                "KTC recommandé"
+              ],
+              [
+                "Dobutamine",
+                "—",
+                "2–20 µg/kg/min",
+                "Si bas DC / IC documentée"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "def": {
+      "title": "Seuils de PAM et résultats des essais 2023–2025",
+      "theme": "green",
+      "badge": "ESAIC 2025 / POQI XI",
+      "points": [
+        "Recommandation forte (accord 97 %) : maintenir PAM ≥ 60 mmHg (marge pratique courante ≥ 65 mmHg).",
+        "Correction de syntaxe : baisse > 20–30 % par rapport à la PA habituelle (et non « < 20 % »). Ne pas utiliser la PA mesurée à l’arrivée au bloc comme référence.",
+        "Majorer la cible si pression veineuse ou compartimentale élevée (HTIC, HIA, position assise ; accord 94 %).",
+        "POISE-3 (2023) : PAM ≥ 80 + arrêt IEC/ARA2 vs PAM ≥ 60 + poursuite → 13,9 % vs 14,0 % d’événements vasculaires J30 (IRA 2025 : 15,1 % vs 14,4 %).",
+        "STOP-OR-NOT (2024) : pas de différence entre poursuite et arrêt préopératoire des IEC/ARA2.",
+        "IMPROVE-multi (2025) : PAM nocturne individualisée vs ≥ 65 mmHg → 33,5 % vs 30,5 % (p = 0,31). PRETREAT (2025) : sans bénéfice majeur."
+      ]
+    },
+    "gravity": {
+      "title": "Critères d’alarme immédiate",
+      "theme": "red",
+      "badge": "Gravité",
+      "branch": "acr",
+      "points": [
+        "EtCO₂ < 20 mmHg (reflet direct d’une chute brutale du débit pulmonaire/cardiaque).",
+        "Trouble extrême de fréquence : FC < 45/min ou > 120/min.",
+        "Profondeur : PAS < 60 mmHg, PAM < 40 mmHg ou baisse > 40 % par rapport à la base.",
+        "Rapidité d’installation (évoquer anaphylaxie, embolie gazeuse/EP, hémorragie artérielle, pneumothorax, clampage cave)."
+      ]
+    },
+    "circ_arrest": {
+      "title": "Seuil d’arrêt circulatoire peropératoire",
+      "theme": "red",
+      "badge": "ERC 2025 · Bloc",
+      "branch": "acr",
+      "points": [
+        "PAS < 50 mmHg persistante associée à une chute brutale d’EtCO₂ (< 16 mmHg) malgré mesures correctrices → débuter les compressions thoraciques (cf. fiche ACR adulte).",
+        "Si un cathéter artériel est en place : bolus initiaux d’adrénaline 50–100 µg IV (passer à 1 mg si échec).",
+        "Cibles invasives pendant la RCP au bloc : PAD ≥ 30 mmHg et EtCO₂ ≥ 25 mmHg (3,3 kPa)."
+      ]
+    },
+    "alert": {
+      "title": "Alerte et coordination",
+      "theme": "blush",
+      "badge": "Équipe",
+      "points": [
+        "Annoncer clairement l’hypotension sévère au chirurgien et à l’IADE, noter l’heure de début.",
+        "Rapprocher chariot d’urgence, échographe et kit adrénaline diluée si signe de gravité."
+      ]
+    },
+    "step1": {
+      "title": "Éliminer un artefact et les urgences rythmiques/hémorragiques",
+      "theme": "green",
+      "badge": "Étape 1",
+      "branch": "cat",
+      "points": [
+        "PNI : vérifier la taille du brassard, le site, l’appui chirurgical sur le bras ; relancer une mesure.",
+        "KTA : vérifier la hauteur du zéro (phlébostatique), la présence de bulles, la plicature et l’aspect amorti.",
+        "Recouper immédiatement avec le pouls, la pléthysmographie et l’EtCO₂.",
+        "Si FC < 45/min → fiche Bradycardie ; si FC > 120/min → fiche Tachycardie ; si saignement → fiche Choc hémorragique."
+      ]
+    },
+    "step2": {
+      "title": "Épreuve de remplissage et indices dynamiques",
+      "theme": "blush",
+      "badge": "Étape 2",
+      "branch": "cat",
+      "points": [
+        "Ne pas remplir automatiquement une précharge-dépendance isolée sans signe d’hypovolémie/hypoperfusion.",
+        "Épreuve de remplissage : 250 mL de cristalloïde équilibré rapide, réponse positive si VES ou DC augmente > 10–15 %.",
+        "Limites PPV / SVV : zone grise 9–13 % ; faux positifs/négatifs en cas d’arythmie, Vt < 7–8 mL/kg, cœlioscopie, thorax ouvert ou ventilation spontanée.",
+        "Alléger la profondeur d’anesthésie (BIS/entropie), baisser une PEP élevée, stopper momentanément l’insufflation/compression chirurgicale."
+      ]
+    },
+    "step3": {
+      "title": "Recours en cas de vasoplégie réfractaire",
+      "theme": "blue",
+      "badge": "Étape 3 · Réfractaire",
+      "branch": "cat",
+      "points": [
+        "Bleu de méthylène : 1–2 mg/kg IV sur 20–60 min (répétable /4–6 h ou 0,25–2 mg/kg/h). Vigilance : déficit G6PD (hémolyse), ISRS/IMAO (syndrome sérotoninergique), méthémoglobinémie, interférence SpO₂.",
+        "Vasopressine (pratique usuelle, protocole local) : 0,01–0,03 (max 0,04) UI/min IVSE.",
+        "Hydrocortisone si suspicion d’insuffisance surrénalienne aiguë (pratique usuelle, protocole local) : 100 mg IVD puis 200 mg/24 h IVSE (ou 50 mg/6 h).",
+        "Noradrénaline diluée périphérique (10–20 µg/mL) : ex. enquête française 10 µg/mL sur VVP proximale sécurisée avec valve anti-retour en attente de KTC."
+      ],
+      "callout": {
+        "tone": "danger",
+        "label": "Rappel critique — Surdosage & sel/base",
+        "text": "2 mg tartrate de noradrénaline = 1 mg BASE (SCCM/ESICM 2024). Ne jamais confondre µg/kg/min et mg/h."
+      }
+    },
+    "etiologies": {
+      "title": "Approche systématique des causes",
+      "theme": "violet",
+      "badge": "Diagnostic",
+      "branch": "etio",
+      "accordions": [
+        {
+          "group": "Par mécanisme hémodynamique",
+          "title": "Vasoplégie (RVS effondrées)",
+          "points": [
+            "Surdosage anesthésique (propofol, halogénés), bloc périmédullaire étendu, IEC/ARA2.",
+            "Anaphylaxie (cutané parfois absent sous AG ; bronchospasme, chute EtCO₂).",
+            "Sepsis, insuffisance surrénalienne aiguë, syndrome post-reperfusion / déclampage."
+          ]
+        },
+        {
+          "group": "Par mécanisme hémodynamique",
+          "title": "Hypovolémie (retour veineux bas)",
+          "points": [
+            "Hémorragie extériorisée ou occulte (rétropéritoine, bassin, thorax).",
+            "Pertes digestives/jeûne prolongé/troisième secteur, polyurie."
+          ]
+        },
+        {
+          "group": "Par mécanisme hémodynamique",
+          "title": "Obstructif (obstacle au remplissage/éjection)",
+          "points": [
+            "Pneumothorax compressif, auto-PEP / hyperinflation dynamique, PEP excessive.",
+            "Compression cave inférieure / OD (écarteur, décubitus ventral, pneumopéritoine excessif, utérus gravide).",
+            "Embolie pulmonaire, gazeuse, graisseuse, amniotique ou au ciment ; tamponnade."
+          ]
+        },
+        {
+          "group": "Par mécanisme hémodynamique",
+          "title": "Cardiogénique",
+          "points": [
+            "Ischémie / SCA peropératoire, défaillance VG ou VD, valvulopathie sévère, trouble du rythme/conduction, LAST."
+          ]
+        }
+      ]
+    },
+    "bilan": {
+      "title": "Examens d’orientation",
+      "theme": "blue",
+      "badge": "Explorations",
+      "branch": "etio",
+      "points": [
+        "Au lit : HemoCue®, GDS artériel + lactates (gravité/perfusion), ECG 12 dérivations, ETT/ETO ciblée.",
+        "Retentissement / étiologie : NFS-Plt, TP/TCA/fibrinogène, ionogramme, urée/créatinine, troponine, BHC, CPK/myoglobine.",
+        "Si choc anaphylactique suspecté : tryptase (30 min–2 h + ≥ 24 h) ± histamine plasmatique < 30 min."
+      ]
+    }
+  },
+  "footer": [
+    "**ESAIC 2025** · **POQI XI 2024** · **SCCM/ESICM 2024** (sel/base) · **POISE-3** · **STOP-OR-NOT** · **IMPROVE-multi** · **ERC 2025**.",
+    "Outil d’aide cognitive — double-vérifier les dilutions (en particulier noradrénaline tartrate vs base)."
+  ]
+}

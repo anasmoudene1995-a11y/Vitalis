@@ -20,7 +20,8 @@ class VitalisRepository(private val context: Context) {
   fun protocolsForSpecialty(specialtyId: String): List<Protocol> =
     catalog.protocols.filter { it.specialtyId == specialtyId }
 
-  fun protocolById(id: String): Protocol? = catalog.protocols.firstOrNull { it.id == id }
+  fun protocolById(id: String): Protocol? =
+    (catalog.protocols + catalog.techniques + catalog.antiInfectieux).firstOrNull { it.id == id }
 
   fun drugById(id: String): DrugMonograph? = catalog.drugs.firstOrNull { it.id == id }
 

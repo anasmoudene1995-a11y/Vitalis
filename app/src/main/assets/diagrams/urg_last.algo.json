@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_last",
+  "title": "Intoxication aux anesthésiques locaux (LAST)",
+  "subtitle": "Adulte / Enfant",
+  "updatedTag": "ERC 2025 / ASRA 2020",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "slate"
+    },
+    {
+      "key": "lipids",
+      "label": "Intralipide® 20 %",
+      "tone": "red"
+    },
+    {
+      "key": "neuro",
+      "label": "Convulsions",
+      "tone": "blue"
+    },
+    {
+      "key": "cardio",
+      "label": "Cardio / Arythmie",
+      "tone": "amber"
+    },
+    {
+      "key": "acr",
+      "label": "ACR (≤ 1 µg/kg)",
+      "tone": "violet"
+    }
+  ],
+  "branchRules": {
+    "lipids": {
+      "top": "normal",
+      "lipids": "hl-red",
+      "neuro": "dim",
+      "cardio": "dim",
+      "acr": "dim",
+      "avoid": "soft",
+      "stab": "hl-red",
+      "ped": "soft"
+    },
+    "neuro": {
+      "top": "normal",
+      "lipids": "soft",
+      "neuro": "hl-blue",
+      "cardio": "dim",
+      "acr": "dim",
+      "avoid": "soft",
+      "stab": "soft",
+      "ped": "soft"
+    },
+    "cardio": {
+      "top": "normal",
+      "lipids": "normal",
+      "neuro": "dim",
+      "cardio": "hl-amber",
+      "acr": "dim",
+      "avoid": "hl-amber",
+      "stab": "soft",
+      "ped": "soft"
+    },
+    "acr": {
+      "top": "normal",
+      "lipids": "normal",
+      "neuro": "dim",
+      "cardio": "dim",
+      "acr": "hl-violet",
+      "avoid": "hl-violet",
+      "stab": "normal",
+      "ped": "soft"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "top",
+      "children": [
+        {
+          "type": "box",
+          "node": "recog",
+          "theme": "green",
+          "title": "Suspicion de LAST (contexte ALR / infiltration · jusqu’à 40 min en pédiatrie)",
+          "width": "lg",
+          "left": true,
+          "bullets": [
+            "**Neurologiques :** goût métallique, dysesthésies péribuccales, acouphènes, agitation, **convulsions**, coma",
+            "**Cardiaques :** hypotension, bradycardie, QRS larges, arythmie ventriculaire, **ACR** *(inauguraux sous AG)*"
+          ]
+        },
+        {
+          "type": "arrow",
+          "sm": true
+        },
+        {
+          "type": "box",
+          "node": "immed",
+          "theme": "blush",
+          "width": "lg",
+          "left": true,
+          "iconLines": [
+            {
+              "icon": "alert",
+              "text": "ARRÊT IMMÉDIAT de l’injection de l’AL · Appel à l’aide · Kit Intralipide® 20 %",
+              "bold": true
+            },
+            {
+              "icon": "lungs",
+              "text": "**O₂ 100 %** · IOT si besoin *(ASRA : normocapnie ; **ERC 2025 :** hyperventiler si acidose métabolique)*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "arrow",
+      "sm": true
+    },
+    {
+      "type": "group",
+      "key": "lipids",
+      "children": [
+        {
+          "type": "box",
+          "node": "intralipid",
+          "theme": "red",
+          "title": "ÉMULSION LIPIDIQUE — INTRALIPIDE® 20 % IV (LCT 100 %) dès suspicion grave",
+          "tag": "MAX 12 mL/kg",
+          "note": "**Pompe obligatoire si < 40 kg** · Plafond harmonisé **12 mL/kg** *(poids idéal ; corrige « 10–15 mL/kg »)*. Retrait du bolus **Médialipide® 6–9 mL/kg** *(toucher pour détails)*.",
+          "width": "full",
+          "miniTable": {
+            "headers": [
+              "Intralipide® 20 % IV",
+              "> 70 kg (ASRA)",
+              "< 70 kg / enfant (ASRA)",
+              "ERC 2025"
+            ],
+            "rows": [
+              [
+                "Bolus IV initial",
+                "**~100 mL** (2–3 min)",
+                "**~1,5 mL/kg** (2–3 min)",
+                "**1,5 mL/kg** (1 min)"
+              ],
+              [
+                "Perfusion continue",
+                "**~250 mL** (15–20 min)",
+                "**0,25 mL/kg/min** *(15 mL/kg/h)*",
+                "**15 mL/kg/h**"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 3
+    },
+    {
+      "type": "cols",
+      "layout": "grid-3",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "neuro",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "blue",
+                "branch": "neuro",
+                "node": "conv",
+                "title": "Convulsions",
+                "small": true
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "conv",
+                "theme": "blue",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**Benzodiazépines** 1re int. *(midazolam IV)*",
+                  "**Éviter le propofol** *(si seul dispo & stable : 20 mg adulte)*",
+                  "IOT si détresse / état de mal"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "cardio",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "amber",
+                "branch": "cardio",
+                "node": "cardio_n",
+                "title": "HypoTA / Arythmie",
+                "small": true
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "cardio_n",
+                "theme": "amber",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "Bradycardie : **atropine**",
+                  "Arythmie ventric. : **amiodarone** *(ou CEE sync)*",
+                  "**JAMAIS de lidocaïne !**"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "acr",
+            "fill": true,
+            "children": [
+              {
+                "type": "split",
+                "theme": "violet",
+                "branch": "acr",
+                "node": "acr_n",
+                "title": "ACR sur LAST",
+                "small": true
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "acr_n",
+                "theme": "violet",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**Adrénaline ≤ 1 µg/kg IV** *(éviter 1 mg !)*",
+                  "**RCP prolongée (> 1 h)**",
+                  "**Alerte ECMO / ECPR précoce** *(stopper lipides sous ECMO)*"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "gap"
+    },
+    {
+      "type": "group",
+      "key": "avoid",
+      "children": [
+        {
+          "type": "box",
+          "node": "avoid_n",
+          "theme": "red",
+          "title": "À ÉVITER : LIDOCAÏNE (et tout AL) · Vasopressine · Inhibiteurs calciques · Bêtabloquants · Propofol forte dose",
+          "icon": "alert",
+          "width": "full",
+          "small": true,
+          "compact": true
+        }
+      ]
+    },
+    {
+      "type": "arrow",
+      "sm": true
+    },
+    {
+      "type": "group",
+      "key": "stab",
+      "children": [
+        {
+          "type": "cols",
+          "layout": "grid-2-stretch",
+          "columns": [
+            [
+              {
+                "type": "box",
+                "node": "stab_ok",
+                "theme": "green",
+                "title": "Stabilisation : OUI",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "Poursuivre Intralipide® 20 % **≥ 15 min** après stabilité",
+                  "Surveillance **SSPI ≥ 2 h** (neuro) · **≥ 4–6 h** (CV ; SFAR ≥ 6 h) · **réa** post-ACR",
+                  "Dosage AL + déclaration **EIGS / pharmacovigilance**"
+                ]
+              }
+            ],
+            [
+              {
+                "type": "box",
+                "node": "stab_no",
+                "theme": "blush",
+                "title": "Stabilisation : NON (à 5 min)",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**Doubler la perfusion** *(0,5 mL/kg/min = 30 mL/kg/h)*",
+                  "**Répéter le bolus** *(jusqu’à 2 bolus suppl. /5 min)*",
+                  "**Ne pas dépasser 12 mL/kg cumulés** · activer **ECMO**"
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "gap"
+    },
+    {
+      "type": "group",
+      "key": "ped",
+      "children": [
+        {
+          "type": "box",
+          "node": "ped_n",
+          "theme": "violet",
+          "title": "Particularités pédiatriques & doses max d’AL",
+          "tag": "Pédiatrie",
+          "icon": "child",
+          "left": true,
+          "small": true,
+          "bullets": [
+            "Intralipide® 20 % : **1,5 mL/kg + 0,25 mL/kg/min** *(pompe **< 40 kg**, max **12 mL/kg**)* · midazolam **0,1–0,2 mg/kg IV**",
+            "**ACR : adrénaline ≤ 1 µg/kg** *(corrige « 1–5 µg/kg »)* · signes cardiaques au 1er plan sous AG · délai jusqu’à **40 min**"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "recog": {
+      "title": "Présentation clinique et facteurs favorisants",
+      "theme": "green",
+      "badge": "Diagnostic",
+      "points": [
+        "Classiquement neuro puis cardio, mais jusqu’à 40 % des formes sont atypiques (cardio isolé/inaugural, surtout sous AG ou en pédiatrie, ou retardées > 10–40 min).",
+        "Terrains à risque : âges extrêmes, faible masse musculaire, grossesse, cardiopathie/troubles conductifs, insuffisance hépatique/rénale, hypoxie/acidose, déficit en carnitine.",
+        "Bupivacaïne particulièrement cardiotoxique (fixation prolongée aux canaux Na⁺)."
+      ]
+    },
+    "immed": {
+      "title": "Arrêt AL, oxygénation et ventilation",
+      "theme": "blush",
+      "badge": "Actions immédiates",
+      "points": [
+        "Interrompre immédiatement l’injection ou la perfusion continue d’AL (aspirer sur le cathéter si suspect avant retrait).",
+        "Corriger et prévenir hypoxie, hypercapnie et acidose qui majorent la fraction libre et la cardiotoxicité de l’AL.",
+        "Nuance ventilation : ASRA 2020 privilégie la normocapnie (une hyperventilation excessive diminue le retour veineux/débit cardiaque) ; ERC 2025 recommande d’hyperventiler en cas d’acidose métabolique."
+      ]
+    },
+    "intralipid": {
+      "title": "Intralipide® 20 % vs Médialipide® 20 %",
+      "theme": "red",
+      "badge": "Antidote lipidique",
+      "branch": "lipids",
+      "points": [
+        "Privilégier systématiquement l’Intralipide® 20 % (LCT 100 %, stock ≥ 500–1 000 mL en zone d’ALR).",
+        "Si seule une émulsion LCT/MCT (Médialipide® 20 %) est disponible : dernier recours uniquement, sans dépasser 12 mL/kg cumulés.",
+        "Le plafond maximal cumulé est harmonisé à 12 mL/kg sur le poids idéal (ex. 70 kg = max 840 mL).",
+        "Note : l’ancienne boîte à outils SFAR mentionnait un bolus isolé de 3 mL/kg ; les référentiels internationaux 2020–2025 retiennent le schéma bolus + entretien ci-dessus."
+      ],
+      "callout": {
+        "tone": "danger",
+        "label": "Pourquoi retirer Médialipide® 6–9 mL/kg ?",
+        "text": "Ce schéma historique (extrapolé de Mazoit 2009) n’est validé ni par ASRA 2020 ni par ERC 2025. Répété 1 fois, il atteint 12–18 mL/kg, dépassant le plafond de 12 mL/kg (risques pancréatite, SDRA, thrombose, colmatage ECMO)."
+      }
+    },
+    "conv": {
+      "title": "Traitement des convulsions",
+      "theme": "blue",
+      "badge": "Neurologique",
+      "branch": "neuro",
+      "points": [
+        "Benzodiazépine IV en 1re intention : midazolam titré (enfant 0,1–0,2 mg/kg IV ; SFAR/ADARPEF 0,2 mg/kg).",
+        "Éviter le propofol (dépression myocardique/vasoplégie). Uniquement si aucune benzodiazépine n’est disponible ET hémodynamique stable : très petits bolus (ex. 20 mg adulte).",
+        "Si convulsions réfractaires empêchant l’oxygénation : discuter une faible dose de curare + IOT pour supprimer l’acidose lactique musculaire."
+      ]
+    },
+    "cardio_n": {
+      "title": "Hypotension, bradycardie et arythmies",
+      "theme": "amber",
+      "badge": "Cardiovasculaire",
+      "branch": "cardio",
+      "points": [
+        "Bradycardie symptomatique : atropine 0,5–1 mg IV (enfant 20 µg/kg).",
+        "Arythmie ventriculaire : amiodarone (300 mg adulte / 5 mg/kg enfant IVL ; efficacité potentiellement atténuée par séquestration lipidique) ; cardioversion synchronisée si instable.",
+        "Ne jamais injecter de lidocaïne ou autre antiarythmique de classe Ib."
+      ]
+    },
+    "acr_n": {
+      "title": "Particularités de la RCP en LAST",
+      "theme": "violet",
+      "badge": "ACR spécifique",
+      "branch": "acr",
+      "points": [
+        "Adrénaline faible dose : ≤ 1 µg/kg IV/IO (ERC 2025 ≤ 1 ; ASRA < 1 ; ex. ~50–70 µg chez un adulte de 70 kg). Éviter les bolus de 1 mg qui favorisent arythmies réfractaires, œdème pulmonaire et échec de la thérapie lipidique.",
+        "Maintenir une RCP prolongée (> 1 h fréquemment couronnée de succès).",
+        "Alerter précocement l’équipe ECMO / ECPR. Arrêter la perfusion d’émulsion lipidique dès le démarrage effectif de l’ECMO (risque d’encrassement de l’oxygénateur)."
+      ]
+    },
+    "avoid_n": {
+      "title": "Agents formellement à éviter en LAST",
+      "theme": "red",
+      "badge": "Contre-indications",
+      "points": [
+        "Lidocaïne et tout anesthésique local (addition directe de toxicité sodique cardiaque et neurologique).",
+        "Vasopressine (vasoconstriction excessive délétère, majoration de l’acidose).",
+        "Inhibiteurs calciques et bêtabloquants (aggravation du collapsus et des troubles conductifs).",
+        "Propofol à forte dose (et ne JAMAIS utiliser le propofol comme source de lipides : il ne contient que 10 % d’émulsion avec un cardiodépresseur majeur)."
+      ]
+    },
+    "stab_ok": {
+      "title": "Poursuite, surveillance et déclaration",
+      "theme": "green",
+      "badge": "Après stabilisation",
+      "branch": "lipids",
+      "points": [
+        "Continuer l’Intralipide® 20 % au moins 15 min après le retour d’une stabilité hémodynamique (sans dépasser 12 mL/kg).",
+        "Surveillance SSPI / soins critiques (risque de récidive tardive après redistribution) : ≥ 2 h après convulsions/signes neuro isolés ; ≥ 4–6 h (≥ 6 h SFAR) après instabilité CV ; réanimation après ACR.",
+        "Penser aux interférences biologiques induites par la lipémie ; surveiller amylase/lipase si forte dose. Déclarer en EIGS / pharmacovigilance."
+      ]
+    },
+    "stab_no": {
+      "title": "Escalade lipidique et assistance",
+      "theme": "blush",
+      "badge": "Échec à 5 min",
+      "branch": "lipids",
+      "points": [
+        "Doubler la vitesse de perfusion : 0,5 mL/kg/min (= 30 mL/kg/h).",
+        "Administrer jusqu’à 2 bolus additionnels (100 mL si > 70 kg ; 1,5 mL/kg si < 70 kg) à 5 min d’intervalle.",
+        "Respecter impérativement la dose maximale cumulée de 12 mL/kg (poids idéal).",
+        "Préparer sans délai une assistance circulatoire (ECMO VA)."
+      ]
+    },
+    "ped_n": {
+      "title": "Doses maximales d’AL et particularités pédiatriques",
+      "theme": "violet",
+      "badge": "CAMR / ADARPEF",
+      "points": [
+        "Intralipide® 20 % : 1,5 mL/kg puis 0,25 mL/kg/min au PSE obligatoire si < 40 kg (max 12 mL/kg ; ancienne fiche CAMR 2019 : 10 mL/kg/30 min).",
+        "ACR pédiatrique sur LAST : adrénaline ≤ 1 µg/kg IV (corrige « 1–5 µg/kg »).",
+        "Toxicité retardée possible jusqu’à 40 min ; sous AG, les anomalies ECG/cardiovasculaires sont souvent inaugurales."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Molécule",
+            "Dose max (mg/kg)"
+          ],
+          "rows": [
+            [
+              "Lidocaïne",
+              "6 mg/kg"
+            ],
+            [
+              "Mépivacaïne",
+              "5 mg/kg"
+            ],
+            [
+              "Ropivacaïne",
+              "3 mg/kg"
+            ],
+            [
+              "Lévobupivacaïne",
+              "3 mg/kg"
+            ],
+            [
+              "Bupivacaïne",
+              "2 mg/kg"
+            ]
+          ],
+          "title": "Doses maximales indicatives d’AL (injection unique, enfant)"
+        }
+      ]
+    }
+  },
+  "footer": [
+    "**ERC 2025** Special Circumstances · **ASRA LAST Checklist 2020** (*RAPM* 2021) · **SFAR 2024** · **CAMR/ADARPEF**.",
+    "Outil d’aide cognitive — ne jamais substituer le propofol à l’émulsion lipidique 20 %."
+  ]
+}

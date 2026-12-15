@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_acr_femme_enceinte",
+  "title": "Arrêt cardiaque chez la femme enceinte",
+  "subtitle": "Grossesse → 6 sem. PP",
+  "updatedTag": "ERC / AHA 2025",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "slate"
+    },
+    {
+      "key": "rcp",
+      "label": "RCP maternelle",
+      "tone": "red"
+    },
+    {
+      "key": "obs",
+      "label": "Hystérotomie / Obst.",
+      "tone": "amber"
+    },
+    {
+      "key": "etio",
+      "label": "Étiologies & MgSO₄",
+      "tone": "violet"
+    },
+    {
+      "key": "racs",
+      "label": "Post-RACS & Bilan",
+      "tone": "green"
+    }
+  ],
+  "branchRules": {
+    "rcp": {
+      "top": "normal",
+      "rcp": "hl-red",
+      "obs": "dim",
+      "etio": "soft",
+      "mg": "soft",
+      "bilan": "dim",
+      "racs": "soft"
+    },
+    "obs": {
+      "top": "normal",
+      "rcp": "soft",
+      "obs": "hl-amber",
+      "etio": "dim",
+      "mg": "dim",
+      "bilan": "soft",
+      "racs": "soft"
+    },
+    "etio": {
+      "top": "soft",
+      "rcp": "dim",
+      "obs": "dim",
+      "etio": "hl-violet",
+      "mg": "hl-violet",
+      "bilan": "soft",
+      "racs": "dim"
+    },
+    "racs": {
+      "top": "soft",
+      "rcp": "dim",
+      "obs": "dim",
+      "etio": "dim",
+      "mg": "dim",
+      "bilan": "hl-green",
+      "racs": "hl-green"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "top",
+      "children": [
+        {
+          "type": "box",
+          "node": "recog",
+          "theme": "green",
+          "title": "Absence de réponse + arrêt respiratoire ou gasps",
+          "sub": "Grossesse et jusqu’à **6 semaines du post-partum**",
+          "width": "md"
+        },
+        {
+          "type": "arrow"
+        },
+        {
+          "type": "box",
+          "node": "alert",
+          "theme": "blush",
+          "width": "md",
+          "left": true,
+          "iconLines": [
+            {
+              "icon": "phone",
+              "text": "Alerte code ACR obstétrical (> 3–4 pers.) : MAR, obstétricien, sage-femme, pédiatre",
+              "bold": true
+            },
+            {
+              "icon": "clock",
+              "text": "Noter **T0** · Chariot d’urgence + défibrillateur + **boîte hystérotomie**"
+            }
+          ]
+        },
+        {
+          "type": "arrow"
+        },
+        {
+          "type": "box",
+          "node": "hyst_banner",
+          "theme": "red",
+          "title": "Hystérotomie de sauvetage maternel SUR PLACE (ne pas transporter)",
+          "sub": "Si **utérus ≥ ombilic (≥ 20 SA)** et pas de RACS · **ERC 2025 :** dès que possible · **AHA 2025 :** extraction ≤ 5 min",
+          "icon": "alert",
+          "width": "lg"
+        },
+        {
+          "type": "arrow",
+          "sm": true
+        },
+        {
+          "type": "box",
+          "node": "ecmo",
+          "theme": "violet",
+          "title": "Alerter précocement l’équipe ECMO / ECPR",
+          "sub": "Grossesse non contre-indiquée",
+          "icon": "phone",
+          "width": "sm",
+          "small": true,
+          "compact": true
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 2
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "rcp",
+            "children": [
+              {
+                "type": "split",
+                "theme": "red",
+                "branch": "rcp",
+                "node": "rcp_lud",
+                "title": "Équipe RCP maternelle",
+                "sub": "Décompression aorto-cave"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "rcp_lud",
+                "theme": "red",
+                "left": true,
+                "bullets": [
+                  "**Latéro-déviation manuelle PERMANENTE à gauche** si ≥ 20 SA (décubitus dorsal strict)",
+                  "**MCE standard** (moitié inf. sternum) : 100–120/min, 5–6 cm, 30:2",
+                  "**VVP / IO sus-diaphragmatiques** (jamais fémorale avant extraction)",
+                  "Retirer **capteurs fœtaux internes & externes** avant CEE"
+                ],
+                "illustration": "illustrations/illus_lud_uterus.svg"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "rcp_als",
+                "theme": "blush",
+                "title": "ALS adulte selon le rythme",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "**CEE ≥ 150 J** (patch latéral sous le sein)",
+                  "**Adrénaline 1 mg** · **Amiodarone 300 / 150 mg**",
+                  "*(Si LAST : adrénaline **≤ 1 µg/kg** + lipides 20 %)*"
+                ]
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "airway",
+                "theme": "blue",
+                "title": "Voies aériennes (ID anticipée)",
+                "icon": "lungs",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "Opérateur le plus expérimenté · *ramping*",
+                  "**Vidéolaryngoscope 1re int.**, sonde **6,0–7,0 mm**",
+                  "FiO₂ 100 % · **EtCO₂** · 8–10/min post-IOT"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "obs",
+            "children": [
+              {
+                "type": "split",
+                "theme": "amber",
+                "branch": "obs",
+                "node": "obs_prep",
+                "title": "Équipe obstétricale",
+                "sub": "Sauvetage maternel sur place"
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "obs_prep",
+                "theme": "red",
+                "left": true,
+                "bullets": [
+                  "**Préparer dès T0** l’hystérotomie sur place",
+                  "**Monitorage fœtal NON indiqué** (CI)",
+                  "Dilatation complète → extraction instrumentée possible",
+                  "Poursuivre le **MCE sans pause** durant le geste"
+                ]
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "obs_kit",
+                "theme": "blush",
+                "title": "Boîte hystérotomie d’urgence",
+                "tag": "Kit",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "1 bistouri · 2 paquets de champs stériles",
+                  "1 écarteur · 2 pinces de Kelly",
+                  "1 porte-aiguille · fils et ciseaux",
+                  "Table de réanimation néonatale prête"
+                ]
+              },
+              {
+                "type": "gap"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "key": "bilan",
+            "children": [
+              {
+                "type": "box",
+                "node": "bilan_bio",
+                "theme": "blue",
+                "title": "Bilan biologique & imagerie",
+                "tag": "SFAR 2025",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "GDS artériel + lactates · NFS-Plt · TP/TCA · **Fibrinogène** · **ROTEM/TEG**",
+                  "Iono, **Ca²⁺, Mg²⁺**, créat., BHC · Troponine, BNP · Hémocultures",
+                  "**Tryptase** (30 min–2 h + ≥ 24 h) ± **Histamine** < 30 min *(faux négatifs dès T2 : DAO)*",
+                  "ETT / POCUS ciblée *(sans retarder la RCP)*"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "divider",
+      "text": "Causes réversibles, antidote critique et post-RACS"
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2-stretch",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "etio",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "node": "etiologies",
+                "theme": "violet",
+                "title": "Étiologies : 4H / 4T + 4P (ERC) · A–H (AHA)",
+                "tag": "Détails 4P",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**A**nesthésie : rachianesthésie totale, LAST",
+                  "**B**leeding : HPP, HRP, rupture utérine (TXA 1 g + PTM)",
+                  "**C**ardio-vasculaire : SCAD/SCA, dissection, **CMPP**",
+                  "**D**rogues : **MgSO₄**, erreur médicamenteuse",
+                  "**E**mbolique : **embolie amniotique**, EP",
+                  "**F**ièvre (sepsis puerpéral) · **G**énéral (4H/4T) · **H**TA (éclampsie)"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "mg",
+            "children": [
+              {
+                "type": "box",
+                "node": "mg_antidote",
+                "theme": "amber",
+                "title": "Si MgSO₄ IV avant l’ACR",
+                "tag": "Dose ACR ×3",
+                "note": "1 ampoule seule de gluconate 10 % (10 mL) est sous-dosée en ACR.",
+                "icon": "alert",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "**ARRÊT immédiat** du MgSO₄",
+                  "**CaCl₂ 10 % : 10 mL (1 g) IV/IO** *(préféré en ACR)*",
+                  "ou **Gluconate Ca 10 % : 30 mL (3 g = 3 amp.)**"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "gap"
+          },
+          {
+            "type": "group",
+            "key": "racs",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "node": "post_racs",
+                "theme": "green",
+                "title": "Soins post-RACS materno-fœtaux",
+                "icon": "heart",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "**DLG strict** + **RCF continu** si non extraite",
+                  "SpO₂ 94–98 % · PAM ≥ 65 mmHg · normocapnie",
+                  "Prévention fièvre / TTM si comateuse",
+                  "Surveillance utérus + hémostase (Fg ≥ 2 g/L)"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "nodes": {
+    "recog": {
+      "title": "Diagnostic et définition (ERC 2025)",
+      "theme": "green",
+      "badge": "Reconnaissance",
+      "points": [
+        "Absence de réponse aux ordres simples + apnée ou respiration anormale (gasps).",
+        "Le protocole obstétrical s’applique pendant toute la grossesse et jusqu’à 6 semaines du post-partum (modifications physiologiques persistantes et risque de CMPP, EP, sepsis, HPP).",
+        "Au bloc obstétrical : une chute brutale de PAS < 50 mmHg ou d’EtCO₂ réfractaire impose le début immédiat du MCE."
+      ]
+    },
+    "alert": {
+      "title": "Alerte code ACR obstétrical et répartition des rôles",
+      "theme": "blush",
+      "badge": "Organisation T0",
+      "points": [
+        "Mobiliser immédiatement une équipe pluridisciplinaire élargie (> 4 personnes) : anesthésiste-réanimateur (leader), obstétricien, sage-femme, pédiatre/néonatologiste, IADE/IDE.",
+        "Faire apporter sans délai : chariot d’urgence, défibrillateur, vidéolaryngoscope, boîte d’hystérotomie d’urgence, kit émulsion lipidique 20 %, kit HPP/PTM et table néonatale.",
+        "Désigner une personne dédiée à la latéro-déviation utérine manuelle permanente si utérus ≥ ombilic (≥ 20 SA)."
+      ]
+    },
+    "hyst_banner": {
+      "title": "Hystérotomie de sauvetage maternel sur place",
+      "theme": "red",
+      "badge": "Décision majeure",
+      "branch": "obs",
+      "points": [
+        "Indication : grossesse ≥ 20 SA ou fond utérin ≥ ombilic et absence de RACS sous RCP bien conduite.",
+        "ERC 2025 : abandon du seuil rigide 4/5 min — préparer dès T0 et pratiquer l’hystérotomie dès que possible en l’absence de RACS.",
+        "AHA 2025 : maintient l’objectif opérationnel d’extraction terminée en ≤ 5 min (classe 1, début de l’incision vers la 4e minute).",
+        "Objectif prioritaire : lever la compression aorto-cave pour sauver la mère (indépendamment de la viabilité fœtale)."
+      ],
+      "callout": {
+        "tone": "danger",
+        "label": "Ne pas transporter",
+        "text": "Le déplacement vers le bloc dégrade la qualité du MCE et fait perdre des minutes critiques. Opérer sur place."
+      }
+    },
+    "ecmo": {
+      "title": "ECPR / ECMO veino-artérielle précoce",
+      "theme": "violet",
+      "badge": "Escalade",
+      "points": [
+        "La grossesse et le post-partum ne sont PAS des contre-indications à l’ECPR.",
+        "Alerter l’équipe d’assistance circulatoire dès le début d’un ACR sans RACS rapide, en particulier en cas d’embolie amniotique, d’EP massive, de LAST, de CMPP ou de SCAD.",
+        "La canulation fémorale est facilitée après extraction utérine."
+      ]
+    },
+    "rcp_lud": {
+      "title": "Latéro-déviation utérine, MCE et abords vasculaires",
+      "theme": "red",
+      "badge": "RCP maternelle",
+      "branch": "rcp",
+      "points": [
+        "Latéro-déviation manuelle (LDM) à gauche préférée à l’inclinaison latérale de 15–30° (ERC 2025) : patiente en décubitus dorsal strict sur plan dur pour une force de compression optimale.",
+        "Technique LDM : depuis la gauche de la patiente, tirer fermement l’utérus vers soi à 2 mains ; ou depuis la droite, pousser le bord droit de l’utérus vers la gauche à 1 ou 2 mains en le soulevant légèrement.",
+        "MCE : position des mains inchangée (moitié inférieure du sternum, aucun décalage supérieur), 100–120/min, 5–6 cm, relâchement complet, relais toutes les 2 min.",
+        "Abords IV/IO impérativement sus-diaphragmatiques (AHA 2025 classe 2a) : avant-bras, pli du coude, jugulaire externe ou IO humérale."
+      ],
+      "warn": "Si la hauteur utérine n’atteint pas l’ombilic (< 20 SA), la compression aorto-cave est négligeable : la LDM n’est pas nécessaire."
+    },
+    "rcp_als": {
+      "title": "Défibrillation et posologies ALS",
+      "theme": "blush",
+      "badge": "Défibrillation & Drogues",
+      "branch": "rcp",
+      "danger": "Retirer impérativement les capteurs fœtaux internes ET externes (électrode de scalp, capteur CTG) avant la défibrillation (risque de brûlure électrique). Placer l’électrode latérale sous le tissu mammaire.",
+      "tables": [
+        {
+          "headers": [
+            "Médicament",
+            "Dose IV/IO sus-diaphr.",
+            "Remarque"
+          ],
+          "rows": [
+            [
+              "Adrénaline (standard)",
+              "1 mg / 3–5 min",
+              "Non choq. : immédiat · Choq. : après 3e CEE"
+            ],
+            [
+              "Adrénaline (si LAST)",
+              "≤ 1 µg/kg titré",
+              "Associer émulsion lipidique 20 %"
+            ],
+            [
+              "Amiodarone",
+              "300 mg puis 150 mg",
+              "Après 3e puis 5e CEE"
+            ],
+            [
+              "Lidocaïne (alt.)",
+              "100 mg puis 50 mg",
+              "Si amiodarone indisponible (hors LAST !)"
+            ],
+            [
+              "Acide tranexamique",
+              "1 g IV sur 10 min",
+              "Si HPP / EA · 2e g si saignement persistant"
+            ]
+          ],
+          "title": "Médicaments de l’ACR maternel"
+        }
+      ]
+    },
+    "airway": {
+      "title": "Contrôle des voies aériennes chez la femme enceinte",
+      "theme": "blue",
+      "badge": "Voies aériennes",
+      "branch": "rcp",
+      "points": [
+        "Risque majoré : œdème pharyngo-laryngé, CRF abaissée (désaturation rapide), estomac plein, hypertrophie mammaire.",
+        "Confier l’intubation à l’opérateur le plus expérimenté, tête et épaules alignées (ramping), manche court si besoin.",
+        "Vidéolaryngoscope standard en 1re intention + bougie/stylet prêt. Sonde trachéale à ballonnet 6,0 à 7,0 mm.",
+        "FiO₂ 100 %, capnographie continue obligatoire. Post-IOT : 8–10 insufflations/min avec MCE continu (éviter l’hyperventilation qui réduit le retour veineux).",
+        "En cas d’échec : dispositif supraglottique de 2e génération avec drain gastrique ; appliquer l’algorithme ID adulte."
+      ]
+    },
+    "obs_prep": {
+      "title": "Réalisation pratique de l’hystérotomie",
+      "theme": "amber",
+      "badge": "Obstétrique",
+      "branch": "obs",
+      "points": [
+        "Incision cutanée médiane sous-ombilicale (la plus rapide et donnant un accès complet à la cavité abdominale) ou Pfannenstiel si l’opérateur est plus rapide.",
+        "Antisepsie sommaire uniquement (ne pas retarder pour un badigeon complet ni un sondage vésical).",
+        "Maintenir le MCE en continu sans interruption pendant toute l’extraction ; poursuivre la LDM jusqu’à l’hystérotomie.",
+        "Si dilatation complète et présentation basse : un accouchement vaginal instrumenté (forceps/ventouse) immédiat est une alternative validée (AHA 2025).",
+        "Confier le nouveau-né à l’équipe pédiatrique, assurer l’hémostase utérine (packing temporaire si besoin avant RACS) et une antibioprophylaxie dès que possible."
+      ]
+    },
+    "obs_kit": {
+      "title": "Contenu minimal de la boîte d’hystérotomie",
+      "theme": "blush",
+      "badge": "Matériel",
+      "branch": "obs",
+      "points": [
+        "Bistouri prêt à l’emploi (lame large n° 10 ou n° 20–23 selon kit chirurgical local).",
+        "2 paquets de champs stériles + compresses abdominales.",
+        "1 écarteur + 2 pinces de Kelly / Kocher pour le cordon.",
+        "1 porte-aiguille, fils de suture résorbables et ciseaux.",
+        "Gants stériles (tailles courantes) et agrafeuse cutanée ou fil."
+      ]
+    },
+    "bilan_bio": {
+      "title": "Bilan biologique et piège de l’histamine en grossesse",
+      "theme": "blue",
+      "badge": "SFAR / SFA 2025",
+      "branch": "racs",
+      "points": [
+        "Bilan initial (sans retarder la RCP, à répéter) : GDS artériel + lactates, NFS-plaquettes, TP/TCA, fibrinogène, ROTEM/TEG si disponible, ionogramme, calcémie ionisée, magnésémie, créatinine, BHC, troponine, BNP, hémocultures.",
+        "Tryptase sérique (tube sec/rouge, ≥ 2 prélèvements) : temps aigu entre 30 min et 2 h (jusqu’à 3 h ; risque de faux négatif < 30 min) + temps basal ≥ 24 h (positif si > 1,2 × basal + 2 µg/L).",
+        "Histamine plasmatique (tube EDTA/violet) < 30 min : maintenue en France (SFAR/SFA 2025 R1.4 grade 2 ; R1.5 en ACR/décès : prélever tryptase ET histamine pendant ou en fin de RCP, acheminement réfrigéré strict)."
+      ],
+      "warn": "À partir du 2e trimestre de grossesse (et en cas d’héparinothérapie), la diamine-oxydase (DAO / histaminase) placentaire dégrade rapidement l’histamine → taux élevé de FAUX NÉGATIFS. Une histamine normale n’élimine jamais une anaphylaxie."
+    },
+    "etiologies": {
+      "title": "4H / 4T + 4P (ERC 2025) et mémo A–H (AHA 2025)",
+      "theme": "violet",
+      "badge": "Diagnostic étiologique",
+      "branch": "etio",
+      "accordions": [
+        {
+          "group": "4P obstétricaux (ERC 2025)",
+          "title": "1. Pré-éclampsie / éclampsie (H)",
+          "points": [
+            "Convulsions : MgSO₄ 4 g IV sur 15–20 min puis 1 g/h IVSE.",
+            "Rechercher un AVC hémorragique, un OAP sévère, un HELLP ou une toxicité iatrogène au MgSO₄."
+          ]
+        },
+        {
+          "group": "4P obstétricaux (ERC 2025)",
+          "title": "2. Sepsis puerpéral / chorioamniotite (F)",
+          "points": [
+            "Hémocultures, antibiothérapie probabiliste IV à large spectre immédiate et contrôle du foyer."
+          ]
+        },
+        {
+          "group": "4P obstétricaux (ERC 2025)",
+          "title": "3. Placenta / utérus — Hémorragie massive (B)",
+          "points": [
+            "HPP, HRP, placenta prævia/accreta, rupture ou inversion utérine.",
+            "PTM immédiat (CGR:PFC 1:1–1:2), TXA 1 g IV sur 10 min (répéter 1 g si besoin), cibles : fibrinogène ≥ 2 g/L, Hb > 8 g/dL, Plt ≥ 50 G/L."
+          ]
+        },
+        {
+          "group": "4P obstétricaux (ERC 2025)",
+          "title": "4. Péri-partum — Cardiomyopathie & causes CV (C)",
+          "points": [
+            "CMPP, dissection coronaire spontanée (SCAD), dissection aortique, valvulopathie décompensée.",
+            "ETT/POCUS précoce, avis cardiologique/chirurgical et discussion ECPR."
+          ]
+        },
+        {
+          "group": "Autres causes critiques",
+          "title": "Anesthésie (A) & Embolique — Amniotique / EP (E)",
+          "points": [
+            "Rachianesthésie totale : IOT/ventilation + vasopresseurs/RCP.",
+            "LAST : émulsion lipidique 20 % (1,5 mL/kg puis 15 mL/kg/h, max 12 mL/kg) + adrénaline ≤ 1 µg/kg.",
+            "Embolie amniotique : triade collapsus brutal + hypoxie + CIVD → support VD/vasopresseur, PTM + TXA 1 g, ECPR précoce.",
+            "EP massive : discuter thrombolyse (grossesse non CI absolue en ACR) ou ECPR."
+          ]
+        }
+      ]
+    },
+    "mg_antidote": {
+      "title": "Toxicité aiguë au sulfate de magnésium (MgSO₄)",
+      "theme": "amber",
+      "badge": "Antidote critique",
+      "branch": "etio",
+      "points": [
+        "Interrompre immédiatement la perfusion de MgSO₄.",
+        "1er choix en ACR : chlorure de calcium 10 % — 10 mL (1 g ≈ 6,8 mmol Ca²⁺) IV/IO sus-diaphragmatique + rinçage franc.",
+        "Alternative (si CaCl₂ indisponible) : gluconate de calcium 10 % — 30 mL (3 g = 3 ampoules de 10 mL) IV/IO.",
+        "Répéter en cas de persistance de l’ACR ou de signes sévères (fourchette ERC 2025 : 5–10 mL CaCl₂ 10 % ou 10–30 mL gluconate 10 %)."
+      ],
+      "callout": {
+        "tone": "danger",
+        "label": "Correction majeure vs fiches anciennes",
+        "text": "1 ampoule de gluconate de calcium 10 % (10 mL = 1 g ≈ 2,23 mmol Ca²⁺) est 3 fois sous-dosée en ACR."
+      }
+    },
+    "post_racs": {
+      "title": "Réanimation post-RACS maternelle et fœtale",
+      "theme": "green",
+      "badge": "Post-RACS",
+      "branch": "racs",
+      "points": [
+        "Si la patiente est encore enceinte : positionner en décubitus latéral gauche (DLG) strict et instaurer un monitorage fœtal continu (AHA 2025 classe 1).",
+        "Oxygénation/ventilation : SpO₂ 94–98 %, normocapnie adaptée (PaCO₂ physiologique de grossesse ~28–32 mmHg ; éviter hypocapnie sévère et hypercapnie).",
+        "Hémodynamique : PAM ≥ 65 mmHg (noradrénaline ± dobutamine), cathéter artériel, ETT rapide.",
+        "Neuroprotection : prévention active de la fièvre / contrôle thermique ciblé chez la patiente comateuse (surveillance fœtale continue si non extraite).",
+        "Si post-hystérotomie : utérotonique titré lentement (éviter bolus rapides d’ocytocine), surveillance du tonus utérin et correction agressive de toute coagulopathie."
+      ]
+    }
+  },
+  "footer": [
+    "**ERC 2025** Special Circumstances · **AHA 2025** Part 10 · **RFE SFAR/SFA 2025** Anaphylaxie · **ESC 2025** Grossesse · **SFAR/CARO 2025** HPP.",
+    "Outil d’aide cognitive — vérifier les concentrations d’ampoules et les protocoles obstétricaux locaux."
+  ]
+}

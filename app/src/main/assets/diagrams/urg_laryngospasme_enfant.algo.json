@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "urg_laryngospasme_enfant",
+  "title": "Laryngospasme chez l’enfant",
+  "subtitle": "Pédiatrie",
+  "updatedTag": "SFAR 2022 / ERC 2025",
+  "branches": [
+    {
+      "key": "all",
+      "label": "Vue complète",
+      "tone": "slate"
+    },
+    {
+      "key": "part",
+      "label": "Partiel (stridor)",
+      "tone": "amber"
+    },
+    {
+      "key": "vvp_on",
+      "label": "Complet VVP +",
+      "tone": "red"
+    },
+    {
+      "key": "vvp_off",
+      "label": "Complet VVP −",
+      "tone": "violet"
+    },
+    {
+      "key": "post",
+      "label": "Levée & NPPE",
+      "tone": "green"
+    }
+  ],
+  "branchRules": {
+    "part": {
+      "top": "normal",
+      "part": "hl-amber",
+      "comp": "soft",
+      "vvp_on": "dim",
+      "vvp_off": "dim",
+      "post": "soft",
+      "acr": "dim"
+    },
+    "vvp_on": {
+      "top": "normal",
+      "part": "dim",
+      "comp": "normal",
+      "vvp_on": "hl-red",
+      "vvp_off": "dim",
+      "post": "soft",
+      "acr": "soft"
+    },
+    "vvp_off": {
+      "top": "normal",
+      "part": "dim",
+      "comp": "normal",
+      "vvp_on": "dim",
+      "vvp_off": "hl-violet",
+      "post": "soft",
+      "acr": "soft"
+    },
+    "post": {
+      "top": "soft",
+      "part": "dim",
+      "comp": "dim",
+      "vvp_on": "dim",
+      "vvp_off": "dim",
+      "post": "hl-green",
+      "acr": "dim"
+    }
+  },
+  "layout": [
+    {
+      "type": "group",
+      "key": "top",
+      "children": [
+        {
+          "type": "box",
+          "node": "start",
+          "theme": "green",
+          "title": "Suspicion de laryngospasme pédiatrique",
+          "sub": "Éliminer bronchospasme ou corps étranger *(compresse)*",
+          "icon": "child",
+          "width": "md"
+        },
+        {
+          "type": "arrow",
+          "sm": true
+        },
+        {
+          "type": "box",
+          "node": "immed",
+          "theme": "blush",
+          "note": "Pressions max : **< 1 an : < 15 cmH₂O** *(15–20 max)* · **> 1 an : < 25–30 cmH₂O**.",
+          "width": "lg",
+          "left": true,
+          "iconLines": [
+            {
+              "icon": "phone",
+              "text": "Appel à l’aide · ARRÊT de toute stimulation *(aspiration aveugle, chirurgie)*",
+              "bold": true
+            },
+            {
+              "icon": "lungs",
+              "text": "**FiO₂ 100 %** · **Subluxation 2 mains** + **manœuvre de Larson** · **rouleau épaules (< 2 ans)** · CPAP 10–15 cmH₂O"
+            }
+          ]
+        },
+        {
+          "type": "arrow",
+          "sm": true
+        },
+        {
+          "type": "box",
+          "node": "assess",
+          "theme": "amber",
+          "title": "Entrée d’air (mouvement du ballon / EtCO₂) ?",
+          "width": "sm",
+          "small": true,
+          "compact": true
+        }
+      ]
+    },
+    {
+      "type": "fork",
+      "ways": 2
+    },
+    {
+      "type": "cols",
+      "layout": "grid-side-left",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "part",
+            "children": [
+              {
+                "type": "split",
+                "theme": "amber",
+                "branch": "part",
+                "node": "partial_n",
+                "title": "OUI · Partiel",
+                "sub": "Bruyant (stridor)",
+                "small": true
+              },
+              {
+                "type": "arrow",
+                "sm": true
+              },
+              {
+                "type": "box",
+                "node": "partial_n",
+                "theme": "amber",
+                "note": "Si **échec / désaturation** → basculer immédiatement sur **Laryngospasme complet**.",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "Approfondir l’anesthésie : **IV > inhalatoire**",
+                  "**Propofol 0,5–2 mg/kg IV** *(SFAR 1–2)*",
+                  "Sévoflurane **uniquement** si passage d’air suffisant"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "comp",
+            "children": [
+              {
+                "type": "box",
+                "node": "complete_n",
+                "theme": "red",
+                "title": "NON · Laryngospasme complet",
+                "tag": "Silencieux !",
+                "left": true,
+                "small": true,
+                "bullets": [
+                  "**Silence**, ballon immobile, pas d’EtCO₂, tirage paradoxal",
+                  "Renforcer aide · **Larson** + VPP prudente *(relâcher après effort ; éviter surpression sur fausses cordes)*"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "fork",
+            "ways": 2
+          },
+          {
+            "type": "cols",
+            "layout": "grid-2-stretch",
+            "columns": [
+              [
+                {
+                  "type": "group",
+                  "key": "vvp_on",
+                  "fill": true,
+                  "children": [
+                    {
+                      "type": "split",
+                      "theme": "red",
+                      "branch": "vvp_on",
+                      "node": "vvp_yes",
+                      "title": "Accès veineux +",
+                      "small": true
+                    },
+                    {
+                      "type": "arrow",
+                      "sm": true
+                    },
+                    {
+                      "type": "box",
+                      "node": "vvp_yes",
+                      "theme": "red",
+                      "note": "Si **CI suxa** : **rocuronium 0,9–1,2 mg/kg IV** *(+ sugammadex 16 mg/kg)*.",
+                      "left": true,
+                      "small": true,
+                      "fill": true,
+                      "bullets": [
+                        "**Propofol 0,5–2 mg/kg IV** *(prudence si hypoxie/brady)*",
+                        "**OU Succinylcholine IV :** **0,5–1** *(levée)* ou **1–2 mg/kg** *(IOT 30–60 s ; **2 mg/kg** < 1 an)*",
+                        "**± Atropine 20 µg/kg IV** *(si brady, < 1 an ou 2e dose)*"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "type": "group",
+                  "key": "vvp_off",
+                  "fill": true,
+                  "children": [
+                    {
+                      "type": "split",
+                      "theme": "violet",
+                      "branch": "vvp_off",
+                      "node": "vvp_no",
+                      "title": "Accès veineux −",
+                      "small": true
+                    },
+                    {
+                      "type": "arrow",
+                      "sm": true
+                    },
+                    {
+                      "type": "box",
+                      "node": "vvp_no",
+                      "theme": "violet",
+                      "note": "Si **CI suxa** : rocuronium IM lent *(1,0 / 1,8 mg/kg)*. Intralinguale non reco.",
+                      "left": true,
+                      "small": true,
+                      "fill": true,
+                      "bullets": [
+                        "**Succinylcholine IM : 4 mg/kg** *(max **150 mg**, délai **~2–3 min**, quadriceps/deltoïde)*",
+                        "**OU Voie IO :** succinylcholine **1–2 mg/kg IO**",
+                        "**± Atropine 20 µg/kg** IM / IO"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "gap"
+    },
+    {
+      "type": "cols",
+      "layout": "grid-2-stretch",
+      "columns": [
+        [
+          {
+            "type": "group",
+            "key": "post",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "node": "recovery",
+                "theme": "green",
+                "title": "Levée du laryngospasme",
+                "tag": "NPPE ~3–4 %",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "Oxygéner · **sonde oro-gastrique** *(ne jamais appuyer sur l’estomac)*",
+                  "**SSPI ≥ 2–4 h** si complet / curarisé *(dépister **NPPE** / OAP a vacuo)*",
+                  "Rx thorax si curarisé ou symptômes · **24 h USC/réa** si NPPE"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "group",
+            "key": "acr",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "node": "to_acr",
+                "theme": "red",
+                "title": "Échec / Bradycardie < 60/min",
+                "tag": "ERC 2025",
+                "icon": "alert",
+                "left": true,
+                "small": true,
+                "fill": true,
+                "bullets": [
+                  "Bradycardie **< 60/min + mauvaise perfusion** → **MCE 15:2**",
+                  "**< 1 an : 2 pouces encerclants obligatoires**",
+                  "→ Basculer sur fiche **Arrêt cardiaque chez l’enfant**"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "nodes": {
+    "start": {
+      "title": "Épidémiologie et diagnostics différentiels",
+      "theme": "green",
+      "badge": "Contexte",
+      "points": [
+        "~17/1 000 anesthésies ≤ 9 ans (90 % à l’induction ou au réveil ; 55 % des EIG après retrait profond selon Wake Up Safe).",
+        "Diagnostics différentiels : bronchospasme, obstruction mécanique des VAS (langue, amygdales, sécrétions), corps étranger oublié (compresse)."
+      ]
+    },
+    "immed": {
+      "title": "Repères anatomiques de Larson & CPAP",
+      "theme": "blush",
+      "badge": "Manœuvre de Larson",
+      "points": [
+        "Arrêter immédiatement toute stimulation (chirurgie, mobilisation, aspiration aveugle). Inspecter/aspirer prudemment uniquement si sang, sécrétions ou corps étranger suspectés.",
+        "Incisure du laryngospasme (Larson 1998) : dépression derrière le lobule de l’oreille, limitée en avant par le condyle/branche montante mandibulaire, en arrière par la mastoïde et en haut par la base du crâne. Exercer une pression ferme bilatérale des majeurs vers la base du crâne tout en subluxant la mandibule à 2 mains.",
+        "Rouleau sous les épaules si < 2 ans (occiput proéminent) · Ouvrir la bouche · CPAP FiO₂ 100 % à 10–15 cmH₂O (max < 15 cmH₂O < 1 an ; < 25–30 cmH₂O > 1 an)."
+      ]
+    },
+    "assess": {
+      "title": "Distinguer partiel vs complet",
+      "theme": "amber",
+      "badge": "Décision",
+      "points": [
+        "Partiel (bruyant) : stridor inspiratoire (crowing), mouvements conservés du ballon ± capnogramme.",
+        "Complet (silencieux) : silence complet, ballon immobile, pas d’EtCO₂, tirage paradoxal, chute rapide SpO₂."
+      ]
+    },
+    "partial_n": {
+      "title": "Approfondissement anesthésique",
+      "theme": "amber",
+      "badge": "Forme partielle",
+      "branch": "part",
+      "points": [
+        "Privilégier propofol 0,5–2 mg/kg IV (0,5–1 mg/kg souvent suffisant ; 1–2 mg/kg SFAR).",
+        "Sévoflurane uniquement si l’entrée d’air reste bonne et la SpO₂ conservée.",
+        "Ne pas s’acharner : si perte d’entrée d’air ou baisse SpO₂, passer immédiatement à l’algorithme forme complète."
+      ]
+    },
+    "complete_n": {
+      "title": "Piège de la surpression en spasme complet",
+      "theme": "red",
+      "badge": "Forme complète",
+      "points": [
+        "Une CPAP excessive peut plaquer les fausses cordes vocales l’une contre l’autre et distendre massivement l’estomac.",
+        "Technique SFAR : pression continue modérée avec relâchement après effort inspiratoire, ou petits volumes à fréquence élevée, en respectant les plafonds (< 15 cmH₂O < 1 an ; < 25–30 cmH₂O > 1 an).",
+        "Ne pas retarder la thérapeutique médicamenteuse."
+      ]
+    },
+    "vvp_yes": {
+      "title": "Médicaments IV (et alternative si CI succinylcholine)",
+      "theme": "red",
+      "badge": "VVP présente",
+      "branch": "vvp_on",
+      "points": [
+        "Propofol : 0,5–2 mg/kg IV (SFAR 1–2 mg/kg). Éviter ou réduire fortement si hypoxie sévère, hypotension ou bradycardie (données limitées < 3 ans).",
+        "Succinylcholine IV (référence) : 0,5–1 mg/kg IV pour lever un spasme isolé ; 1–2 mg/kg IV (SFAR) pour levée + intubation en 30–60 s (2 mg/kg nourrisson).",
+        "Atropine 20 µg/kg IV : non systématique en prémédication d’IOT de routine, mais IMMÉDIATE si bradycardie et à envisager précocement si < 1 an ou 2e dose de succinylcholine.",
+        "Alternative si CI succinylcholine (myopathie/Duchenne, brûlure/dénervation étendue, hyperkaliémie, ATCD d’HM) : rocuronium 0,9–1,2 mg/kg IV, antagonisable par sugammadex 16 mg/kg IV."
+      ]
+    },
+    "vvp_no": {
+      "title": "Voies IM et IO en l’absence d’abord veineux",
+      "theme": "violet",
+      "badge": "Sans VVP",
+      "branch": "vvp_off",
+      "points": [
+        "Succinylcholine IM : 4 mg/kg (quadriceps / vaste latéral ou deltoïde ; FDA : 3–4 mg/kg, max 150 mg total). Délai habituel ~2–3 min (2–5 min pour IOT).",
+        "Voie intra-osseuse (IO) si disponible rapidement : succinylcholine 1–2 mg/kg IO.",
+        "Atropine 20 µg/kg IM ou IO selon bradycardie / âge (< 1 an).",
+        "Recours ultime si CI absolue à la succinylcholine : rocuronium IM 1,0 mg/kg (3–12 mois) ou 1,8 mg/kg (1–5 ans) deltoïde — lent et inconstant (~56 % conditions IOT à 3,5–4 min, pic 13 min)."
+      ],
+      "warn": "La voie intralinguale/submentale n’est pas recommandée en pratique courante (absente de l’aide cognitive SFAR ; risques d’hématome lingual, traumatisme et arythmies)."
+    },
+    "recovery": {
+      "title": "Décompression gastrique et OAP à pression négative",
+      "theme": "green",
+      "badge": "Suites & NPPE",
+      "branch": "post",
+      "points": [
+        "Poser une sonde oro-gastrique une fois l’enfant stabilisé (ne PAS appuyer sur l’estomac).",
+        "Un spasme levé au propofol n’impose pas l’IOT mais expose à une récidive ; anticiper toute IOT secondaire comme difficile.",
+        "NPPE (OAP a vacuo, ~3–4 % des cas) : hypoxémie secondaire, tachypnée, toux, crépitants, expectorations mousseuses rosées. Rx thorax si curarisation ou symptômes.",
+        "Surveillance SSPI ≥ 2–4 h après spasme complet/sévère/curarisé (cas retardés jusqu’à 3 h 30–4 h) ; 24 h en USC/réanimation si NPPE avéré."
+      ]
+    },
+    "to_acr": {
+      "title": "Passage en réanimation cardio-pulmonaire",
+      "theme": "red",
+      "badge": "Escalade vitale",
+      "points": [
+        "ERC 2025 PLS : démarrer les compressions thoraciques (15:2) dès bradycardie < 60/min avec mauvaise perfusion malgré O₂ et ventilation.",
+        "Nourrisson < 1 an : 2 pouces encerclants obligatoires (abandon des 2 doigts).",
+        "Adrénaline : 1–2 µg/kg IV en pré-ACR ; 10 µg/kg IV/IO en ACR (cf. fiche ACR enfant)."
+      ]
+    }
+  },
+  "footer": [
+    "**SFAR / CAMR / ADARPEF** (MAJ janv. 2022) · **RFE SFAR/ADARPEF 2018** · **ESAIC/BJA 2024** · **ERC 2025 PLS**.",
+    "Outil d’aide cognitive — agir avant la désaturation profonde et la bradycardie."
+  ]
+}

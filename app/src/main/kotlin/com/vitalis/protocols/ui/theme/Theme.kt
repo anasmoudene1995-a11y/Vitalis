@@ -32,7 +32,7 @@ private val LightColorScheme =
   lightColorScheme(
     primary = NavyPrimary,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFDBEAFE),
+    primaryContainer = Color(0xFFD1FAF0),
     onPrimaryContainer = NavyDeep,
     secondary = CyanAccent,
     onSecondary = Color.White,
