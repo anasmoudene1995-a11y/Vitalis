@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="Calque_1" x="0px" y="0px" viewBox="0 0 114.27701 112.44755" xml:space="preserve" inkscape:version="0.48.5 r10040" width="100%" height="100%" sodipodi:docname="Anesth-anal-trace-ecg.svg">
+   <metadata id="metadata101">
+      <rdf:RDF>
+         <cc:Work rdf:about="">
+            <dc:format>image/svg+xml</dc:format>
+            <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+         </cc:Work>
+      </rdf:RDF>
+   </metadata>
+   <defs id="defs99"/>
+   <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-width="640" inkscape:window-height="480" id="namedview97" showgrid="false" inkscape:zoom="0.39645475" inkscape:cx="61.548002" inkscape:cy="54.919001" inkscape:window-x="0" inkscape:window-y="22" inkscape:window-maximized="0" inkscape:current-layer="Calque_1"/>
+   <style type="text/css" id="style3"/>
+   <g id="g5" transform="translate(-359.397,-240.10945)">
+      <defs id="defs7">
+         <rect id="SVGID_1_" x="362.22299" y="240.61501" width="111.452" height="111.942"/>
+      </defs>
+      <clipPath id="SVGID_2_">
+         <use xlink:href="#SVGID_1_" style="overflow:visible" id="use11" x="0" y="0" width="841.89001" height="595.276"/>
+      </clipPath>
+      <path style="fill:#898988" d="m 416.208,307.103 c 9.283,2.098 14.202,-6.598 11.941,-15.633 -3.344,-13.363 -17.132,-24.568 -30.505,-25.637 -2.038,-0.163 -2.94,1.15 -1.446,2.975 5.728,6.997 17.333,10.892 22.619,16.552 2.227,5.819 -1.891,7.414 -2.782,7.342 -7.005,-0.56 -18.822,-17.275 -25.86,-18.222 -3.307,0.121 -2.221,1.382 -2.03,2.146 1.815,7.254 25.369,20.362 24.649,23.638 -3.6,1.507 -10.08,-1.296 -13.225,-2.083 -6.022,-1.507 -12.499,-8.54 -17.021,-12.643 -3.694,-3.289 -5.172,-4.26 -8.478,-5.166 -2.619,-0.717 7.875,11.02 13.798,14.737 10.413,6.695 16.743,9.374 28.34,11.994" id="path13" clip-path="url(#SVGID_2_)" inkscape:connector-curvature="0"/>
+      <path style="fill:none;stroke:#000000;stroke-width:0.52350003;stroke-miterlimit:3.86400008" d="m 416.208,307.103 c 9.283,2.098 14.202,-6.598 11.941,-15.633 -3.344,-13.363 -17.132,-24.568 -30.505,-25.637 -2.038,-0.163 -2.94,1.15 -1.446,2.975 5.728,6.997 17.333,10.892 22.619,16.552 2.227,5.819 -1.891,7.414 -2.782,7.342 -7.005,-0.56 -18.822,-17.275 -25.86,-18.222 -3.307,0.121 -2.221,1.382 -2.03,2.146 1.815,7.254 25.369,20.362 24.649,23.638 -3.6,1.507 -10.08,-1.296 -13.225,-2.083 -6.022,-1.507 -12.499,-8.54 -17.021,-12.643 -3.694,-3.289 -5.172,-4.26 -8.478,-5.166 -2.619,-0.717 7.875,11.02 13.798,14.737 10.413,6.695 16.743,9.374 28.34,11.994 z" id="path15" clip-path="url(#SVGID_2_)" inkscape:connector-curvature="0"/>
+      <ellipse style="fill:none;stroke:#000000;stroke-width:0.58170003;stroke-miterlimit:3.86400008" cx="409.17499" cy="287.52899" rx="45.827999" ry="45.791" id="ellipse17" clip-path="url(#SVGID_2_)" sodipodi:cx="409.17499" sodipodi:cy="287.52899" sodipodi:rx="45.827999" sodipodi:ry="45.791" d="m 455.00299,287.52899 c 0,25.28967 -20.5179,45.791 -45.828,45.791 -25.31011,0 -45.828,-20.50133 -45.828,-45.791 0,-25.28967 20.51789,-45.791 45.828,-45.791 25.3101,0 45.828,20.50133 45.828,45.791 z"/>
+      <ellipse style="fill:none;stroke:#000000;stroke-width:0.58170003;stroke-miterlimit:3.86400008;stroke-dasharray:2.3268, 2.3268" cx="409.03" cy="291.745" rx="45.245998" ry="15.7" id="ellipse19" clip-path="url(#SVGID_2_)" sodipodi:cx="409.03" sodipodi:cy="291.745" sodipodi:rx="45.245998" sodipodi:ry="15.7" d="m 454.276,291.745 c 0,8.67087 -20.25733,15.69999 -45.246,15.69999 -24.98868,0 -45.246,-7.02912 -45.246,-15.69999 0,-8.67088 20.25732,-15.7 45.246,-15.7 24.98867,0 45.246,7.02912 45.246,15.7 z"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.58170003;stroke-miterlimit:3.86400008" x1="411.79401" y1="349.16501" x2="411.79401" y2="292.617" id="line21" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="410.339,348.922 411.794,348.922 413.249,348.922 411.794,352.557 " id="polygon23" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.58170003;stroke-miterlimit:3.86400008" x1="470.27899" y1="292.47198" x2="411.94" y2="292.47198" id="line25" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="470.036,293.925 470.036,292.472 470.036,291.018 473.674,292.472 " id="polygon27" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.58170003;stroke-miterlimit:3.86400008" x1="442.92801" y1="338.98901" x2="411.79401" y2="292.617" id="line29" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="441.586,339.601 442.792,338.788 443.998,337.976 444.826,341.801 " id="polygon31" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.58170003;stroke-miterlimit:3.86400008" x1="365.23901" y1="246.245" x2="411.79401" y2="292.617" id="line33" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="366.439,245.388 365.41,246.416 364.381,247.444 362.839,243.846 " id="polygon35" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.58170003;stroke-miterlimit:3.86400008" x1="375.423" y1="337.82599" x2="411.79401" y2="292.617" id="line37" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="374.445,336.723 375.576,337.638 376.706,338.553 373.287,340.462 " id="polygon39" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.58170003;stroke-miterlimit:3.86400008" x1="463.354" y1="266.50101" x2="411.37399" y2="292.965" id="line41" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="463.799,267.906 463.138,266.611 462.478,265.315 466.379,264.961 " id="polygon43" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="417.783,297.414 417.783,298.432 417.783,299.449 415.237,298.432 " id="polygon45" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="423.676,302.793 423.676,304.246 423.676,305.7 420.038,304.246 " id="polygon47" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.29089999;stroke-miterlimit:3.86400008" x1="388.88" y1="310.061" x2="398.62799" y2="299.595" id="line49" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="388.251,309.243 388.996,309.937 389.741,310.631 387.26,311.797 " id="polygon51" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.29089999;stroke-miterlimit:3.86400008" x1="400.30099" y1="314.858" x2="407.866" y2="302.647" id="line53" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="399.527,314.175 400.391,314.715 401.255,315.254 399.041,316.872 " id="polygon55" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.29089999;stroke-miterlimit:3.86400008" x1="416.668" y1="319.00101" x2="416.086" y2="304.97299" id="line57" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="415.644,318.867 416.662,318.831 417.68,318.796 416.751,321.374 " id="polygon59" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.29089999;stroke-miterlimit:3.86400008" x1="431.65302" y1="312.53201" x2="422.12399" y2="301.194" id="line61" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="430.763,313.057 431.544,312.402 432.324,311.748 433.181,314.351 " id="polygon63" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.29089999;stroke-miterlimit:3.86400008" x1="436.672" y1="303.73801" x2="424.306" y2="297.414" id="line65" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="436.058,304.568 436.521,303.66 436.983,302.754 438.789,304.815 " id="polygon67" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.29089999;stroke-miterlimit:3.86400008" x1="440.89099" y1="297.12299" x2="425.68799" y2="294.65201" id="line69" clip-path="url(#SVGID_2_)"/>
+      <polygon style="fill-rule:evenodd" points="440.565,298.102 440.723,297.097 440.882,296.091 443.238,297.495 " id="polygon71" clip-path="url(#SVGID_2_)"/>
+   </g>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text73" x="22.252903" y="73.656746">V1</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text75" x="35.315403" y="81.216347">V2</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text77" x="53.950703" y="84.468346">V3</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text79" x="71.039505" y="78.052246">V4</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text81" x="77.367599" y="68.646042">V5</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text83" x="83.837402" y="58.889244">V6</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text85" x="9.858902" y="103.89504">D3</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text87" x="43.753902" y="104.94975">Vf</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text89" x="79.478004" y="104.94975">D2</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text91" x="-0.056697551" y="3.2466452">VR</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text93" x="107.0444" y="48.340847">D1</text>
+   <text style="font-size:4.46549988px;font-family:HelveticaNeue-Medium" id="text95" x="100.5747" y="24.079145">VL</text>
+</svg>

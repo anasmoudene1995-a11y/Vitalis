@@ -1,9 +1,12 @@
 package com.vitalis.protocols.ui.screens
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,8 +16,10 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -56,11 +61,14 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -72,6 +80,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.ImageLoader
+import coil.compose.AsyncImagePainter
+import coil.compose.rememberAsyncImagePainter
+import coil.decode.SvgDecoder
+import coil.request.ImageRequest
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -332,6 +345,137 @@ private fun JsonObject.parseInlineTable(key: String): AlgoTable? {
   return AlgoTable(title = title, headers = headers, rows = rows)
 }
 
+private const val SVG_MIN_SCALE = 0.6f
+private const val SVG_MAX_SCALE = 8f
+
+/**
+ * Carte pour un diagramme SVG stocké dans assets/diagrams/.
+ * Le decoding est assuré par Coil + AndroidSVG ; le zoom/pan est géré
+ * directement par Compose (pincez pour zoomer, glissez pour déplacer,
+ * double-tap ou bouton centre pour réinitialiser).
+ */
+@Composable
+private fun SvgAlgorithmCard(
+  asset: String,
+  fallbackTitle: String,
+  accentColor: Color,
+  modifier: Modifier = Modifier,
+) {
+  val context = LocalContext.current
+  val imageLoader =
+    remember {
+      ImageLoader.Builder(context)
+        .components { add(SvgDecoder.Factory()) }
+        .build()
+    }
+  val painter =
+    rememberAsyncImagePainter(
+      model =
+        ImageRequest.Builder(context)
+          .data("file:///android_asset/diagrams/$asset")
+          .build(),
+      imageLoader = imageLoader,
+    )
+  val painterState = painter.state
+  var scale by remember(asset) { mutableStateOf(1f) }
+  var offset by remember(asset) { mutableStateOf(Offset.Zero) }
+
+  Surface(
+    modifier =
+      modifier
+        .fillMaxWidth()
+        .clip(RoundedCornerShape(12.dp))
+        .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp)),
+    color = MaterialTheme.colorScheme.surface,
+    shape = RoundedCornerShape(12.dp),
+  ) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp)) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Text(
+          text = fallbackTitle,
+          style = MaterialTheme.typography.titleSmall,
+          fontWeight = FontWeight.Bold,
+          color = accentColor,
+          modifier = Modifier.weight(1f),
+        )
+        IconButton(onClick = { scale = (scale / 1.3f).coerceIn(SVG_MIN_SCALE, SVG_MAX_SCALE) }) {
+          Text(text = "−", style = MaterialTheme.typography.titleLarge)
+        }
+        IconButton(onClick = { scale = (scale * 1.3f).coerceIn(SVG_MIN_SCALE, SVG_MAX_SCALE) }) {
+          Text(text = "+", style = MaterialTheme.typography.titleLarge)
+        }
+        IconButton(
+          onClick = {
+            scale = 1f
+            offset = Offset.Zero
+          }
+        ) {
+          Text(text = "⟲", style = MaterialTheme.typography.titleMedium)
+        }
+      }
+
+      Box(
+        modifier =
+          Modifier
+            .fillMaxWidth()
+            .heightIn(min = 220.dp, max = 460.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+            .pointerInput(asset) {
+              detectTransformGestures { _, pan, zoom, _ ->
+                val previous = scale
+                val next = (previous * zoom).coerceIn(SVG_MIN_SCALE, SVG_MAX_SCALE)
+                val ratio = next / previous
+                scale = next
+                offset = (offset + pan) * ratio
+              }
+            }
+            .pointerInput(asset) {
+              detectTapGestures(
+                onDoubleTap = {
+                  scale = 1f
+                  offset = Offset.Zero
+                }
+              )
+            },
+      ) {
+        Image(
+          painter = painter,
+          contentDescription = fallbackTitle,
+          contentScale = ContentScale.Fit,
+          modifier =
+            Modifier
+              .fillMaxSize()
+              .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+                translationX = offset.x
+                translationY = offset.y
+              },
+        )
+        if (painterState is AsyncImagePainter.State.Error) {
+          Text(
+            text = "Diagramme introuvable ($asset)",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.align(Alignment.Center).padding(16.dp),
+          )
+        }
+      }
+
+      Text(
+        text = "Pincez pour zoomer · glissez pour déplacer",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 6.dp),
+      )
+    }
+  }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NativeAlgorithmView(
@@ -342,6 +486,17 @@ fun NativeAlgorithmView(
 ) {
   val context = LocalContext.current
   val safeAsset = remember(asset) { sanitizeAlgoAsset(asset) }
+
+  if (safeAsset.endsWith(".svg", ignoreCase = true)) {
+    SvgAlgorithmCard(
+      asset = safeAsset,
+      fallbackTitle = fallbackTitle,
+      accentColor = accentColor,
+      modifier = modifier,
+    )
+    return
+  }
+
   val algoDoc =
     remember(safeAsset) {
       runCatching {

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="Calque_1" x="0px" y="0px" viewBox="0 0 281.58798 322.38441" xml:space="preserve" inkscape:version="0.48.5 r10040" width="100%" height="100%" sodipodi:docname="Rea-urg-mort-encephalique.svg">
+   <metadata id="metadata263">
+      <rdf:RDF>
+         <cc:Work rdf:about="">
+            <dc:format>image/svg+xml</dc:format>
+            <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+         </cc:Work>
+      </rdf:RDF>
+   </metadata>
+   <defs id="defs261"/>
+   <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-width="640" inkscape:window-height="480" id="namedview259" showgrid="false" inkscape:zoom="0.39645475" inkscape:cx="159.024" inkscape:cy="169.40242" inkscape:window-x="0" inkscape:window-y="22" inkscape:window-maximized="0" inkscape:current-layer="Calque_1"/>
+   <style type="text/css" id="style3"/>
+   <rect x="202.27902" y="150.87799" style="fill:#dae8ce" width="73.882004" height="18.559" id="rect5"/>
+   <text id="text7" x="209.6142" y="162.83479">
+      <tspan x="209.6142" y="162.83479" style="font-size:7.5px;font-family:HelveticaNeue-Bold" id="tspan9">PAM &lt; 65 mmHg</tspan>
+   </text>
+   <rect x="202.27902" y="150.87799" style="fill:none;stroke:#3ca433" width="73.882004" height="18.559" id="rect13"/>
+   <line style="fill:none;stroke:#004899;stroke-width:20;stroke-miterlimit:1;stroke-dasharray:12.699, 12.699" x1="43.227989" y1="95.810989" x2="43.227989" y2="286.293" id="line15"/>
+   <polygon style="fill:#004899" points="305.149,448.635 330.375,421.503 279.923,421.503 " id="polygon17" transform="translate(-261.921,-144.65601)"/>
+   <rect x="1.633996" y="30.924988" style="fill:#facfbc" width="91.079002" height="66.276001" id="rect19"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Bold" id="text21" x="4.9682035" y="43.475494">Monitorage minimum</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text23" x="76.213303" y="43.475494"> :</text>
+   <text id="text25" x="4.9682035" y="51.475494">
+      <tspan x="4.9682035" y="51.475494" style="font-size:7px;font-family:HelveticaNeue-Light" id="tspan27">Electrocardioscope</tspan>
+   </text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text37" x="4.9682035" y="59.475494">Oxymétrie de pouls</text>
+   <text id="text39" x="4.9682035" y="67.475494">
+      <tspan x="4.9682035" y="67.475494" style="font-size:7px;font-family:HelveticaNeue-Light" id="tspan41">Pression artérielle sanglante</tspan>
+   </text>
+   <text id="text47" x="4.9682035" y="75.475494">
+      <tspan x="4.9682035" y="75.475494" style="font-size:7px;font-family:HelveticaNeue-Light" id="tspan49">Voie veineuse profonde</tspan>
+   </text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text57" x="4.9682035" y="83.475494">Surveillance thermique</text>
+   <text id="text59" x="4.9682035" y="91.475494">
+      <tspan x="4.9682035" y="91.475494" style="font-size:7px;font-family:HelveticaNeue-Light" id="tspan61">Sonde urinaire</tspan>
+   </text>
+   <rect x="1.633996" y="30.924988" style="fill:none;stroke:#e3000b" width="91.079002" height="66.276001" id="rect67"/>
+   <rect x="94.752007" y="244.138" style="fill:#fffad1" width="66.322998" height="31.031" id="rect69"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text71" x="96.6688" y="255.2802">Remplissage </text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text73" x="96.6688" y="263.28018">Prise en charge du </text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text75" x="96.6688" y="271.28018">diabète insipide</text>
+   <rect x="94.752007" y="244.138" style="fill:none;stroke:#ffed00" width="66.322998" height="31.031" id="rect77"/>
+   <rect x="165.61801" y="289.823" style="fill:#fffad1" width="61.834999" height="19.787001" id="rect79"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text81" x="176.8817" y="299.34268">Dobutamine</text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text83" x="179.5858" y="307.34268">Adrénaline</text>
+   <rect x="165.61801" y="289.823" style="fill:none;stroke:#ffed00" width="61.834999" height="19.787001" id="rect85"/>
+   <rect x="224.43701" y="243.57098" style="fill:#fffad1" width="53.141998" height="31.882" id="rect87"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text89" x="228.5683" y="255.1386">Noradrénaline </text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text91" x="274.55359" y="255.1386"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text93" x="248.75771" y="263.13858">+ </text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text95" x="255.3427" y="263.13858"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text97" x="230.3114" y="271.13858">Remplissage</text>
+   <rect x="224.43701" y="243.57098" style="fill:none;stroke:#ffed00" width="53.141998" height="31.882" id="rect99"/>
+   <rect x="164.20001" y="244.138" style="fill:#c6cbe8" width="57.819" height="31.031" id="rect101"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text103" x="169.4247" y="259.28018">Hypothermie ?</text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text105" x="170.2538" y="267.28018">Hypocalcémie</text>
+   <rect x="164.20001" y="244.138" style="fill:none;stroke:#004899" width="57.819" height="31.031" id="rect107"/>
+   <rect x="163.25601" y="210.547" style="fill:#c6cbe8" width="55.220001" height="19.693001" id="rect109"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text111" x="167.8036" y="220.0204">Incompétence </text>
+   <text id="text113" x="169.95601" y="228.0204">
+      <tspan x="169.95601" y="228.0204" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="tspan115">myocardique</tspan>
+   </text>
+   <rect x="163.25601" y="210.547" style="fill:none;stroke:#004899" width="55.220001" height="19.693001" id="rect121"/>
+   <rect x="105.665" y="211.634" style="fill:#c6cbe8" width="53.472" height="16.48" id="rect123"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text125" x="111.5624" y="223.49989">Hypovolémie</text>
+   <rect x="105.665" y="211.634" style="fill:none;stroke:#004899" width="53.472" height="16.48" id="rect127"/>
+   <rect x="222.311" y="211.681" style="fill:#c6cbe8" width="44.165001" height="17.142" id="rect129"/>
+   <text id="text131" x="227.0233" y="223.87779">
+      <tspan x="227.0233" y="223.87779" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="tspan133">Vasoplégie</tspan>
+   </text>
+   <rect x="222.311" y="211.681" style="fill:none;stroke:#004899" width="44.165001" height="17.142" id="rect137"/>
+   <rect x="126.169" y="177.38199" style="fill:#fffad1" width="127.882" height="18.559" id="rect139"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text141" x="144.1317" y="189.33879">Exploration hémodynamique</text>
+   <rect x="126.169" y="177.38199" style="fill:none;stroke:#ffed00" width="127.882" height="18.559" id="rect143"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1;stroke-dasharray:8.243, 8.243" x1="42.283012" y1="165.30701" x2="281.33798" y2="165.30701" id="line145"/>
+   <rect x="155.55502" y="95.886002" style="fill:#fffad1" width="82.764" height="22.433001" id="rect147"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text149" x="174.49701" y="105.7802">Noradrénaline</text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text151" x="162.9657" y="113.7802">0,25 à 0,5 µg/kg/min</text>
+   <rect x="155.55502" y="95.886002" style="fill:none;stroke:#ffed00" width="82.764" height="22.433001" id="rect153"/>
+   <rect x="93.334007" y="98.720993" style="fill:#fffad1" width="53.567001" height="14.874" id="rect155"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text157" x="99.421806" y="108.83479">Remplissage</text>
+   <rect x="93.334007" y="98.720993" style="fill:none;stroke:#ffed00" width="53.567001" height="14.874" id="rect159"/>
+   <rect x="105.14501" y="43.58699" style="fill:#c6cbe8" width="99.063004" height="18.559" id="rect161"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text163" x="119.3222" y="55.543793">Signes d’hypovolémie</text>
+   <rect x="105.14501" y="43.58699" style="fill:none;stroke:#004899" width="99.063004" height="18.559" id="rect165"/>
+   <rect x="112.704" y="0.5" style="fill:#dae8ce" width="73.882004" height="18.559" id="rect167"/>
+   <text id="text169" x="120.03941" y="12.456894">
+      <tspan x="120.03941" y="12.456894" style="font-size:7.5px;font-family:HelveticaNeue-Bold" id="tspan171">PAM &lt; 65 mmHg</tspan>
+   </text>
+   <rect x="112.704" y="0.5" style="fill:none;stroke:#3ca433" width="73.882004" height="18.559" id="rect175"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1;stroke-dasharray:8.144, 8.144" x1="55.038994" y1="30.910995" x2="242.362" y2="30.910995" id="line177"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="153.30701" y1="19.37999" x2="153.30701" y2="38.389999" id="line179"/>
+   <polygon style="fill:#004899" points="412.926,181.452 415.228,187.777 417.53,181.452 415.228,183.046 " id="polygon181" transform="translate(-261.921,-144.65601)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="136.28101" y1="63.606995" x2="121.35101" y2="93.800995" id="line183"/>
+   <polygon style="fill:#004899" points="381.915,236.008 381.175,242.698 386.042,238.048 383.272,238.457 " id="polygon185" transform="translate(-261.921,-144.65601)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="176.172" y1="62.552994" x2="192.061" y2="90.936996" id="line187"/>
+   <polygon style="fill:#004899" points="451.195,235.327 456.293,239.721 455.212,233.078 453.982,235.594 " id="polygon189" transform="translate(-261.921,-144.65601)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="193.073" y1="117.77899" x2="193.073" y2="172.009" id="line191"/>
+   <polygon style="fill:#004899" points="452.692,315.071 454.994,321.396 457.296,315.071 454.994,316.665 " id="polygon193" transform="translate(-261.921,-144.65601)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="194.61902" y1="230.56198" x2="194.61902" y2="238.44501" id="line195"/>
+   <polygon style="fill:#004899" points="454.238,381.507 456.54,387.832 458.842,381.507 456.54,383.101 " id="polygon197" transform="translate(-261.921,-144.65601)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="137.92599" y1="228.71899" x2="137.92599" y2="238.23199" id="line199"/>
+   <polygon style="fill:#004899" points="397.545,381.294 399.847,387.619 402.149,381.294 399.847,382.888 " id="polygon201" transform="translate(-261.921,-144.65601)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="242.74002" y1="228.79001" x2="242.74002" y2="238.09" id="line203"/>
+   <polygon style="fill:#004899" points="502.359,381.152 504.661,387.477 506.963,381.152 504.661,382.746 " id="polygon205" transform="translate(-261.921,-144.65601)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="196.04901" y1="275.66901" x2="196.04901" y2="283.51498" id="line207"/>
+   <polygon style="fill:#004899" points="455.668,426.578 457.97,432.903 460.272,426.578 457.97,428.172 " id="polygon209" transform="translate(-261.921,-144.65601)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="193.48502" y1="195.83701" x2="193.48502" y2="205.38699" id="line211"/>
+   <polygon style="fill:#004899" points="453.104,348.449 455.406,354.774 457.708,348.449 455.406,350.043 " id="polygon213" transform="translate(-261.921,-144.65601)"/>
+   <rect x="0.49999335" y="165.80701" style="fill:#facfbc" width="95.519997" height="60.605999" id="rect215"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Bold" id="text217" x="10.834403" y="180.1102">Monitorage étendu</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text219" x="74.218201" y="180.1102"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text221" x="76.164406" y="180.1102">:</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text223" x="10.834403" y="188.1102">Monitorage minimum +</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text225" x="10.834403" y="196.1102">Echographies répétées</text>
+   <text id="text227" x="10.834403" y="204.1102">
+      <tspan x="10.834403" y="204.1102" style="font-size:7px;font-family:HelveticaNeue-Light" id="tspan229">Cathétérisme droit</tspan>
+   </text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text235" x="10.834403" y="212.1102">ou Doppler œsophagien</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text237" x="10.834403" y="220.1102">ou PiCCo</text>
+   <text style="font-size:4.08099985px;font-family:HelveticaNeue-Light" id="text239" x="39.884205" y="217.77919">TM</text>
+   <rect x="0.49999335" y="165.80701" style="fill:none;stroke:#e3000b" width="95.519997" height="60.605999" id="rect241"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="240.965" y1="196.54599" x2="240.965" y2="206.34198" id="line243"/>
+   <polygon style="fill:#004899" points="500.584,349.404 502.886,355.729 505.188,349.404 502.886,350.998 " id="polygon245" transform="translate(-261.921,-144.65601)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="137.858" y1="196.19199" x2="137.858" y2="205.70499" id="line247"/>
+   <polygon style="fill:#004899" points="397.477,348.767 399.779,355.092 402.081,348.767 399.779,350.361 " id="polygon249" transform="translate(-261.921,-144.65601)"/>
+   <text id="text251" x="5.5136032" y="320.62878">
+      <tspan x="5.5136032" y="320.62878" style="font-size:8.5px;fill:#004899;font-family:HelveticaNeue-Bold" id="tspan253">Prise en charge hémodynamique du patient en ME</tspan>
+   </text>
+</svg>

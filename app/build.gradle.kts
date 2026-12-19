@@ -87,4 +87,8 @@ dependencies {
   implementation(libs.androidx.navigation3.ui)
   implementation(libs.androidx.navigation3.runtime)
   implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+
+  // SVG diagrams (assets/diagrams/*.svg) with pinch-to-zoom / pan
+  implementation(libs.coil.compose)
+  implementation(libs.coil.svg)
 }

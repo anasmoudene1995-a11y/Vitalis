@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="Calque_1" x="0px" y="0px" viewBox="0 0 160.00662 23.596455" xml:space="preserve" inkscape:version="0.48.5 r10040" width="100%" height="100%" sodipodi:docname="Anesth-ECG-eq.svg">
+   <metadata id="metadata35">
+      <rdf:RDF>
+         <cc:Work rdf:about="">
+            <dc:format>image/svg+xml</dc:format>
+            <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+         </cc:Work>
+      </rdf:RDF>
+   </metadata>
+   <defs id="defs33"/>
+   <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-width="640" inkscape:window-height="480" id="namedview31" showgrid="false" inkscape:zoom="0.39645475" inkscape:cx="73.997498" inkscape:cy="-69.070939" inkscape:window-x="0" inkscape:window-y="22" inkscape:window-maximized="0" inkscape:current-layer="Calque_1"/>
+   <style type="text/css" id="style3"/>
+   <text style="font-size:8.5px;font-family:HelveticaNeue-Light" id="text5" x="-0.47730157" y="0.8864941"/>
+   <text transform="scale(1.0050373,0.99498793)" style="font-size:8.45738888px;font-family:HelveticaNeue-Light" id="text7" x="35.344658" y="6.9211836">QT mesurée (en seconde)</text>
+   <text id="text9" x="-0.47730157" y="10.886494">
+      <tspan x="-0.47730157" y="10.886494" style="font-size:8.5px;font-family:HelveticaNeue-Light" id="tspan11">QTc =</tspan>
+   </text>
+   <text style="font-size:8.5px;font-family:HelveticaNeue-Light" id="text17" x="21.477798" y="10.886494"/>
+   <text style="font-size:8.5px;font-family:HelveticaNeue-Light" id="text19" x="35.519798" y="10.886494">_______________________</text>
+   <text style="font-size:8.5px;font-family:HelveticaNeue-Light" id="text21" x="-0.47730157" y="20.886494"/>
+   <text style="font-size:8.5px;font-family:HelveticaNeue-Light" id="text23" x="35.519798" y="20.886494"/>
+   <text style="font-size:8.5px;font-family:HelveticaNeue-Light" id="text25" x="40.248299" y="21.886494"/>
+   <text style="font-size:10px;font-family:HelveticaNeue-Light" id="text27" x="47.3377" y="21.886494">√</text>
+   <text style="font-size:8.5px;font-family:HelveticaNeue-Light" id="text29" x="52.5173" y="21.886494"> RR (en seconde)</text>
+</svg>

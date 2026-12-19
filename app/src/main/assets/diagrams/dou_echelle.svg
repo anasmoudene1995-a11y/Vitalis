@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="Calque_1" x="0px" y="0px" viewBox="0 0 262.86024 140.24378" xml:space="preserve" inkscape:version="0.48.5 r10040" width="100%" height="100%" sodipodi:docname="Dou-echelle.svg">
+   <metadata id="metadata329">
+      <rdf:RDF>
+         <cc:Work rdf:about="">
+            <dc:format>image/svg+xml</dc:format>
+            <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+         </cc:Work>
+      </rdf:RDF>
+   </metadata>
+   <defs id="defs327"/>
+   <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-width="640" inkscape:window-height="480" id="namedview325" showgrid="false" inkscape:zoom="0.39645475" inkscape:cx="132.37449" inkscape:cy="70.718511" inkscape:window-x="0" inkscape:window-y="22" inkscape:window-maximized="0" inkscape:current-layer="Calque_1"/>
+   <style type="text/css" id="style3"/>
+   <rect x="40.877491" y="88.034279" style="fill:#b0d098" width="183.133" height="51.737" id="rect5"/>
+   <rect x="0.47249335" y="9.458271" style="fill:none;stroke:#004899;stroke-width:0.94499999" width="260.90201" height="51.959999" id="rect7"/>
+   <text style="font-size:5.88810015px;font-family:HelveticaNeue-Bold" id="text9" x="224.5457" y="32.405972">Douleur</text>
+   <text style="font-size:5.88810015px;font-family:HelveticaNeue-Bold" id="text11" x="224.5457" y="39.333172">maximale</text>
+   <text transform="scale(0.97978022,1.0206371)" style="font-size:5.76915121px;font-family:HelveticaNeue-Bold" id="text13" x="229.17966" y="45.324604">imaginable</text>
+   <text id="text15" x="2.0095942" y="33.048573">
+      <tspan x="2.0095942" y="33.048573" style="font-size:5.88810015px;font-family:HelveticaNeue-Bold" id="tspan17">Absencede </tspan>
+   </text>
+   <text style="font-size:5.88810015px;font-family:HelveticaNeue-Bold" id="text23" x="2.0095942" y="39.975273">douleur</text>
+   <rect x="40.654499" y="27.736271" style="fill:#004899" width="182.214" height="17.412001" id="rect25"/>
+   <rect x="40.654499" y="27.736271" style="fill:none;stroke:#004899;stroke-width:0.94499999" width="182.214" height="17.412001" id="rect27"/>
+   <rect x="36.833485" y="10.127277" style="fill:#cd1013" width="3.546" height="50.620998" id="rect29"/>
+   <rect x="36.833485" y="10.127277" style="fill:none;stroke:#cd1013;stroke-width:0.94499999" width="3.546" height="50.620998" id="rect31"/>
+   <rect x="0.80748481" y="87.811287" style="fill:none;stroke:#004899;stroke-width:0.94499999" width="260.90201" height="51.959999" id="rect33"/>
+   <rect x="36.189503" y="88.480263" style="fill:#cd1013" width="3.9660001" height="50.620998" id="rect35"/>
+   <rect x="36.189503" y="88.480263" style="fill:none;stroke:#cd1013;stroke-width:0.94499999" width="3.9660001" height="50.620998" id="rect37"/>
+   <g id="g39" transform="translate(-288.57051,-228.11273)">
+      <defs id="defs41">
+         <rect id="SVGID_1_" x="328.082" y="336.88101" width="189.701" height="10.849"/>
+      </defs>
+      <clipPath id="SVGID_2_">
+         <use xlink:href="#SVGID_1_" style="overflow:visible" id="use45" x="0" y="0" width="841.89001" height="595.276"/>
+      </clipPath>
+      <g id="g47" clip-path="url(#SVGID_2_)">
+         <text transform="translate(328.0825,346.8365)" style="font-size:4.32429981px;font-family:Verdana" id="text49">0         10         20        30         40        50         60        70         80        90        100</text>
+      </g>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="329.43399" y1="337.198" x2="347.983" y2="337.198" id="line51" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="329.51001" y1="336.92801" x2="329.51001" y2="341.61301" id="line53" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="347.89899" y1="336.92801" x2="347.89899" y2="341.61301" id="line55" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="331.349" y1="337.198" x2="331.349" y2="339.63" id="line57" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="333.18701" y1="337.198" x2="333.18701" y2="339.63" id="line59" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="335.02701" y1="337.198" x2="335.02701" y2="339.63" id="line61" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="336.866" y1="337.198" x2="336.866" y2="339.63" id="line63" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="338.70499" y1="337.198" x2="338.70499" y2="339.63" id="line65" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="340.543" y1="337.198" x2="340.543" y2="339.63" id="line67" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="342.38199" y1="337.198" x2="342.38199" y2="339.63" id="line69" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="344.22101" y1="337.198" x2="344.22101" y2="339.63" id="line71" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="346.06" y1="337.198" x2="346.06" y2="339.63" id="line73" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="347.73099" y1="337.198" x2="366.28" y2="337.198" id="line75" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="347.80701" y1="336.92801" x2="347.80701" y2="341.61301" id="line77" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="366.19601" y1="336.92801" x2="366.19601" y2="341.61301" id="line79" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="349.647" y1="337.198" x2="349.647" y2="339.63" id="line81" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="351.48499" y1="337.198" x2="351.48499" y2="339.63" id="line83" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="353.32401" y1="337.198" x2="353.32401" y2="339.63" id="line85" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="355.16299" y1="337.198" x2="355.16299" y2="339.63" id="line87" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="357.00201" y1="337.198" x2="357.00201" y2="339.63" id="line89" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="358.841" y1="337.198" x2="358.841" y2="339.63" id="line91" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="360.67899" y1="337.198" x2="360.67899" y2="339.63" id="line93" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="362.51801" y1="337.198" x2="362.51801" y2="339.63" id="line95" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="364.358" y1="337.198" x2="364.358" y2="339.63" id="line97" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="366.19" y1="337.198" x2="384.73901" y2="337.198" id="line99" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="366.26599" y1="336.92801" x2="366.26599" y2="341.61301" id="line101" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="384.655" y1="336.92801" x2="384.655" y2="341.61301" id="line103" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="368.10501" y1="337.198" x2="368.10501" y2="339.63" id="line105" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="369.944" y1="337.198" x2="369.944" y2="339.63" id="line107" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="371.78299" y1="337.198" x2="371.78299" y2="339.63" id="line109" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="373.621" y1="337.198" x2="373.621" y2="339.63" id="line111" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="375.461" y1="337.198" x2="375.461" y2="339.63" id="line113" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="377.29999" y1="337.198" x2="377.29999" y2="339.63" id="line115" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="379.138" y1="337.198" x2="379.138" y2="339.63" id="line117" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="380.97699" y1="337.198" x2="380.97699" y2="339.63" id="line119" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="382.81601" y1="337.198" x2="382.81601" y2="339.63" id="line121" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="384.487" y1="337.198" x2="403.03699" y2="337.198" id="line123" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="384.564" y1="336.92801" x2="384.564" y2="341.61301" id="line125" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="402.953" y1="336.92801" x2="402.953" y2="341.61301" id="line127" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="386.40201" y1="337.198" x2="386.40201" y2="339.63" id="line129" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="388.242" y1="337.198" x2="388.242" y2="339.63" id="line131" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="390.07999" y1="337.198" x2="390.07999" y2="339.63" id="line133" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="391.91901" y1="337.198" x2="391.91901" y2="339.63" id="line135" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="393.758" y1="337.198" x2="393.758" y2="339.63" id="line137" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="395.59698" y1="337.198" x2="395.59698" y2="339.63" id="line139" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="397.436" y1="337.198" x2="397.436" y2="339.63" id="line141" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="399.27499" y1="337.198" x2="399.27499" y2="339.63" id="line143" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="401.11301" y1="337.198" x2="401.11301" y2="339.63" id="line145" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="402.67599" y1="337.198" x2="421.22501" y2="337.198" id="line147" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="402.75201" y1="336.92801" x2="402.75201" y2="341.61301" id="line149" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="421.14099" y1="336.92801" x2="421.14099" y2="341.61301" id="line151" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="404.59201" y1="337.198" x2="404.59201" y2="339.63" id="line153" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="406.42999" y1="337.198" x2="406.42999" y2="339.63" id="line155" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="408.26901" y1="337.198" x2="408.26901" y2="339.63" id="line157" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="410.108" y1="337.198" x2="410.108" y2="339.63" id="line159" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="411.94699" y1="337.198" x2="411.94699" y2="339.63" id="line161" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="413.785" y1="337.198" x2="413.785" y2="339.63" id="line163" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="415.625" y1="337.198" x2="415.625" y2="339.63" id="line165" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="417.46301" y1="337.198" x2="417.46301" y2="339.63" id="line167" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="419.302" y1="337.198" x2="419.302" y2="339.63" id="line169" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="420.974" y1="337.198" x2="439.52301" y2="337.198" id="line171" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="421.04999" y1="336.92801" x2="421.04999" y2="341.61301" id="line173" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="439.439" y1="336.92801" x2="439.439" y2="341.61301" id="line175" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="422.88901" y1="337.198" x2="422.88901" y2="339.63" id="line177" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="424.728" y1="337.198" x2="424.728" y2="339.63" id="line179" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="426.56601" y1="337.198" x2="426.56601" y2="339.63" id="line181" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="428.405" y1="337.198" x2="428.405" y2="339.63" id="line183" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="430.245" y1="337.198" x2="430.245" y2="339.63" id="line185" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="432.08401" y1="337.198" x2="432.08401" y2="339.63" id="line187" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="433.92099" y1="337.198" x2="433.92099" y2="339.63" id="line189" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="435.76001" y1="337.198" x2="435.76001" y2="339.63" id="line191" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="437.60001" y1="337.198" x2="437.60001" y2="339.63" id="line193" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="439.272" y1="337.198" x2="457.82101" y2="337.198" id="line195" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="439.34799" y1="336.92801" x2="439.34799" y2="341.61301" id="line197" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="457.73801" y1="336.92801" x2="457.73801" y2="341.61301" id="line199" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="441.18799" y1="337.198" x2="441.18799" y2="339.63" id="line201" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="443.02701" y1="337.198" x2="443.02701" y2="339.63" id="line203" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="444.86499" y1="337.198" x2="444.86499" y2="339.63" id="line205" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="446.70401" y1="337.198" x2="446.70401" y2="339.63" id="line207" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="448.543" y1="337.198" x2="448.543" y2="339.63" id="line209" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="450.38199" y1="337.198" x2="450.38199" y2="339.63" id="line211" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="452.22101" y1="337.198" x2="452.22101" y2="339.63" id="line213" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="454.05899" y1="337.198" x2="454.05899" y2="339.63" id="line215" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="455.89801" y1="337.198" x2="455.89801" y2="339.63" id="line217" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="457.569" y1="337.198" x2="476.11899" y2="337.198" id="line219" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="457.64499" y1="336.92801" x2="457.64499" y2="341.61301" id="line221" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="476.035" y1="336.92801" x2="476.035" y2="341.61301" id="line223" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="459.48499" y1="337.198" x2="459.48499" y2="339.63" id="line225" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="461.32401" y1="337.198" x2="461.32401" y2="339.63" id="line227" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="463.16199" y1="337.198" x2="463.16199" y2="339.63" id="line229" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="465.00201" y1="337.198" x2="465.00201" y2="339.63" id="line231" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="466.84" y1="337.198" x2="466.84" y2="339.63" id="line233" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="468.67899" y1="337.198" x2="468.67899" y2="339.63" id="line235" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="470.51901" y1="337.198" x2="470.51901" y2="339.63" id="line237" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="472.35699" y1="337.198" x2="472.35699" y2="339.63" id="line239" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="474.19601" y1="337.198" x2="474.19601" y2="339.63" id="line241" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="476.18701" y1="337.198" x2="494.737" y2="337.198" id="line243" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="476.263" y1="336.92801" x2="476.263" y2="341.61301" id="line245" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="494.65302" y1="336.92801" x2="494.65302" y2="341.61301" id="line247" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="478.103" y1="337.198" x2="478.103" y2="339.63" id="line249" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="479.94199" y1="337.198" x2="479.94199" y2="339.63" id="line251" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="481.78101" y1="337.198" x2="481.78101" y2="339.63" id="line253" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="483.62" y1="337.198" x2="483.62" y2="339.63" id="line255" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="485.45901" y1="337.198" x2="485.45901" y2="339.63" id="line257" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="487.297" y1="337.198" x2="487.297" y2="339.63" id="line259" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="489.13599" y1="337.198" x2="489.13599" y2="339.63" id="line261" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="490.97501" y1="337.198" x2="490.97501" y2="339.63" id="line263" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="492.814" y1="337.198" x2="492.814" y2="339.63" id="line265" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="494.48499" y1="337.198" x2="513.034" y2="337.198" id="line267" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="494.56201" y1="336.92801" x2="494.56201" y2="341.61301" id="line269" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="512.95001" y1="336.92801" x2="512.95001" y2="341.61301" id="line271" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="496.401" y1="337.198" x2="496.401" y2="339.63" id="line273" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="498.23999" y1="337.198" x2="498.23999" y2="339.63" id="line275" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="500.078" y1="337.198" x2="500.078" y2="339.63" id="line277" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="501.91699" y1="337.198" x2="501.91699" y2="339.63" id="line279" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="503.75601" y1="337.198" x2="503.75601" y2="339.63" id="line281" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="505.595" y1="337.198" x2="505.595" y2="339.63" id="line283" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="507.43399" y1="337.198" x2="507.43399" y2="339.63" id="line285" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="509.27301" y1="337.198" x2="509.27301" y2="339.63" id="line287" clip-path="url(#SVGID_2_)"/>
+      <line style="fill:none;stroke:#000000;stroke-width:0.63300002" x1="511.112" y1="337.198" x2="511.112" y2="339.63" id="line289" clip-path="url(#SVGID_2_)"/>
+   </g>
+   <text style="font-size:5.88810015px;font-family:HelveticaNeue-Bold" id="text291" x="95.579391" y="95.423073">Échelle visuelle analogique</text>
+   <text style="font-size:5.88810015px;font-family:HelveticaNeue-Bold" id="text293" x="99.709793" y="102.35077">Évaluation de la douleur</text>
+   <text style="font-size:5.88810015px;font-family:HelveticaNeue-Bold" id="text295" x="56.888493" y="75.332169">Curseur à déplacer</text>
+   <line style="fill:none;stroke:#004899;stroke-width:0.47299999" x1="42.2925" y1="64.534279" x2="56.006489" y2="71.996284" id="line297"/>
+   <g id="g299" transform="translate(-288.57051,-228.11273)">
+      <defs id="defs301">
+         <rect id="SVGID_3_" width="841.89001" height="595.276" x="0" y="0"/>
+      </defs>
+      <clipPath id="SVGID_4_">
+         <use xlink:href="#SVGID_3_" style="overflow:visible" id="use305" x="0" y="0" width="841.89001" height="595.276"/>
+      </clipPath>
+      <path style="fill:#004899" d="m 326.743,290.405 4.429,5.015 c 0,0 -0.309,-2.773 2.187,-4.02 l -6.616,-0.995" id="path307" clip-path="url(#SVGID_4_)" inkscape:connector-curvature="0"/>
+   </g>
+   <line style="fill:none;stroke:#004899;stroke-width:0.47299999" x1="41.109486" y1="84.593269" x2="56.260487" y2="74.812263" id="line309"/>
+   <g id="g311" transform="translate(-288.57051,-228.11273)">
+      <defs id="defs313">
+         <rect id="SVGID_5_" width="841.89001" height="595.276" x="0" y="0"/>
+      </defs>
+      <clipPath id="SVGID_6_">
+         <use xlink:href="#SVGID_5_" style="overflow:visible" id="use317" x="0" y="0" width="841.89001" height="595.276"/>
+      </clipPath>
+      <path style="fill:#004899" d="m 325.738,315.25 6.523,-1.488 c 0,0 -2.582,-1.056 -2.481,-3.844 l -4.042,5.332" id="path319" clip-path="url(#SVGID_6_)" inkscape:connector-curvature="0"/>
+   </g>
+   <text style="font-size:8.03250027px;font-family:HelveticaNeue-Light" id="text321" x="213.22829" y="6.573472">Côté patient</text>
+   <text style="font-size:8.03250027px;font-family:HelveticaNeue-Light" id="text323" x="207.33479" y="84.793175">Côté soignant</text>
+</svg>

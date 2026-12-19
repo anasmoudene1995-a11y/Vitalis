@@ -424,6 +424,63 @@
       object-fit: contain;
       height: auto;
     }
+    .diagram-preview { cursor: zoom-in; }
+    .svg-viewer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(2, 15, 18, 0.94);
+      display: flex;
+      flex-direction: column;
+    }
+    .svg-viewer-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+    .svg-viewer-toolbar .spacer { flex: 1; }
+    .svg-viewer-toolbar button {
+      min-width: 38px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .svg-viewer-toolbar button:hover { background: rgba(255,255,255,0.22); }
+    .svg-viewer-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+    .svg-viewer-stage:active { cursor: grabbing; }
+    .svg-viewer-img {
+      max-width: 94vw;
+      max-height: 80vh;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+      background: #fff;
+      border-radius: 6px;
+    }
+    .svg-viewer-hint {
+      text-align: center;
+      color: rgba(255,255,255,0.66);
+      font-size: 12px;
+      padding: 8px 0 14px;
+    }
     .subchapter-cnt {
       font-size: 11px;
       font-weight: 700;
@@ -912,6 +969,7 @@
       fontScale: 1.0,
       algoBranch: {},
       algoDrawer: null,
+      svgViewer: null,
       urgAcc: {},
       expandedSubIdx: null,
       history: [],
@@ -1013,6 +1071,91 @@
     function diagramUrl(asset) {
       const clean = String(asset || '').split(/[\\/]/).filter(Boolean).map(encodeURIComponent).join('/');
       return '../app/src/main/assets/diagrams/' + clean;
+    }
+
+    // Visualiseur SVG avec zoom/pan (miroir du SvgAlgorithmCard Compose).
+    function openSvgViewer(src, title) {
+      state.svgViewer = { src, title: title || '', scale: 1, x: 0, y: 0 };
+      render();
+    }
+
+    function closeSvgViewer() {
+      state.svgViewer = null;
+      render();
+    }
+
+    function applySvgTransform() {
+      const v = state.svgViewer;
+      const img = document.getElementById('svg-viewer-img');
+      if (!v || !img) return;
+      img.style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.scale})`;
+    }
+
+    function svgViewerZoom(factor) {
+      if (!state.svgViewer) return;
+      state.svgViewer.scale = Math.min(8, Math.max(0.5, state.svgViewer.scale * factor));
+      applySvgTransform();
+    }
+
+    function svgViewerReset() {
+      if (!state.svgViewer) return;
+      state.svgViewer.scale = 1;
+      state.svgViewer.x = 0;
+      state.svgViewer.y = 0;
+      applySvgTransform();
+    }
+
+    function renderSvgViewer() {
+      const v = state.svgViewer;
+      if (!v) return '';
+      return `
+        <div class="svg-viewer-overlay" id="svg-viewer-overlay">
+          <div class="svg-viewer-toolbar">
+            <span>${esc(v.title)}</span><span class="spacer"></span>
+            <button type="button" onclick="svgViewerZoom(1/1.3)" aria-label="Dézoomer">−</button>
+            <button type="button" onclick="svgViewerZoom(1.3)" aria-label="Zoomer">+</button>
+            <button type="button" onclick="svgViewerReset()" aria-label="Réinitialiser">⟲</button>
+            <button type="button" onclick="closeSvgViewer()" aria-label="Fermer">✕</button>
+          </div>
+          <div class="svg-viewer-stage" id="svg-viewer-stage">
+            <img class="svg-viewer-img" id="svg-viewer-img" src="${esc(v.src)}" alt="${esc(v.title)}" />
+          </div>
+          <div class="svg-viewer-hint">Molette ou pincement pour zoomer · glisser pour déplacer · double-clic pour réinitialiser</div>
+        </div>`;
+    }
+
+    function bindSvgViewer() {
+      document.querySelectorAll('.diagram-preview[data-src]').forEach(el => {
+        el.addEventListener('click', () => openSvgViewer(el.dataset.src, el.dataset.title));
+      });
+      if (!state.svgViewer) return;
+      const overlay = document.getElementById('svg-viewer-overlay');
+      const stage = document.getElementById('svg-viewer-stage');
+      if (!overlay || !stage) return;
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeSvgViewer(); });
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      stage.addEventListener('pointerdown', e => {
+        dragging = true;
+        startX = e.clientX - state.svgViewer.x;
+        startY = e.clientY - state.svgViewer.y;
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        state.svgViewer.x = e.clientX - startX;
+        state.svgViewer.y = e.clientY - startY;
+        applySvgTransform();
+      });
+      const stop = () => { dragging = false; };
+      stage.addEventListener('pointerup', stop);
+      stage.addEventListener('pointercancel', stop);
+      stage.addEventListener('wheel', e => {
+        e.preventDefault();
+        svgViewerZoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+      }, { passive: false });
+      stage.addEventListener('dblclick', svgViewerReset);
     }
 
     function mdInline(str) {
@@ -1418,7 +1561,7 @@
           : `
             <div class="diagram-card">
               <div class="diagram-card-hdr" style="background:${hColor}"><span>${esc(d.title)}</span></div>
-              <div class="diagram-preview"><img src="${diagramUrl(d.asset)}" alt="${esc(d.title)}" /></div>
+              <div class="diagram-preview" data-src="${esc(diagramUrl(d.asset))}" data-title="${esc(d.title || '')}"><img src="${diagramUrl(d.asset)}" alt="${esc(d.title)}" /></div>
             </div>`).join('');
         const bodyHtml = isUrgences ? `
             ${diagramsHtml}
@@ -1815,11 +1958,13 @@
           </div>`;
       }
 
-      root.innerHTML = html + renderDrawer() + renderAlgoDrawer();
+      root.innerHTML = html + renderDrawer() + renderAlgoDrawer() + renderSvgViewer();
+      bindSvgViewer();
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && state.algoDrawer) closeAlgoDrawer();
+      if (e.key === 'Escape' && state.svgViewer) closeSvgViewer();
+      else if (e.key === 'Escape' && state.algoDrawer) closeAlgoDrawer();
     });
 
     fetch('../app/src/main/assets/vitalis_content.json?t=' + Date.now())

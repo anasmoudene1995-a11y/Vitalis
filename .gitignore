@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+/docs/
+/.vitalis_backups/
+__pycache__/
+*.pyc
+/preview/*.zip
+Gemini_Generated_Image_*.jpeg

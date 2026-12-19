@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="Calque_1" x="0px" y="0px" viewBox="0 0 273.7929 148.98701" xml:space="preserve" inkscape:version="0.48.5 r10040" width="100%" height="100%" sodipodi:docname="Anesth-conduite-ecbu.svg">
+   <metadata id="metadata235">
+      <rdf:RDF>
+         <cc:Work rdf:about="">
+            <dc:format>image/svg+xml</dc:format>
+            <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+         </cc:Work>
+      </rdf:RDF>
+   </metadata>
+   <defs id="defs233"/>
+   <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-width="640" inkscape:window-height="480" id="namedview231" showgrid="false" inkscape:zoom="0.39645209" inkscape:cx="135.945" inkscape:cy="74.640024" inkscape:window-x="0" inkscape:window-y="22" inkscape:window-maximized="0" inkscape:current-layer="Calque_1"/>
+   <style type="text/css" id="style3"/>
+   <line style="fill:none;stroke:#001689;stroke-width:0.75;stroke-miterlimit:1" x1="75.419006" y1="71.033989" x2="75.419006" y2="83.510979" id="line5"/>
+   <polygon style="fill:#001689" points="357.992,305.233 360.419,311.901 362.846,305.233 360.419,306.804 " id="polygon7" transform="translate(-285,-223.29301)"/>
+   <rect x="123.78601" y="53.442986" style="fill:#f3ccbc" width="69.906998" height="17.112" id="rect9"/>
+   <text id="text11" x="129.6333" y="60.82029" style="font-size:12px">
+      <tspan x="129.6333" y="60.82029" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="tspan13">Traitement adapté </tspan>
+   </text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text17" x="189.93311" y="60.82029"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text19" x="127.6831" y="68.823189">24 à 48h avant chir</text>
+   <rect x="123.78601" y="53.442986" style="fill:none;stroke:#001689;stroke-width:0.25" width="69.906998" height="17.112" id="rect21"/>
+   <rect x="36.621002" y="53.158989" style="fill:#f3ccbc" width="71.639" height="17.358" id="rect23"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text25" x="43.262199" y="60.53709">ECBU de contrôle </text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text27" x="36.939499" y="68.538994">24 h avant la chirurgie</text>
+   <rect x="36.621002" y="53.158989" style="fill:none;stroke:#001689;stroke-width:0.25" width="71.639" height="17.358" id="rect29"/>
+   <rect x="0.125" y="0.12499053" style="fill:#dae8ce" width="71.654999" height="26.989" id="rect31"/>
+   <g id="g33" transform="translate(-285,-223.29301)">
+      <text transform="translate(301.1016,230.7959)" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text35">ECBU stérile</text>
+   </g>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text37" x="27.253901" y="15.302691">&lt; 15 j </text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text39" x="47.736301" y="15.302691"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text41" x="16.4014" y="23.102491">avant chirurgie</text>
+   <g id="g43" transform="translate(-285,-223.29301)">
+      <rect x="285.125" y="223.418" style="fill:none;stroke:#001689;stroke-width:0.25" width="71.655998" height="26.989" id="rect45"/>
+   </g>
+   <rect x="81.763" y="8.088995" style="fill:#dae8ce" width="83.087997" height="12.033" id="rect47"/>
+   <text id="text49" x="90.798798" y="15.465792" style="font-size:12px">
+      <tspan x="90.798798" y="15.465792" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="tspan51">Colonisation urinaire</tspan>
+   </text>
+   <rect x="81.763" y="8.088995" style="fill:none;stroke:#001689;stroke-width:0.25" width="83.087997" height="12.033" id="rect57"/>
+   <rect x="177.29001" y="7.8059902" style="fill:#dae8ce" width="87.403" height="12.032" id="rect59"/>
+   <text id="text61" x="194.73489" y="15.182591" style="font-size:12px">
+      <tspan x="194.73489" y="15.182591" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="tspan63">Infection urinaire</tspan>
+   </text>
+   <rect x="177.29001" y="7.8059902" style="fill:none;stroke:#001689;stroke-width:0.25" width="87.403" height="12.032" id="rect69"/>
+   <rect x="199.259" y="82.284996" style="fill:#fffad1" width="65.655998" height="26.347" id="rect71"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text73" x="202.9082" y="89.663094">ECBU de contrôle </text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text75" x="208.5332" y="97.462891">avant chirurgie</text>
+   <text id="text77" x="205.33839" y="105.26269" style="font-size:12px">
+      <tspan x="205.33839" y="105.26269" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="tspan79">(direct et culture)</tspan>
+   </text>
+   <rect x="199.259" y="82.284996" style="fill:none;stroke:#ffed00;stroke-width:0.25" width="65.655998" height="26.347" id="rect89"/>
+   <rect x="46.187988" y="88.662987" style="fill:#c8bee1" width="114.057" height="13.923" id="rect91"/>
+   <text id="text93" x="86.799301" y="98.935493" style="font-size:12px">
+      <tspan x="86.799301" y="98.935493" style="font-size:7.5px;font-family:HelveticaNeue-Bold" id="tspan95">Chirurgie</tspan>
+   </text>
+   <rect x="46.187988" y="88.662987" style="fill:none;stroke:#001689;stroke-width:0.25" width="114.057" height="13.923" id="rect101"/>
+   <rect x="190.047" y="121.191" style="fill:#c8bee1" width="77.348" height="27.671" id="rect103"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text105" x="193.9399" y="130.85249">Discussion multidisci</text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text107" x="260.72751" y="130.85249">-</text>
+   <text id="text109" x="193.29491" y="138.65329" style="font-size:12px">
+      <tspan x="193.29491" y="138.65329" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="tspan111">plinaire sur l’indication </tspan>
+   </text>
+   <g id="g117" transform="translate(-285,-223.29301)">
+      <text transform="translate(491.1421,369.7461)" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text119">de la chirurgie</text>
+      <rect x="475.04599" y="344.48401" style="fill:none;stroke:#001689;stroke-width:0.25" width="77.348999" height="27.671" id="rect121"/>
+   </g>
+   <rect x="47.605011" y="32.324989" style="fill:#fffad1" width="57.292" height="10.049" id="rect123"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text125" x="54.444302" y="39.702091">≤ 10</text>
+   <text style="font-size:4.37249994px;font-family:HelveticaNeue-Light" id="text127" x="69.369598" y="37.20499">3</text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text129" x="71.800301" y="39.702091"> germes </text>
+   <rect x="47.605011" y="32.324989" style="fill:none;stroke:#001689;stroke-width:0.25" width="57.292" height="10.049" id="rect131"/>
+   <line style="fill:none;stroke:#001689;stroke-width:0.75;stroke-miterlimit:1" x1="31.713989" y1="27.076986" x2="31.713989" y2="94.209984" id="line133"/>
+   <rect x="124.56601" y="31.332998" style="fill:#fffad1" width="57.292" height="10.049" id="rect135"/>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text137" x="131.4053" y="38.709892">&gt; 10</text>
+   <text style="font-size:4.37249994px;font-family:HelveticaNeue-Light" id="text139" x="146.33009" y="36.212891">3</text>
+   <text style="font-size:7.5px;font-family:HelveticaNeue-Light" id="text141" x="148.7612" y="38.709892"> germes </text>
+   <rect x="124.56601" y="31.332998" style="fill:none;stroke:#001689;stroke-width:0.25" width="57.292" height="10.049" id="rect143"/>
+   <rect x="199.259" y="53.584007" style="fill:#f3ccbc" width="67.072998" height="16.759001" id="rect145"/>
+   <text id="text147" x="203.688" y="65.58979" style="font-size:12px">
+      <tspan x="203.688" y="65.58979" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="tspan149">Traitement adapté </tspan>
+   </text>
+   <rect x="199.259" y="53.584007" style="fill:none;stroke:#001689;stroke-width:0.25" width="67.072998" height="16.759001" id="rect153"/>
+   <line style="fill:none;stroke:#001689;stroke-width:0.75;stroke-miterlimit:1" x1="104.22198" y1="20.342993" x2="94.553009" y2="28.756994" id="line155"/>
+   <polygon style="fill:#001689" points="379.145,249.19 375.708,255.398 382.331,252.851 379.553,252.05 " id="polygon157" transform="translate(-285,-223.29301)"/>
+   <line style="fill:none;stroke:#001689;stroke-width:0.75;stroke-miterlimit:1" x1="139.77899" y1="20.049994" x2="147.69901" y2="27.674994" id="line159"/>
+   <polygon style="fill:#001689" points="429.883,251.624 436.37,254.499 433.249,248.128 432.698,250.968 " id="polygon161" transform="translate(-285,-223.29301)"/>
+   <line style="fill:none;stroke:#001689;stroke-width:0.75;stroke-miterlimit:1" x1="222.34201" y1="19.869986" x2="222.34201" y2="48.053978" id="line163"/>
+   <polygon style="fill:#001689" points="504.914,269.772 507.342,276.444 509.768,269.772 507.342,271.347 " id="polygon165" transform="translate(-285,-223.29301)"/>
+   <line style="fill:none;stroke:#001689;stroke-width:0.75;stroke-miterlimit:1" x1="222.69501" y1="70.510979" x2="222.69501" y2="76.709984" id="line167"/>
+   <polygon style="fill:#001689" points="505.269,298.433 507.695,305.101 510.123,298.433 507.695,300.003 " id="polygon169" transform="translate(-285,-223.29301)"/>
+   <line style="fill:none;stroke:#001689;stroke-width:0.75;stroke-miterlimit:1" x1="221.98599" y1="108.59298" x2="221.98599" y2="115.33099" id="line171"/>
+   <polygon style="fill:#001689" points="504.56,337.054 506.986,343.722 509.414,337.054 506.986,338.624 " id="polygon173" transform="translate(-285,-223.29301)"/>
+   <line style="fill:none;stroke:#001689;stroke-width:0.75;stroke-miterlimit:1" x1="152.82101" y1="41.412987" x2="152.82101" y2="47.654991" id="line175"/>
+   <polygon style="fill:#001689" points="435.395,269.378 437.821,276.046 440.248,269.378 437.821,270.948 " id="polygon177" transform="translate(-285,-223.29301)"/>
+   <line style="fill:none;stroke:#001689;stroke-width:0.75;stroke-miterlimit:1" x1="75.651001" y1="42.265007" x2="75.651001" y2="47.654991" id="line179"/>
+   <polygon style="fill:#001689" points="358.224,269.378 360.651,276.046 363.078,269.378 360.651,270.948 " id="polygon181" transform="translate(-285,-223.29301)"/>
+   <line style="fill:none;stroke:#001689;stroke-width:0.75;stroke-miterlimit:1" x1="154.646" y1="70.86599" x2="154.646" y2="82.679985" id="line183"/>
+   <polygon style="fill:#001689" points="437.221,304.401 439.646,311.069 442.074,304.401 439.646,305.972 " id="polygon185" transform="translate(-285,-223.29301)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.75" x1="31.416992" y1="94.704002" x2="40.493988" y2="94.704002" id="line187"/>
+   <polygon style="fill:#004899" points="323.921,320.424 330.591,317.997 323.921,315.57 325.494,317.997 " id="polygon189" transform="translate(-285,-223.29301)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.75" x1="165.82001" y1="96.077995" x2="198.992" y2="96.077995" id="line191"/>
+   <polygon style="fill:#004899" points="452.394,316.944 445.725,319.371 452.394,321.798 450.821,319.371 " id="polygon193" transform="translate(-285,-223.29301)"/>
+   <text style="font-size:8px;fill:#001689;font-family:HelveticaNeue-Bold" id="text195" x="227.9624" y="115.94239">+</text>
+   <g id="g197" transform="translate(-285,-223.29301)">
+      <ellipse style="fill:none;stroke:#004899;stroke-width:0.75;stroke-miterlimit:1" cx="514.914" cy="337.677" rx="4.467" ry="3.9300001" id="ellipse199" sodipodi:cx="514.914" sodipodi:cy="337.677" sodipodi:rx="4.467" sodipodi:ry="3.9300001" d="m 519.381,337.677 c 0,2.17048 -1.99994,3.93 -4.467,3.93 -2.46705,0 -4.467,-1.75952 -4.467,-3.93 0,-2.17048 1.99995,-3.93 4.467,-3.93 2.46706,0 4.467,1.75952 4.467,3.93 z"/>
+   </g>
+   <text style="font-size:8px;fill:#001689;font-family:HelveticaNeue-Bold" id="text201" x="181.313" y="92.954994">-</text>
+   <g id="g203" transform="translate(-285,-223.29301)">
+      <ellipse style="fill:none;stroke:#004899;stroke-width:0.75;stroke-miterlimit:1" cx="468.397" cy="313.88599" rx="5.1290002" ry="3.9289999" id="ellipse205" sodipodi:cx="468.397" sodipodi:cy="313.88599" sodipodi:rx="5.1290002" sodipodi:ry="3.9289999" d="m 473.526,313.88599 c 0,2.16992 -2.29633,3.929 -5.129,3.929 -2.83267,0 -5.129,-1.75908 -5.129,-3.929 0,-2.16993 2.29633,-3.929 5.129,-3.929 2.83267,0 5.129,1.75907 5.129,3.929 z"/>
+   </g>
+   <text style="font-size:8px;fill:#001689;font-family:HelveticaNeue-Bold" id="text207" x="63.663601" y="81.191391">-</text>
+   <g id="g209" transform="translate(-285,-223.29301)">
+      <ellipse style="fill:none;stroke:#004899;stroke-width:0.75;stroke-miterlimit:1" cx="349.70099" cy="302.12299" rx="4.4679999" ry="3.9300001" id="ellipse211" sodipodi:cx="349.70099" sodipodi:cy="302.12299" sodipodi:rx="4.4679999" sodipodi:ry="3.9300001" d="m 354.16899,302.12299 c 0,2.17047 -2.00039,3.93 -4.468,3.93 -2.46761,0 -4.468,-1.75953 -4.468,-3.93 0,-2.17048 2.00039,-3.93 4.468,-3.93 2.46761,0 4.468,1.75952 4.468,3.93 z"/>
+   </g>
+   <text style="font-size:8px;fill:#001689;font-family:HelveticaNeue-Bold" id="text213" x="112.6392" y="58.231392">+</text>
+   <g id="g215" transform="translate(-285,-223.29301)">
+      <ellipse style="fill:none;stroke:#004899;stroke-width:0.75;stroke-miterlimit:1" cx="399.59" cy="279.965" rx="4.4679999" ry="3.9289999" id="ellipse217" sodipodi:cx="399.59" sodipodi:cy="279.965" sodipodi:rx="4.4679999" sodipodi:ry="3.9289999" d="m 404.058,279.965 c 0,2.16992 -2.0004,3.929 -4.468,3.929 -2.46761,0 -4.468,-1.75908 -4.468,-3.929 0,-2.16993 2.00039,-3.929 4.468,-3.929 2.4676,0 4.468,1.75907 4.468,3.929 z"/>
+   </g>
+   <line style="fill:none;stroke:#004899;stroke-width:0.75" x1="108.85101" y1="63.372978" x2="118.68399" y2="63.372978" id="line219"/>
+   <polygon style="fill:#004899" points="402.11,289.093 408.779,286.666 402.11,284.238 403.683,286.666 " id="polygon221" transform="translate(-285,-223.29301)"/>
+   <text id="text223" x="41.210899" y="80.811493" style="font-size:12px">
+      <tspan x="41.210899" y="80.811493" style="font-size:7.5px;font-family:HelveticaNeue-Light" id="tspan225">direct </tspan>
+   </text>
+</svg>

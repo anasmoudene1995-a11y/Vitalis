@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="Calque_1" x="0px" y="0px" viewBox="0 0 284.67143 200.59101" xml:space="preserve" inkscape:version="0.48.5 r10040" width="100%" height="100%" sodipodi:docname="Rea-urg-embolie-pulmonaire1.svg">
+   <metadata id="metadata227">
+      <rdf:RDF>
+         <cc:Work rdf:about="">
+            <dc:format>image/svg+xml</dc:format>
+            <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+         </cc:Work>
+      </rdf:RDF>
+   </metadata>
+   <defs id="defs225"/>
+   <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-width="640" inkscape:window-height="480" id="namedview223" showgrid="false" inkscape:zoom="0.39645475" inkscape:cx="156.136" inkscape:cy="109.50701" inkscape:window-x="0" inkscape:window-y="22" inkscape:window-maximized="0" inkscape:current-layer="Calque_1"/>
+   <style type="text/css" id="style3"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="66.115013" y1="44.250992" x2="66.115013" y2="90.078995" id="line5"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="201.01102" y1="43.936996" x2="201.01102" y2="74.054001" id="line7"/>
+   <polygon style="fill:#004899" points="463.518,279.013 465.82,285.339 468.122,279.013 465.82,280.609 " id="polygon9" transform="translate(-264.809,-206.554)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.75;stroke-miterlimit:1" x1="260.66299" y1="123.744" x2="260.66299" y2="159.09001" id="line11"/>
+   <polygon style="fill:#004899" points="527.899,331.87 525.472,325.202 523.045,331.87 525.472,330.298 " id="polygon13" transform="translate(-264.809,-206.554)"/>
+   <rect x="200.09302" y="182.19301" style="fill:#c6cbe8" width="71.532997" height="18.148001" id="rect15"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text17" x="200.34331" y="189.2113">Discuter scintigraphie ± </text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text19" x="200.34331" y="196.2113">angiographie</text>
+   <rect x="200.09302" y="182.19301" style="fill:none;stroke:#004899;stroke-width:0.5" width="71.532997" height="18.148001" id="rect21"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="52.295006" y1="128.54799" x2="52.295006" y2="145.528" id="line23"/>
+   <polygon style="fill:#004899" points="314.802,350.487 317.104,356.813 319.406,350.487 317.104,352.083 " id="polygon25" transform="translate(-264.809,-206.554)"/>
+   <rect x="85.856987" y="0.25" style="fill:#dae8ce" width="109.801" height="18.148001" id="rect27"/>
+   <text id="text29" x="90.131905" y="13.467599">
+      <tspan x="90.131905" y="13.467599" style="font-size:8.5px;font-family:HelveticaNeue-Bold" id="tspan31">EP SANS ÉTAT DE CHOC</tspan>
+   </text>
+   <rect x="85.856987" y="0.25" style="fill:none;stroke:#3ca433;stroke-width:0.5" width="109.801" height="18.148001" id="rect39"/>
+   <rect x="93.085014" y="24.485992" style="fill:#dae8ce" width="84.856003" height="13.99" id="rect41"/>
+   <text id="text43" x="97.265701" y="34.865997">
+      <tspan x="97.265701" y="34.865997" style="font-size:7px;font-family:HelveticaNeue-Light" id="tspan45">Etablir probabilité clinique</tspan>
+   </text>
+   <rect x="93.085014" y="24.485992" style="fill:none;stroke:#3ca433;stroke-width:0.5" width="84.856003" height="13.99" id="rect51"/>
+   <rect x="172.172" y="50.422989" style="fill:#facfbc" width="53.108002" height="13.24" id="rect53"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text55" x="190.94591" y="60.428497">Forte</text>
+   <rect x="172.172" y="50.422989" style="fill:none;stroke:#e3000b;stroke-width:0.5" width="53.108002" height="13.24" id="rect57"/>
+   <rect x="42.202995" y="70.022995" style="fill:#fffad1" width="48.289001" height="13.24" id="rect59"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text61" x="43.870705" y="80.028198">D-DIMERES</text>
+   <rect x="42.202995" y="70.022995" style="fill:none;stroke:#ffed00;stroke-width:0.5" width="48.289001" height="13.24" id="rect63"/>
+   <rect x="175.573" y="79.336014" style="fill:#fffad1" width="53.108002" height="13.99" id="rect65"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text67" x="189.61191" y="89.715698">Scanner</text>
+   <rect x="175.573" y="79.336014" style="fill:none;stroke:#ffed00;stroke-width:0.5" width="53.108002" height="13.99" id="rect69"/>
+   <rect x="0.24999337" y="99.318985" style="fill:#facfbc" width="71.532997" height="21.927999" id="rect71"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text73" x="23.700804" y="109.6683">Négatifs</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text75" x="9.4386024" y="117.6683">Pas de traitement</text>
+   <rect x="0.24999337" y="99.318985" style="fill:none;stroke:#e3000b;stroke-width:0.5" width="71.532997" height="21.927999" id="rect77"/>
+   <rect x="81.321007" y="99.318985" style="fill:#facfbc" width="53.108002" height="21.927999" id="rect79"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text81" x="97.120201" y="109.6683">Positifs</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text83" x="95.359505" y="117.6683">Scanner</text>
+   <rect x="81.321007" y="99.318985" style="fill:none;stroke:#e3000b;stroke-width:0.5" width="53.108002" height="21.927999" id="rect85"/>
+   <rect x="182.94302" y="113.92" style="fill:#facfbc" width="40.493999" height="13.99" id="rect87"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text89" x="196.2076" y="125.0589">EP </text>
+   <text style="font-size:8.5px;font-family:HelveticaNeue-Bold" id="text91" x="206.7144" y="125.0589">-</text>
+   <rect x="182.94302" y="113.92" style="fill:none;stroke:#e3000b;stroke-width:0.5" width="40.493999" height="13.99" id="rect93"/>
+   <rect x="227.022" y="95.775986" style="fill:#facfbc" width="48.289001" height="21.927999" id="rect95"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text97" x="243.36391" y="105.8841">EP </text>
+   <text style="font-size:8.5px;font-family:HelveticaNeue-Bold" id="text99" x="253.8707" y="105.8841">+</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text101" x="258.97031" y="105.8841"/>
+   <text id="text103" x="234.24471" y="115.8841">
+      <tspan x="234.24471" y="115.8841" style="font-size:7px;font-family:HelveticaNeue-Light" id="tspan105">Traitement*</tspan>
+   </text>
+   <rect x="227.022" y="95.775986" style="fill:none;stroke:#e3000b;stroke-width:0.5" width="48.289001" height="21.927999" id="rect109"/>
+   <rect x="4.7860041" y="150.343" style="fill:#c6cbe8" width="64.588997" height="21.927999" id="rect111"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text113" x="23.139704" y="160.6917">Pas d'EP</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text115" x="10.501503" y="168.6917">Pas de traitement</text>
+   <rect x="4.7860041" y="150.343" style="fill:none;stroke:#004899;stroke-width:0.5" width="64.588997" height="21.927999" id="rect117"/>
+   <rect x="71.116997" y="150.769" style="fill:#c6cbe8" width="40.493999" height="21.927999" id="rect119"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text121" x="87.083099" y="161.11749">EP</text>
+   <text id="text123" x="74.441505" y="169.11749">
+      <tspan x="74.441505" y="169.11749" style="font-size:7px;font-family:HelveticaNeue-Light" id="tspan125">Traitement*</tspan>
+   </text>
+   <rect x="71.116997" y="150.769" style="fill:none;stroke:#004899;stroke-width:0.5" width="40.493999" height="21.927999" id="rect129"/>
+   <rect x="114.061" y="145.66798" style="fill:#c6cbe8" width="84.856003" height="27.031" id="rect131"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text133" x="116.233" y="155.0667">Si doute ou non disponible</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text135" x="116.7286" y="162.5667">Eliminer une TVP</text>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text137" x="116.7286" y="170.0667">Discuter scintigraphie</text>
+   <rect x="114.061" y="145.66798" style="fill:none;stroke:#004899;stroke-width:0.5" width="84.856003" height="27.031" id="rect139"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text141" x="18.727102" y="185.7191">* Héparine non fractionnée, HBPM ou Fondaparinux</text>
+   <rect x="3.7440119" y="175.339" style="fill:none;stroke:#ffffff;stroke-width:0.5" width="186.478" height="13.99" id="rect143"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="140.474" y1="18.481995" x2="140.474" y2="24.151993" id="line145"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="140.849" y1="38.041992" x2="140.849" y2="43.712006" id="line147"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="200.552" y1="44.095001" x2="65.780998" y2="44.095001" id="line149"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="108.36102" y1="90.392014" x2="29.639002" y2="90.392014" id="line151"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="108.24999" y1="90.443008" x2="108.24999" y2="94.715988" id="line153"/>
+   <polygon style="fill:#004899" points="370.757,299.675 373.059,306.001 375.361,299.675 373.059,301.271 " id="polygon155" transform="translate(-264.809,-206.554)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="153.655" y1="128.50301" x2="52.086998" y2="128.50301" id="line157"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="153.672" y1="128.554" x2="153.672" y2="138.56401" id="line159"/>
+   <polygon style="fill:#004899" points="416.179,343.522 418.481,349.848 420.783,343.522 418.481,345.118 " id="polygon161" transform="translate(-264.809,-206.554)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="108.99801" y1="121.65401" x2="108.99801" y2="145.74199" id="line163"/>
+   <polygon style="fill:#004899" points="371.505,350.702 373.807,357.026 376.109,350.702 373.807,352.296 " id="polygon165" transform="translate(-264.809,-206.554)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="199.384" y1="94.268997" x2="199.384" y2="113.16701" id="line167"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="212.53799" y1="128.851" x2="212.53799" y2="133.12401" id="line169"/>
+   <polygon style="fill:#004899" points="475.045,338.083 477.347,344.409 479.649,338.083 477.347,339.679 " id="polygon171" transform="translate(-264.809,-206.554)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="199.009" y1="103.84099" x2="221.91501" y2="103.84099" id="line173"/>
+   <polygon style="fill:#004899" points="485.131,312.698 491.456,310.395 485.131,308.094 486.725,310.395 " id="polygon175" transform="translate(-264.809,-206.554)"/>
+   <rect x="203.40002" y="158.99001" style="fill:#facfbc" width="26.886999" height="13.24" id="rect177"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text179" x="209.3219" y="168.99449">TVP-</text>
+   <rect x="203.40002" y="158.99001" style="fill:none;stroke:#e3000b;stroke-width:0.5" width="26.886999" height="13.24" id="rect181"/>
+   <rect x="238.36102" y="159.226" style="fill:#facfbc" width="26.886999" height="13.24" id="rect183"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text185" x="243.4781" y="169.2308">TVP+</text>
+   <rect x="238.36102" y="159.226" style="fill:none;stroke:#e3000b;stroke-width:0.5" width="26.886999" height="13.24" id="rect187"/>
+   <rect x="203.87201" y="138.675" style="fill:#fffad1" width="53.108002" height="13.24" id="rect189"/>
+   <text style="font-size:7px;font-family:HelveticaNeue-Light" id="text191" x="209.8082" y="148.67999">Echo Doppler</text>
+   <rect x="203.87201" y="138.675" style="fill:none;stroke:#ffed00;stroke-width:0.5" width="53.108002" height="13.24" id="rect193"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="219.56" y1="152.097" x2="217.133" y2="155.144" id="line195"/>
+   <polygon style="fill:#004899" points="481.135,359.016 478.995,365.399 484.736,361.883 481.942,361.698 " id="polygon197" transform="translate(-264.809,-206.554)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="241.38702" y1="152.66301" x2="243.814" y2="155.089" id="line199"/>
+   <polygon style="fill:#004899" points="505.868,362.143 511.968,364.989 509.123,358.889 508.623,361.643 " id="polygon201" transform="translate(-264.809,-206.554)"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="212.866" y1="172.32201" x2="212.866" y2="176.59499" id="line203"/>
+   <polygon style="fill:#004899" points="475.373,381.554 477.675,387.88 479.977,381.554 477.675,383.15 " id="polygon205" transform="translate(-264.809,-206.554)"/>
+   <rect x="31.432001" y="50.422989" style="fill:#facfbc" width="71.532997" height="13.24" id="rect207"/>
+   <text id="text209" x="33.098701" y="60.428497">
+      <tspan x="33.098701" y="60.428497" style="font-size:7px;font-family:HelveticaNeue-Light" id="tspan211">Faible ou intermédiaire</tspan>
+   </text>
+   <rect x="31.432001" y="50.422989" style="fill:none;stroke:#e3000b;stroke-width:0.5" width="71.532997" height="13.24" id="rect217"/>
+   <line style="fill:none;stroke:#004899;stroke-width:0.5;stroke-miterlimit:1" x1="30.003992" y1="90.150009" x2="30.003992" y2="94.667984" id="line219"/>
+   <polygon style="fill:#004899" points="292.511,299.626 294.813,305.952 297.115,299.626 294.813,301.222 " id="polygon221" transform="translate(-264.809,-206.554)"/>
+</svg>

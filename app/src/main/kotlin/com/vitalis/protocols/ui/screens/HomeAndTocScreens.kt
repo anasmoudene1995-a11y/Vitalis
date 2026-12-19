@@ -271,6 +271,7 @@ fun ChapterDetailScreen(
   onToggleBookmark: (String) -> Unit,
 ) {
   val accentColor = parseHexColor(specialty.colorHex)
+  var expandedSubchapter by remember(specialty.id) { mutableStateOf<String?>(null) }
   Scaffold(
     topBar = {
       TopAppBar(
@@ -315,8 +316,6 @@ fun ChapterDetailScreen(
           specialty.subchapters.forEach { if (!contains(it)) add(it) }
           grouped.keys.forEach { if (!contains(it)) add(it) }
         }
-      var expandedSubchapter by remember(specialty.id) { mutableStateOf<String?>(null) }
-
       if (subchapterNames.isEmpty()) {
         item {
           Column(
