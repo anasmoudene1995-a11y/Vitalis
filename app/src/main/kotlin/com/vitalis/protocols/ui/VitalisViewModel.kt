@@ -2,8 +2,10 @@ package com.vitalis.protocols.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import com.vitalis.protocols.data.AntiInfectieuxEntry
 import com.vitalis.protocols.data.DrugMonograph
 import com.vitalis.protocols.data.HistoryItemKind
+import com.vitalis.protocols.data.KeywordIndexEntry
 import com.vitalis.protocols.data.Protocol
 import com.vitalis.protocols.data.Specialty
 import com.vitalis.protocols.data.ThemeMode
@@ -31,9 +33,21 @@ class VitalisViewModel(application: Application) : AndroidViewModel(application)
 
   fun drugById(id: String): DrugMonograph? = repository.drugById(id)
 
+  fun articleHtml(articleId: Int): String? = repository.articleHtml(articleId)
+
+  fun articleHtmlResolved(articleId: Int): String? = repository.articleHtmlResolved(articleId)
+
+  fun figureSvgByName(nom: String): String? = repository.figureByNom(nom)?.contenu
+
+  fun tableHtmlByName(nom: String): String? = repository.tableByNom(nom)?.contenu
+
   fun searchProtocols(query: String): List<Protocol> = repository.searchProtocols(query)
 
   fun searchDrugs(query: String): List<DrugMonograph> = repository.searchDrugs(query)
+
+  fun searchKeywords(query: String): List<KeywordIndexEntry> = repository.searchKeywords(query)
+
+  fun antiInfectieuxEntries(): List<AntiInfectieuxEntry> = repository.antiInfectieuxEntries()
 
   fun toggleBookmark(protocolId: String) = preferences.toggleBookmark(protocolId)
 
@@ -70,4 +84,8 @@ class VitalisViewModel(application: Application) : AndroidViewModel(application)
   fun clearHistory() = preferences.clearHistory()
 
   fun setThemeMode(mode: ThemeMode) = preferences.setThemeMode(mode)
+
+  fun toggleLightDark(isCurrentlyDark: Boolean) {
+    preferences.setThemeMode(if (isCurrentlyDark) ThemeMode.LIGHT else ThemeMode.DARK)
+  }
 }

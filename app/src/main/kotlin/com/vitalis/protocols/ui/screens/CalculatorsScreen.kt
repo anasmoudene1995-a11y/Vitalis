@@ -16,8 +16,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Medication
-import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -77,7 +77,7 @@ fun CalculatorsScreen(
         title = { Text("Medi-Calculs", fontWeight = FontWeight.SemiBold) },
         navigationIcon = {
           IconButton(onClick = onOpenDrawer) {
-            Icon(Icons.Rounded.Menu, contentDescription = "Ouvrir le menu")
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Retour")
           }
         },
         colors =

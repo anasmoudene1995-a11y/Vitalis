@@ -5,6 +5,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object HomeKey : NavKey
 
+@Serializable data object DrugsKey : NavKey
+
+@Serializable data object KeywordsKey : NavKey
+
+@Serializable data object AntiInfectieuxKey : NavKey
+
 @Serializable data object TechniquesKey : NavKey
 
 @Serializable data class ChapterDetailKey(val specialtyId: String) : NavKey
@@ -20,8 +26,6 @@ import kotlinx.serialization.Serializable
 @Serializable data object BookmarksKey : NavKey
 
 @Serializable data object HistoryKey : NavKey
-
-@Serializable data object AntiInfectieuxKey : NavKey
 
 @Serializable data object HelpKey : NavKey
 

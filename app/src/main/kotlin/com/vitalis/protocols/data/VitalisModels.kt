@@ -65,6 +65,7 @@ data class Protocol(
   val diagrams: List<ProtocolDiagram> = emptyList(),
   val dosageTable: List<DosageRow> = emptyList(),
   val linkedDrugIds: List<String> = emptyList(),
+  val sourceArticleId: Int? = null,
 )
 
 @Serializable

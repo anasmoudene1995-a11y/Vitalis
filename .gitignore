@@ -14,7 +14,16 @@
 .cxx
 local.properties
 /docs/
+/mapar_source/
+/mapar_vitalis_content.json
 /.vitalis_backups/
+/preview/app/
+/preview/mapar/
+/build_log.txt
+/check_291.py
+/check_sizes.py
+/install_jdk17.ps1
+/WORKSUMMARY.md
 __pycache__/
 *.pyc
 /preview/*.zip

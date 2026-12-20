@@ -10,38 +10,56 @@ import com.vitalis.protocols.data.ThemeMode
 
 private val DarkColorScheme =
   darkColorScheme(
-    primary = CyanBright,
-    onPrimary = NavyDeep,
-    primaryContainer = NavySurface,
-    onPrimaryContainer = Color.White,
-    secondary = CyanAccent,
-    onSecondary = Color.White,
+    primary = TealClinicalLight,
+    onPrimary = Color(0xFF042F2E),
+    primaryContainer = TealTintDark,
+    onPrimaryContainer = Color(0xFFCCFBF1),
+    secondary = TealClinicalLight,
+    onSecondary = Color(0xFF042F2E),
+    secondaryContainer = Color(0xFF1E293B),
+    onSecondaryContainer = Color(0xFF99F6E4),
+    tertiary = UrgencesRed,
+    onTertiary = Color.White,
     background = DarkBackground,
     onBackground = DarkOnSurface,
     surface = DarkSurface,
     onSurface = DarkOnSurface,
     surfaceVariant = DarkSurfaceVariant,
     onSurfaceVariant = DarkOnSurfaceMuted,
+    surfaceContainerLowest = Color(0xFF0B1120),
+    surfaceContainerLow = Color(0xFF162033),
+    surfaceContainer = DarkSurface,
+    surfaceContainerHigh = Color(0xFF273449),
+    surfaceContainerHighest = Color(0xFF334155),
     outline = DarkOutline,
-    outlineVariant = NavyBorder,
+    outlineVariant = DarkOutline,
     error = Color(0xFFF87171),
-    onError = NavyDeep,
+    onError = Color(0xFF450A0A),
   )
 
 private val LightColorScheme =
   lightColorScheme(
-    primary = NavyPrimary,
+    primary = TealClinical,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD1FAF0),
-    onPrimaryContainer = NavyDeep,
-    secondary = CyanAccent,
+    primaryContainer = Color(0xFFCCFBF1),
+    onPrimaryContainer = Color(0xFF0F766E),
+    secondary = TealClinical,
     onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE6F4F1),
+    onSecondaryContainer = Color(0xFF0F766E),
+    tertiary = UrgencesRed,
+    onTertiary = Color.White,
     background = LightBackground,
     onBackground = LightOnSurface,
     surface = LightSurface,
     onSurface = LightOnSurface,
     surfaceVariant = LightSurfaceVariant,
     onSurfaceVariant = LightOnSurfaceMuted,
+    surfaceContainerLowest = LightSurface,
+    surfaceContainerLow = Color(0xFFF8FAFC),
+    surfaceContainer = LightSurface,
+    surfaceContainerHigh = Color(0xFFEEF2F6),
+    surfaceContainerHighest = Color(0xFFE2E8F0),
     outline = LightOutline,
     outlineVariant = LightOutline,
     error = DangerRed,
@@ -49,17 +67,19 @@ private val LightColorScheme =
   )
 
 @Composable
+fun isVitalisDark(themeMode: ThemeMode): Boolean =
+  when (themeMode) {
+    ThemeMode.SYSTEM -> isSystemInDarkTheme()
+    ThemeMode.LIGHT -> false
+    ThemeMode.DARK -> true
+  }
+
+@Composable
 fun VitalisTheme(
   themeMode: ThemeMode = ThemeMode.SYSTEM,
   content: @Composable () -> Unit,
 ) {
-  val isDark =
-    when (themeMode) {
-      ThemeMode.SYSTEM -> isSystemInDarkTheme()
-      ThemeMode.LIGHT -> false
-      ThemeMode.DARK -> true
-    }
-
+  val isDark = isVitalisDark(themeMode)
   MaterialTheme(
     colorScheme = if (isDark) DarkColorScheme else LightColorScheme,
     typography = Typography,
