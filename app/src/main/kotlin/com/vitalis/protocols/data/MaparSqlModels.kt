@@ -244,7 +244,6 @@ fun SQLiteDatabase.queryArticle(): List<ArticleRow> {
       "titre_article",
       "titrebrut_article",
       "brut_article",
-      "texte_article",
       "prempage_article",
       "derpage_article",
     )
@@ -257,7 +256,7 @@ fun SQLiteDatabase.queryArticle(): List<ArticleRow> {
 }
 
 fun SQLiteDatabase.queryTable(): List<TableRow> {
-  val cols = arrayOf("id_tableau", "nom_tableau", "titre_tableau", "contenu_tableau")
+  val cols = arrayOf("id_tableau", "nom_tableau", "titre_tableau")
   val present = cols.filter { columnExists(this, "art_tableau", it) }.joinToString(", ")
   return rawQuery("SELECT $present FROM art_tableau ORDER BY id_tableau", null).use { c ->
     c.mapRows { it.mapTable() }
@@ -265,8 +264,46 @@ fun SQLiteDatabase.queryTable(): List<TableRow> {
 }
 
 fun SQLiteDatabase.queryFigure(): List<FigureRow> =
-  rawQuery("SELECT id_figure, nom_figure, contenu_figure FROM art_figure ORDER BY id_figure", null)
+  rawQuery("SELECT id_figure, nom_figure FROM art_figure ORDER BY id_figure", null)
     .use { c -> c.mapRows { it.mapFigure() } }
+
+fun SQLiteDatabase.queryArticleText(articleId: Int): String? =
+  queryLargeTextChunked("art_article", "id_article", "texte_article", articleId)
+
+fun SQLiteDatabase.queryTableContent(tableId: Int): String? =
+  queryLargeTextChunked("art_tableau", "id_tableau", "contenu_tableau", tableId)
+
+fun SQLiteDatabase.queryFigureContent(figureId: Int): String? =
+  queryLargeTextChunked("art_figure", "id_figure", "contenu_figure", figureId)
+
+private fun SQLiteDatabase.queryLargeTextChunked(
+  table: String,
+  idColumn: String,
+  textColumn: String,
+  id: Int,
+  chunkSize: Int = 350_000,
+): String? {
+  if (!columnExists(this, table, textColumn)) return null
+  val sb = StringBuilder()
+  var offset = 1
+  val idArg = id.toString()
+  while (true) {
+    val chunk =
+      rawQuery(
+          "SELECT substr($textColumn, ?, ?) FROM $table WHERE $idColumn = ?",
+          arrayOf(offset.toString(), chunkSize.toString(), idArg),
+        )
+        .use { c ->
+          if (!c.moveToFirst() || c.isNull(0)) null else c.getString(0)
+        }
+    if (chunk.isNullOrEmpty()) break
+    sb.append(chunk)
+    val cpCount = chunk.codePointCount(0, chunk.length)
+    if (cpCount < chunkSize) break
+    offset += cpCount
+  }
+  return sb.toString().takeIf { it.isNotEmpty() }
+}
 
 fun SQLiteDatabase.queryAntiInfectieux(): List<AntiInfectieuxRow> {
   val cols =

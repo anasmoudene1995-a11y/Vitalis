@@ -2,27 +2,61 @@ package com.vitalis.protocols.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import com.vitalis.protocols.data.AntiInfectieuxEntry
 import com.vitalis.protocols.data.DrugMonograph
 import com.vitalis.protocols.data.HistoryItemKind
 import com.vitalis.protocols.data.KeywordIndexEntry
 import com.vitalis.protocols.data.Protocol
+import com.vitalis.protocols.data.ProtocolDiagram
 import com.vitalis.protocols.data.Specialty
 import com.vitalis.protocols.data.ThemeMode
 import com.vitalis.protocols.data.UserPrefsState
 import com.vitalis.protocols.data.VitalisCatalog
 import com.vitalis.protocols.data.VitalisPreferences
 import com.vitalis.protocols.data.VitalisRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+sealed interface VitalisLoadState {
+  data object Loading : VitalisLoadState
+
+  data class Ready(val catalog: VitalisCatalog) : VitalisLoadState
+
+  data class Error(val message: String) : VitalisLoadState
+}
 
 class VitalisViewModel(application: Application) : AndroidViewModel(application) {
   private val repository = VitalisRepository(application.applicationContext)
   private val preferences = VitalisPreferences(application.applicationContext)
 
+  private val _loadState = MutableStateFlow<VitalisLoadState>(VitalisLoadState.Loading)
+  val loadState: StateFlow<VitalisLoadState> = _loadState.asStateFlow()
+
   val catalog: VitalisCatalog
     get() = repository.catalog
 
   val prefsState: StateFlow<UserPrefsState> = preferences.state
+
+  init {
+    loadCatalog()
+  }
+
+  fun loadCatalog() {
+    _loadState.value = VitalisLoadState.Loading
+    viewModelScope.launch(Dispatchers.IO) {
+      runCatching { repository.catalog }
+        .onSuccess { cat -> _loadState.value = VitalisLoadState.Ready(cat) }
+        .onFailure { err ->
+          _loadState.value =
+            VitalisLoadState.Error(err.localizedMessage ?: err::class.java.simpleName)
+        }
+    }
+  }
 
   fun specialtyById(id: String): Specialty? = repository.specialtyById(id)
 
@@ -36,6 +70,19 @@ class VitalisViewModel(application: Application) : AndroidViewModel(application)
   fun articleHtml(articleId: Int): String? = repository.articleHtml(articleId)
 
   fun articleHtmlResolved(articleId: Int): String? = repository.articleHtmlResolved(articleId)
+
+  suspend fun loadArticleDetails(articleId: Int): Pair<String?, List<ProtocolDiagram>> =
+    withContext(Dispatchers.IO) {
+      val html = repository.articleHtmlResolved(articleId)
+      val diagrams = repository.diagramsForHtml(html)
+      html to diagrams
+    }
+
+  suspend fun loadFigureSvg(nom: String): String? =
+    withContext(Dispatchers.IO) { repository.figureByNom(nom)?.contenu }
+
+  suspend fun loadTableHtml(nom: String): String? =
+    withContext(Dispatchers.IO) { repository.tableByNom(nom)?.contenu }
 
   fun figureSvgByName(nom: String): String? = repository.figureByNom(nom)?.contenu
 

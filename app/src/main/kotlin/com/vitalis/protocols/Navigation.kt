@@ -1,28 +1,45 @@
 package com.vitalis.protocols
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.FormatListBulleted
 import androidx.compose.material.icons.rounded.Biotech
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Medication
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.vitalis.protocols.ui.VitalisLoadState
 import com.vitalis.protocols.ui.VitalisViewModel
 import com.vitalis.protocols.ui.screens.AboutScreen
 import com.vitalis.protocols.ui.screens.AntiInfectieuxScreen
@@ -38,15 +55,89 @@ import com.vitalis.protocols.ui.screens.IndexScreen
 import com.vitalis.protocols.ui.screens.KeywordsScreen
 import com.vitalis.protocols.ui.screens.ProtocolReaderScreen
 import com.vitalis.protocols.ui.screens.TechniquesScreen
+import com.vitalis.protocols.ui.theme.AzureBlue
 import com.vitalis.protocols.ui.theme.isVitalisDark
 
 @Composable
 fun VitalisNavigation(viewModel: VitalisViewModel) {
-  val backStack = rememberNavBackStack(HomeKey)
+  val loadState by viewModel.loadState.collectAsState()
   val prefs by viewModel.prefsState.collectAsState()
-  val catalog = viewModel.catalog
   val isDark = isVitalisDark(prefs.themeMode)
   val onToggleTheme = { viewModel.toggleLightDark(isDark) }
+
+  when (val state = loadState) {
+    VitalisLoadState.Loading -> {
+      Surface(modifier = Modifier.fillMaxSize(), color = AzureBlue) {
+        Column(
+          modifier = Modifier.fillMaxSize().padding(32.dp),
+          horizontalAlignment = Alignment.CenterHorizontally,
+          verticalArrangement = Arrangement.Center,
+        ) {
+          Icon(
+            painter = painterResource(R.drawable.logo_vitalis_ecg),
+            contentDescription = null,
+            tint = Color.White,
+            modifier = Modifier.size(64.dp),
+          )
+          Spacer(modifier = Modifier.height(14.dp))
+          Text(
+            text = "Vitalis",
+            fontSize = 28.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = Color.White,
+          )
+          Text(
+            text = "By Dr MOUDENE Anas",
+            fontSize = 12.sp,
+            color = Color.White.copy(alpha = 0.85f),
+          )
+          Spacer(modifier = Modifier.height(24.dp))
+          CircularProgressIndicator(
+            color = Color.White,
+            strokeWidth = 3.dp,
+            modifier = Modifier.size(32.dp),
+          )
+          Spacer(modifier = Modifier.height(12.dp))
+          Text(
+            text = "Préparation de la base clinique…",
+            fontSize = 13.sp,
+            color = Color.White.copy(alpha = 0.9f),
+            textAlign = TextAlign.Center,
+          )
+        }
+      }
+      return
+    }
+    is VitalisLoadState.Error -> {
+      Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+          Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+          ) {
+            Text(
+              text = "Impossible d’ouvrir la base Vitalis",
+              style = MaterialTheme.typography.titleMedium,
+              fontWeight = FontWeight.Bold,
+              textAlign = TextAlign.Center,
+            )
+            Text(
+              text = state.message,
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              textAlign = TextAlign.Center,
+            )
+            Button(onClick = viewModel::loadCatalog) { Text("Réessayer") }
+          }
+        }
+      }
+      return
+    }
+    is VitalisLoadState.Ready -> Unit
+  }
+
+  val catalog = (loadState as VitalisLoadState.Ready).catalog
+  val backStack = rememberNavBackStack(HomeKey)
 
   val currentKey: NavKey = backStack.lastOrNull() ?: HomeKey
 

@@ -58,7 +58,7 @@ class VitalisRepository(private val context: Context) {
   fun figureCount(): Int = data.figures.size
 
   fun articleHtml(articleId: Int): String? =
-    data.articles.firstOrNull { it.id == articleId }?.texte
+    helper.openReadOnly().use { db -> db.queryArticleText(articleId) }
 
   /**
    * Retourne le HTML de l'article en remplaçant les éventuels PNG absents des assets
@@ -84,6 +84,37 @@ class VitalisRepository(private val context: Context) {
     }
   }
 
+  /** Extrait à la volée les références de schémas/tableaux présentes dans le HTML de l'article. */
+  fun diagramsForHtml(html: String?): List<ProtocolDiagram> {
+    if (html.isNullOrBlank()) return emptyList()
+    val tableDiagrams =
+      data.tables.mapNotNull { t ->
+        val nom = t.nom
+        val matched =
+          (!nom.isNullOrBlank() && html.contains(nom)) || html.contains("table/${t.id}.png")
+        if (!matched) return@mapNotNull null
+        val assetName = nom ?: t.id.toString()
+        ProtocolDiagram(
+          id = "tbl_${t.id}",
+          title = t.titre ?: nom ?: "Tableau ${t.id}",
+          asset = "assets/2022/table/$assetName.png",
+        )
+      }
+    val figureDiagrams =
+      data.figures.mapNotNull { f ->
+        val nom = f.nom
+        if (nom.isNullOrBlank() || (!html.contains("figure/$nom") && !html.contains(nom))) {
+          return@mapNotNull null
+        }
+        ProtocolDiagram(
+          id = "fig_${f.id}",
+          title = nom,
+          asset = nom,
+        )
+      }
+    return tableDiagrams + figureDiagrams
+  }
+
   private fun assetExists(path: String): Boolean =
     runCatching {
       context.assets.open(path).close()
@@ -99,11 +130,19 @@ class VitalisRepository(private val context: Context) {
 
   fun figureList(): List<FigureRow> = data.figures
 
-  fun figureByNom(nom: String): FigureRow? =
-    data.figures.firstOrNull { it.nom.equals(nom, ignoreCase = true) }
+  fun figureByNom(nom: String): FigureRow? {
+    val row = data.figures.firstOrNull { it.nom.equals(nom, ignoreCase = true) } ?: return null
+    val svg = row.contenu ?: helper.openReadOnly().use { db -> db.queryFigureContent(row.id) }
+    return row.copy(contenu = svg)
+  }
 
-  fun tableByNom(nom: String): TableRow? =
-    data.tables.firstOrNull { it.nom.equals(nom, ignoreCase = true) || it.id.toString() == nom }
+  fun tableByNom(nom: String): TableRow? {
+    val row =
+      data.tables.firstOrNull { it.nom.equals(nom, ignoreCase = true) || it.id.toString() == nom }
+        ?: return null
+    val content = row.contenu ?: helper.openReadOnly().use { db -> db.queryTableContent(row.id) }
+    return row.copy(contenu = content)
+  }
 
   val catalog: VitalisCatalog by lazy {
     VitalisCatalog(
@@ -155,6 +194,8 @@ class VitalisRepository(private val context: Context) {
     val chapterById = data.chapters.associateBy { it.id }
     val rootSpecialtyById = specialties.associateBy { it.id }
     val motsById = mots.associateBy { it.idMot }
+    val articleMotsByArticle = data.articleMots.groupBy { it.idArticle }
+    val articleMedsByArticle = data.articleMeds.groupBy { it.idArticle }
 
     fun findRootChapter(chap: Chapter?): Chapter? {
       var cur = chap ?: return null
@@ -186,7 +227,6 @@ class VitalisRepository(private val context: Context) {
           else -> ""
         }
 
-      val texte = article.texte ?: ""
       val plainBlocks =
         (article.brut ?: "")
           .lineSequence()
@@ -196,39 +236,9 @@ class VitalisRepository(private val context: Context) {
           .mapIndexed { idx, line -> ProtocolBlock(id = "b_${article.id}_$idx", text = line) }
           .toList()
 
-      val linkedTables =
-        data.tables.filter { t ->
-          val nom = t.nom
-          (!nom.isNullOrBlank() && texte.contains(nom)) ||
-            texte.contains("table/${t.id}.png")
-        }
-      val tableDiagrams =
-        linkedTables.map { t ->
-          val assetName = t.nom ?: t.id.toString()
-          ProtocolDiagram(
-            id = "tbl_${t.id}",
-            title = t.titre ?: t.nom ?: "Tableau ${t.id}",
-            asset = "assets/2022/table/$assetName.png",
-          )
-        }
-
-      val linkedFigures =
-        data.figures.filter { f ->
-          val nom = f.nom
-          !nom.isNullOrBlank() && (texte.contains("figure/$nom") || texte.contains(nom))
-        }
-      val figureDiagrams =
-        linkedFigures.map { f ->
-          ProtocolDiagram(
-            id = "fig_${f.id}",
-            title = f.nom ?: "Figure ${f.id}",
-            asset = f.nom ?: "Figure ${f.id}",
-          )
-        }
-
       val keywords =
-        data.articleMots
-          .filter { it.idArticle == article.id }
+        articleMotsByArticle[article.id]
+          .orEmpty()
           .mapNotNull { am ->
             val base = motsById[am.idMot]?.let { it.designe?.takeIf(String::isNotBlank) ?: it.mot }
             listOfNotNull(base, am.precisionMot?.takeIf { it.isNotBlank() && !it.equals("none", true) })
@@ -260,11 +270,11 @@ class VitalisRepository(private val context: Context) {
         sections =
           if (plainBlocks.isNotEmpty()) listOf(ProtocolSection(id = "s_${article.id}", heading = titre, blocks = plainBlocks))
           else emptyList(),
-        diagrams = tableDiagrams + figureDiagrams,
+        diagrams = emptyList(),
         dosageTable = emptyList(),
         linkedDrugIds =
-          data.articleMeds
-            .filter { it.idArticle == article.id }
+          articleMedsByArticle[article.id]
+            .orEmpty()
             .map { "med_${it.idMed}" }
             .distinct(),
         sourceArticleId = article.id,

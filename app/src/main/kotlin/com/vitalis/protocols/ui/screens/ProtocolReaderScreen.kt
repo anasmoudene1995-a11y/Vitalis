@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.TextDecrease
 import androidx.compose.material.icons.rounded.TextIncrease
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,7 +41,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vitalis.protocols.data.DrugMonograph
 import com.vitalis.protocols.data.Protocol
+import com.vitalis.protocols.data.ProtocolDiagram
 import com.vitalis.protocols.data.Specialty
 import com.vitalis.protocols.ui.VitalisViewModel
 import com.vitalis.protocols.ui.theme.AlertRedBorderDark
@@ -62,6 +66,13 @@ import com.vitalis.protocols.ui.theme.AlertRedTextLight
 import com.vitalis.protocols.ui.theme.HighlightAmberDark
 import com.vitalis.protocols.ui.theme.HighlightAmberLight
 import com.vitalis.protocols.ui.theme.chapterClinicalAccent
+import kotlinx.coroutines.launch
+
+private data class ArticleLoadState(
+  val loaded: Boolean,
+  val html: String?,
+  val diagrams: List<ProtocolDiagram>,
+)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -90,10 +101,25 @@ fun ProtocolReaderScreen(
   val headerColor =
     if (specialty != null) chapterClinicalAccent(specialty.id, specialty.name)
     else MaterialTheme.colorScheme.primary
-  val articleHtml =
-    remember(protocol.id, protocol.sourceArticleId) {
-      viewModel?.let { vm -> protocol.sourceArticleId?.let { vm.articleHtmlResolved(it) } }
+  val scope = rememberCoroutineScope()
+  val articleState by
+    produceState(
+      initialValue = ArticleLoadState(loaded = protocol.sourceArticleId == null || viewModel == null, html = null, diagrams = protocol.diagrams),
+      protocol.id,
+      protocol.sourceArticleId,
+    ) {
+      val sid = protocol.sourceArticleId
+      val vm = viewModel
+      value =
+        if (sid != null && vm != null) {
+          val (html, diags) = vm.loadArticleDetails(sid)
+          ArticleLoadState(loaded = true, html = html, diagrams = diags.ifEmpty { protocol.diagrams })
+        } else {
+          ArticleLoadState(loaded = true, html = null, diagrams = protocol.diagrams)
+        }
     }
+  val articleHtml = articleState.html
+  val resolvedDiagrams = articleState.diagrams
 
   var zoomModal by remember { mutableStateOf<Pair<String, String>?>(null) }
 
@@ -149,20 +175,22 @@ fun ProtocolReaderScreen(
                 )
               }
             }
-            if (protocol.diagrams.isNotEmpty() || linkedDrugs.isNotEmpty()) {
+            if (resolvedDiagrams.isNotEmpty() || linkedDrugs.isNotEmpty()) {
               Row(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
               ) {
-                if (protocol.diagrams.isNotEmpty()) {
-                  val firstDiag = protocol.diagrams.first()
+                if (resolvedDiagrams.isNotEmpty()) {
+                  val firstDiag = resolvedDiagrams.first()
                   AssistChip(
                     onClick = {
-                      val content =
-                        viewModel?.figureSvgByName(firstDiag.title)
-                          ?: viewModel?.tableHtmlByName(firstDiag.title.removePrefix("Tableau "))
-                          ?: """<img src="${firstDiag.asset}" style="max-width:100%">"""
-                      zoomModal = firstDiag.title to content
+                      scope.launch {
+                        val content =
+                          viewModel?.loadFigureSvg(firstDiag.title)
+                            ?: viewModel?.loadTableHtml(firstDiag.title.removePrefix("Tableau "))
+                            ?: """<img src="${firstDiag.asset}" style="max-width:100%">"""
+                        zoomModal = firstDiag.title to content
+                      }
                     },
                     label = { Text("Schéma") },
                     leadingIcon = {
@@ -183,47 +211,58 @@ fun ProtocolReaderScreen(
       }
     },
   ) { innerPadding ->
-    if (!articleHtml.isNullOrBlank()) {
+    if (!articleState.loaded) {
+      Box(
+        modifier = Modifier.fillMaxSize().padding(innerPadding),
+        contentAlignment = Alignment.Center,
+      ) {
+        CircularProgressIndicator()
+      }
+    } else if (!articleHtml.isNullOrBlank()) {
       Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
         MaparArticleWebView(
           htmlBody = articleHtml,
           fontScale = fontScale,
           isDark = isDark,
           onFigureClick = { figureKey ->
-            val svg =
-              if (figureKey.startsWith("mapar://inline_svg/")) {
-                val idx = figureKey.removePrefix("mapar://inline_svg/").toIntOrNull() ?: 0
-                val svgs = Regex("""<svg[\s\S]*?</svg>""", RegexOption.IGNORE_CASE).findAll(articleHtml).toList()
-                svgs.getOrNull(idx)?.value
-              } else {
-                viewModel?.figureSvgByName(figureKey)
-                  ?: protocol.diagrams.firstOrNull {
-                    it.title.equals(figureKey, ignoreCase = true) ||
-                      it.asset.contains(figureKey, ignoreCase = true)
-                  }?.asset
+            scope.launch {
+              val svg =
+                if (figureKey.startsWith("mapar://inline_svg/")) {
+                  val idx = figureKey.removePrefix("mapar://inline_svg/").toIntOrNull() ?: 0
+                  val svgs = Regex("""<svg[\s\S]*?</svg>""", RegexOption.IGNORE_CASE).findAll(articleHtml).toList()
+                  svgs.getOrNull(idx)?.value
+                } else {
+                  viewModel?.loadFigureSvg(figureKey)
+                    ?: resolvedDiagrams.firstOrNull {
+                      it.title.equals(figureKey, ignoreCase = true) ||
+                        it.asset.contains(figureKey, ignoreCase = true)
+                    }?.asset
+                }
+              if (!svg.isNullOrBlank()) {
+                val body =
+                  if (svg.trimStart().startsWith("<svg", ignoreCase = true)) svg
+                  else """<img src="$svg">"""
+                zoomModal = (figureKey.takeIf { !it.startsWith("mapar://") } ?: protocol.title) to body
               }
-            if (!svg.isNullOrBlank()) {
-              val body =
-                if (svg.trimStart().startsWith("<svg", ignoreCase = true)) svg
-                else """<img src="$svg">"""
-              zoomModal = (figureKey.takeIf { !it.startsWith("mapar://") } ?: protocol.title) to body
             }
           },
           onTableClick = { tableKey ->
-            val htmlTbl =
-              if (tableKey.startsWith("mapar://inline_table/")) {
-                val idx = tableKey.removePrefix("mapar://inline_table/").toIntOrNull() ?: 0
-                val matches =
-                  Regex("""<div class="table-responsive"[\s\S]*?</table>\s*</div>""", RegexOption.IGNORE_CASE)
-                    .findAll(articleHtml)
-                    .toList()
-                matches.getOrNull(idx)?.value
-              } else {
-                viewModel?.tableHtmlByName(tableKey)
-                  ?: """<img src="assets/2022/table/$tableKey.png">"""
+            scope.launch {
+              val htmlTbl =
+                if (tableKey.startsWith("mapar://inline_table/")) {
+                  val idx = tableKey.removePrefix("mapar://inline_table/").toIntOrNull() ?: 0
+                  val matches =
+                    Regex("""<div class="table-responsive"[\s\S]*?</table>\s*</div>""", RegexOption.IGNORE_CASE)
+                      .findAll(articleHtml)
+                      .toList()
+                  matches.getOrNull(idx)?.value
+                } else {
+                  viewModel?.loadTableHtml(tableKey)
+                    ?: """<img src="assets/2022/table/$tableKey.png">"""
+                }
+              if (!htmlTbl.isNullOrBlank()) {
+                zoomModal = "Tableau ${tableKey.takeIf { !it.startsWith("mapar://") } ?: ""}".trim() to htmlTbl
               }
-            if (!htmlTbl.isNullOrBlank()) {
-              zoomModal = "Tableau ${tableKey.takeIf { !it.startsWith("mapar://") } ?: ""}".trim() to htmlTbl
             }
           },
         )

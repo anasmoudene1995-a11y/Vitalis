@@ -16,18 +16,27 @@ class MaparDatabaseHelper private constructor(
 ) {
   private val appContext: Context = context.applicationContext
 
-  /** Copie la base depuis les assets vers files/ si absente ou vide. */
-  fun ensureDatabase(): File {
-    val target = File(appContext.filesDir, dbFileName)
-    if (!target.exists() || target.length() == 0L) {
-      appContext.assets.open("databases/$dbFileName").use { input ->
-        target.outputStream().use { output ->
-          input.copyTo(output)
+  /** Copie la base depuis les assets vers files/ de manière atomique et sécurisée. */
+  fun ensureDatabase(): File =
+    synchronized(copyLock) {
+      val target = File(appContext.filesDir, dbFileName)
+      if (!target.exists() || target.length() < MIN_VALID_DB_BYTES) {
+        val temp = File(appContext.filesDir, "$dbFileName.tmp")
+        if (temp.exists()) temp.delete()
+        appContext.assets.open("databases/$dbFileName").use { input ->
+          temp.outputStream().use { output ->
+            input.copyTo(output)
+            output.flush()
+          }
+        }
+        if (target.exists()) target.delete()
+        if (!temp.renameTo(target)) {
+          temp.copyTo(target, overwrite = true)
+          temp.delete()
         }
       }
+      target
     }
-    return target
-  }
 
   /** Ouvre la base copiée dans files/ en lecture seule. */
   fun openReadOnly(): SQLiteDatabase {
@@ -36,6 +45,9 @@ class MaparDatabaseHelper private constructor(
   }
 
   companion object {
+    private const val MIN_VALID_DB_BYTES = 1_000_000L
+    private val copyLock = Any()
+
     @Volatile private var instance: MaparDatabaseHelper? = null
 
     fun getInstance(context: Context, dbFileName: String = "protoc2022.db"): MaparDatabaseHelper {
