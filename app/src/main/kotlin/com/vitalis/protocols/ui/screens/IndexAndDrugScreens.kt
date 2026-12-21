@@ -290,8 +290,8 @@ fun KeywordsScreen(
     containerColor = MaterialTheme.colorScheme.background,
     topBar = {
       VitalisMobileTopBar(
-        title = "Index",
-        subtitle = "${entries.size} mots-clés",
+        title = "Mots-clés",
+        subtitle = "${entries.size} entrées",
         isDark = isDark,
         onToggleTheme = onToggleTheme,
       )

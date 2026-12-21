@@ -102,64 +102,80 @@ fun ProtocolReaderScreen(
     topBar = {
       VitalisMobileTopBar(
         title = protocol.title,
-        subtitle = protocol.updatedTag.ifBlank { specialty?.name },
+        subtitle = null,
         showBack = true,
         onBack = onBack,
         containerColor = headerColor,
         contentColor = Color.White,
         isDark = isDark,
         onToggleTheme = onToggleTheme,
-        extraActions = {
-          IconButton(onClick = onDecreaseFont) {
-            Icon(Icons.Rounded.TextDecrease, contentDescription = "Réduire le texte (A−)")
-          }
-          IconButton(onClick = onIncreaseFont) {
-            Icon(Icons.Rounded.TextIncrease, contentDescription = "Agrandir le texte (A+)")
-          }
-          IconButton(onClick = onToggleBookmark) {
-            Icon(
-              imageVector = if (isBookmarked) Icons.Rounded.Star else Icons.Outlined.StarBorder,
-              contentDescription = "Favori",
-              tint = if (isBookmarked) Color(0xFFFDE047) else Color.White,
-            )
-          }
-        },
       )
     },
     bottomBar = {
-      if (linkedDrugs.isNotEmpty() || protocol.diagrams.isNotEmpty()) {
-        Surface(
-          color = MaterialTheme.colorScheme.surfaceContainer,
-          tonalElevation = 2.dp,
-        ) {
-          Column(modifier = Modifier.fillMaxWidth().navigationBarsPadding()) {
-            HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
+      Surface(
+        color = MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp,
+      ) {
+        Column(modifier = Modifier.fillMaxWidth().navigationBarsPadding()) {
+          HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
+          Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
             Row(
-              modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
-              horizontalArrangement = Arrangement.spacedBy(8.dp),
+              horizontalArrangement = Arrangement.spacedBy(4.dp),
               verticalAlignment = Alignment.CenterVertically,
             ) {
-              if (protocol.diagrams.isNotEmpty()) {
-                val firstDiag = protocol.diagrams.first()
-                AssistChip(
-                  onClick = {
-                    val content =
-                      viewModel?.figureSvgByName(firstDiag.title)
-                        ?: viewModel?.tableHtmlByName(firstDiag.title.removePrefix("Tableau "))
-                        ?: """<img src="${firstDiag.asset}" style="max-width:100%">"""
-                    zoomModal = firstDiag.title to content
-                  },
-                  label = { Text("Zoom schéma / tableau") },
-                  leadingIcon = {
-                    Icon(Icons.Rounded.Fullscreen, contentDescription = null, modifier = Modifier.size(18.dp))
-                  },
+              IconButton(onClick = onDecreaseFont) {
+                Icon(
+                  imageVector = Icons.Rounded.TextDecrease,
+                  contentDescription = "Réduire le texte (A−)",
+                  tint = MaterialTheme.colorScheme.onSurface,
                 )
               }
-              linkedDrugs.take(2).forEach { drug ->
-                AssistChip(
-                  onClick = { onOpenDrug(drug.id) },
-                  label = { Text(drug.dci, maxLines = 1) },
+              IconButton(onClick = onIncreaseFont) {
+                Icon(
+                  imageVector = Icons.Rounded.TextIncrease,
+                  contentDescription = "Agrandir le texte (A+)",
+                  tint = MaterialTheme.colorScheme.onSurface,
                 )
+              }
+              IconButton(onClick = onToggleBookmark) {
+                Icon(
+                  imageVector = if (isBookmarked) Icons.Rounded.Star else Icons.Outlined.StarBorder,
+                  contentDescription = "Favori",
+                  tint = if (isBookmarked) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurface,
+                )
+              }
+            }
+            if (protocol.diagrams.isNotEmpty() || linkedDrugs.isNotEmpty()) {
+              Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                if (protocol.diagrams.isNotEmpty()) {
+                  val firstDiag = protocol.diagrams.first()
+                  AssistChip(
+                    onClick = {
+                      val content =
+                        viewModel?.figureSvgByName(firstDiag.title)
+                          ?: viewModel?.tableHtmlByName(firstDiag.title.removePrefix("Tableau "))
+                          ?: """<img src="${firstDiag.asset}" style="max-width:100%">"""
+                      zoomModal = firstDiag.title to content
+                    },
+                    label = { Text("Schéma") },
+                    leadingIcon = {
+                      Icon(Icons.Rounded.Fullscreen, contentDescription = null, modifier = Modifier.size(18.dp))
+                    },
+                  )
+                }
+                linkedDrugs.take(1).forEach { drug ->
+                  AssistChip(
+                    onClick = { onOpenDrug(drug.id) },
+                    label = { Text(drug.dci, maxLines = 1) },
+                  )
+                }
               }
             }
           }

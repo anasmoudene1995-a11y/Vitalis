@@ -1,61 +1,68 @@
 package com.vitalis.protocols.ui.theme
 
+import androidx.annotation.DrawableRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Air
+import androidx.compose.material.icons.rounded.Biotech
 import androidx.compose.material.icons.rounded.ChildCare
-import androidx.compose.material.icons.rounded.Emergency
 import androidx.compose.material.icons.rounded.Hub
 import androidx.compose.material.icons.rounded.LocalHospital
 import androidx.compose.material.icons.rounded.MonitorHeart
 import androidx.compose.material.icons.rounded.PregnantWoman
 import androidx.compose.material.icons.rounded.SentimentDissatisfied
+import androidx.compose.material.icons.rounded.Vaccines
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.vitalis.protocols.R
 
-// Palette clinique sobre : Teal profond unique (#0F766E) + Rouge (#DC2626) réservé aux Urgences
-val TealClinical = Color(0xFF0F766E)
-val TealClinicalDark = Color(0xFF0D5C56)
-val TealClinicalLight = Color(0xFF2DD4BF)
-val TealTintLight = Color(0xFFF0FDFA)
-val TealTintDark = Color(0xFF134E4A)
+// Palette vive eICU : Bleu azur #0088E8 + fond blanc pur (#FFFFFF) / sombre (#111827)
+val AzureBlue = Color(0xFF0088E8)
+val AzureBlueDark = Color(0xFF38BDF8)
+val AzureTintLight = Color(0xFFE0F2FE)
+val AzureTintDark = Color(0xFF0C4A6E)
 
-val UrgencesRed = Color(0xFFDC2626)
-val UrgencesTintLight = Color(0xFFFEF2F2)
-val UrgencesBorderLight = Color(0xFFFECACA)
+val TealClinical = AzureBlue
+val TealClinicalDark = Color(0xFF026EC0)
+val TealClinicalLight = AzureBlueDark
+val TealTintLight = AzureTintLight
+val TealTintDark = AzureTintDark
+
+val UrgencesRed = Color(0xFFEF4468)
+val UrgencesTintLight = Color(0xFFFFF1F2)
+val UrgencesBorderLight = Color(0xFFFECDD3)
 val UrgencesTintDark = Color(0xFF2A1418)
 val UrgencesBorderDark = Color(0xFF7F1D1D)
 
 // Rétrocompatibilité des noms de palette pour les écrans existants
-val NavyDeep = Color(0xFF0F172A)
-val NavyPrimary = TealClinical
-val NavySurface = Color(0xFF1E293B)
-val NavyBorder = Color(0xFF334155)
-val CyanAccent = TealClinical
-val CyanBright = TealClinicalLight
+val NavyDeep = Color(0xFF111827)
+val NavyPrimary = AzureBlue
+val NavySurface = Color(0xFF1F2937)
+val NavyBorder = Color(0xFF374151)
+val CyanAccent = AzureBlue
+val CyanBright = AzureBlueDark
 
-val TechniquesYellow = Color(0xFFF5DA11)
-val TechniquesOnYellow = Color(0xFF1E293B)
+val TechniquesYellow = AzureBlue
+val TechniquesOnYellow = Color.White
 
-// Surfaces mode clair (#F5F7FA fond, #FFFFFF cartes, #E2E8F0 bordure)
-val LightBackground = Color(0xFFF5F7FA)
+// Surfaces mode clair (#FFFFFF fond pur, #F1F5F9 recherche compacte, #E5E7EB bordure fine)
+val LightBackground = Color(0xFFFFFFFF)
 val LightSurface = Color(0xFFFFFFFF)
 val LightSurfaceVariant = Color(0xFFF1F5F9)
 val LightOnSurface = Color(0xFF0F172A)
 val LightOnSurfaceMuted = Color(0xFF64748B)
-val LightOutline = Color(0xFFE2E8F0)
+val LightOutline = Color(0xFFE5E7EB)
 
-// Surfaces mode sombre (#0F172A ardoise foncé, #1E293B cartes, #334155 bordure)
-val DarkBackground = Color(0xFF0F172A)
-val DarkSurface = Color(0xFF1E293B)
-val DarkSurfaceVariant = Color(0xFF263349)
+// Surfaces mode sombre (#111827 fond, #1F2937 cartes, #374151 bordure)
+val DarkBackground = Color(0xFF111827)
+val DarkSurface = Color(0xFF1F2937)
+val DarkSurfaceVariant = Color(0xFF283548)
 val DarkOnSurface = Color(0xFFF8FAFC)
 val DarkOnSurfaceMuted = Color(0xFF94A3B8)
-val DarkOutline = Color(0xFF334155)
+val DarkOutline = Color(0xFF374151)
 
 // Accents cliniques sémantiques
 val AlertRedLight = UrgencesTintLight
 val AlertRedBorderLight = UrgencesBorderLight
-val AlertRedTextLight = Color(0xFF991B1B)
+val AlertRedTextLight = Color(0xFF9F1239)
 val AlertRedDark = UrgencesTintDark
 val AlertRedBorderDark = UrgencesBorderDark
 val AlertRedTextDark = Color(0xFFFCA5A5)
@@ -63,11 +70,11 @@ val AlertRedTextDark = Color(0xFFFCA5A5)
 val HighlightAmberLight = Color(0xFFFEF3C7)
 val HighlightAmberDark = Color(0xFF42300E)
 
-val PositiveTeal = TealClinical
-val WarningAmber = Color(0xFFD97706)
+val PositiveTeal = Color(0xFF0D9488)
+val WarningAmber = Color(0xFFDF8C1A)
 val DangerRed = UrgencesRed
 
-fun parseHexColor(hex: String, fallback: Color = TealClinical): Color {
+fun parseHexColor(hex: String, fallback: Color = AzureBlue): Color {
   val cleaned = hex.trim().removePrefix("#")
   val parsed = cleaned.toLongOrNull(16) ?: return fallback
   return when (cleaned.length) {
@@ -82,40 +89,78 @@ fun isUrgencesChapter(id: String, name: String): Boolean {
   return id == "urgences" || ("urgence" in low && "reanim" !in low && "réanim" !in low)
 }
 
-fun chapterClinicalAccent(id: String, name: String): Color =
-  if (isUrgencesChapter(id, name)) UrgencesRed else TealClinical
+fun chapterClinicalAccent(id: String, name: String): Color = AzureBlue
 
-data class ChapterIconGradient(val start: Color, val end: Color)
-
-fun chapterIconGradient(iconKey: String, name: String = ""): ChapterIconGradient {
+fun chapterTileColor(iconKey: String, name: String = ""): Color {
   val low = name.lowercase()
   return when {
     iconKey == "emergency" || ("urgence" in low && "reanim" !in low && "réanim" !in low) ->
-      ChapterIconGradient(Color(0xFFDC2626), Color(0xFF991B1B))
-    iconKey == "nerve" || "locorég" in low || "locoreg" in low ->
-      ChapterIconGradient(Color(0xFF6366F1), Color(0xFF4F46E5))
-    iconKey == "airway" || "anesth" in low ->
-      ChapterIconGradient(Color(0xFF0284C7), Color(0xFF0369A1))
+      Color(0xFFEF4468)
     iconKey == "icu" || "réanim" in low || "reanim" in low ->
-      ChapterIconGradient(Color(0xFF059669), Color(0xFF047857))
+      Color(0xFF1FD183)
+    iconKey == "nerve" || "locorég" in low || "locoreg" in low ->
+      Color(0xFFB54596)
+    iconKey == "airway" || "anesth" in low ->
+      Color(0xFF00A0D2)
     iconKey == "obstetrics" || "obst" in low || "matern" in low ->
-      ChapterIconGradient(Color(0xFFD97706), Color(0xFFB45309))
-    iconKey == "pain" || "douleur" in low ->
-      ChapterIconGradient(Color(0xFFEA580C), Color(0xFFC2410C))
+      Color(0xFFDF8C1A)
     iconKey == "pediatrics" || "péd" in low || "ped" in low ->
-      ChapterIconGradient(Color(0xFFDB2777), Color(0xFFBE185D))
-    else -> ChapterIconGradient(TealClinical, TealClinicalDark)
+      Color(0xFF3B82F6)
+    iconKey == "pain" || "douleur" in low ->
+      Color(0xFFE5B80B)
+    iconKey == "antiinf" || "anti-inf" in low ->
+      Color(0xFF0D9488)
+    else -> AzureBlue
+  }
+}
+
+fun chapterTileOrder(iconKey: String, name: String = ""): Int {
+  val low = name.lowercase()
+  return when {
+    iconKey == "emergency" || ("urgence" in low && "reanim" !in low && "réanim" !in low) -> 0
+    iconKey == "icu" || "réanim" in low || "reanim" in low -> 1
+    iconKey == "nerve" || "locorég" in low || "locoreg" in low -> 3
+    iconKey == "airway" || "anesth" in low -> 2
+    iconKey == "obstetrics" || "obst" in low || "matern" in low -> 4
+    iconKey == "pediatrics" || "péd" in low || "ped" in low -> 5
+    iconKey == "pain" || "douleur" in low -> 6
+    else -> 7
+  }
+}
+
+@DrawableRes
+fun specialtyDrawableRes(iconKey: String, name: String = ""): Int {
+  val low = name.lowercase()
+  return when {
+    iconKey == "emergency" || ("urgence" in low && "reanim" !in low && "réanim" !in low) ->
+      R.drawable.ic_urgences
+    iconKey == "icu" || "réanim" in low || "reanim" in low ->
+      R.drawable.ic_reanimation
+    iconKey == "nerve" || "locorég" in low || "locoreg" in low ->
+      R.drawable.ic_alr
+    iconKey == "airway" || "anesth" in low ->
+      R.drawable.ic_anesthesie
+    iconKey == "obstetrics" || "obst" in low || "matern" in low ->
+      R.drawable.ic_obstetrique
+    iconKey == "pediatrics" || "péd" in low || "ped" in low ->
+      R.drawable.ic_pediatrie
+    iconKey == "pain" || "douleur" in low ->
+      R.drawable.ic_douleur
+    iconKey == "antiinf" || "anti-inf" in low ->
+      R.drawable.ic_anti_infectieux
+    else -> R.drawable.ic_urgences
   }
 }
 
 fun specialtyIcon(iconKey: String): ImageVector =
   when (iconKey) {
-    "emergency" -> Icons.Rounded.Emergency
-    "airway" -> Icons.Rounded.Air
+    "emergency" -> Icons.Rounded.LocalHospital
+    "airway" -> Icons.Rounded.Vaccines
     "nerve" -> Icons.Rounded.Hub
     "obstetrics" -> Icons.Rounded.PregnantWoman
     "icu" -> Icons.Rounded.MonitorHeart
     "pain" -> Icons.Rounded.SentimentDissatisfied
     "pediatrics" -> Icons.Rounded.ChildCare
+    "antiinf" -> Icons.Rounded.Biotech
     else -> Icons.Rounded.LocalHospital
   }

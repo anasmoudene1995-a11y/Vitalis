@@ -18,47 +18,98 @@ OUT = ROOT / "preview" / "app"
 
 EDITION = "MAPAR 2022"
 
-def chapter_gradient(name: str) -> tuple[str, str]:
+AZURE = "#0088E8"
+
+
+LOGO_VITALIS_ECG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="30" height="30">
+  <path d="M4 26H12.5L17 15L22.5 36L28.5 11L33.5 26H44" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="26" r="2.2" fill="#FFFFFF"/>
+</svg>"""
+
+IC_URGENCES = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <path d="M13 33V25C13 18.925 17.925 14 24 14C30.075 14 35 18.925 35 25V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="9" y="33" width="30" height="5.5" rx="2.75" fill="#FFFFFF"/>
+  <path d="M24 20V28M20 24H28" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M24 6V9.5M10.5 11.5L13 14M37.5 11.5L35 14M5.5 24H8.5M39.5 24H42.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+</svg>"""
+
+IC_REANIMATION = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect x="6" y="9" width="36" height="25" rx="4.5" stroke="#FFFFFF" stroke-width="3.2"/>
+  <path d="M11 22H17L20 15.5L24.5 28.5L28 19L30.5 22H37" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 34L17 40H31L29 34" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>"""
+
+IC_ANESTHESIE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <g stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 7L41 17"/>
+    <path d="M36 12L31.5 16.5"/>
+    <path d="M26 11L37 22"/>
+    <path d="M28.5 13.5L14 28L20 34L34.5 19.5"/>
+    <path d="M14 28L11.5 34.5L13.5 36.5L20 34"/>
+    <path d="M11.5 36.5L7 41"/>
+    <path d="M24 18L26.5 20.5"/>
+    <path d="M20 22L22.5 24.5"/>
+  </g>
+</svg>"""
+
+IC_ALR = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <path d="M17 8H31L29 16.5C28.7 17.8 27.5 18.7 26.2 18.7H21.8C20.5 18.7 19.3 17.8 19 16.5L17 8Z" fill="#FFFFFF"/>
+  <path d="M16.5 24.5C21 27.5 27 27.5 31.5 24.5" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round"/>
+  <path d="M12.5 30C19.5 34.5 28.5 34.5 35.5 30" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round"/>
+  <circle cx="24" cy="39" r="3.6" fill="#FFFFFF"/>
+  <path d="M38 34L28.5 38" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+</svg>"""
+
+IC_OBSTETRIQUE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <circle cx="22.5" cy="10.5" r="4.2" stroke="#FFFFFF" stroke-width="3.1"/>
+  <path d="M18.5 41V20.5C18.5 18.6 20 17 21.9 17H24.2C26.1 17 27.6 18.3 28 20.1L28.8 23.8C32.2 25.1 34.5 28 34.5 31.5C34.5 35.6 31.2 38.8 27 39V41" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 29.8C24 28.5 25.6 27.9 26.4 28.9C27.2 27.9 28.8 28.5 28.8 29.8C28.8 31.3 26.4 32.8 26.4 32.8C26.4 32.8 24 31.3 24 29.8Z" fill="#FFFFFF"/>
+</svg>"""
+
+IC_PEDIATRIE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <circle cx="24" cy="25" r="15" stroke="#FFFFFF" stroke-width="3.2"/>
+  <path d="M24 10C21.5 10 20 12.2 21.5 14C22.8 15.5 26 15 26.5 12.8" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="18.5" cy="23.5" r="2.2" fill="#FFFFFF"/>
+  <circle cx="29.5" cy="23.5" r="2.2" fill="#FFFFFF"/>
+  <path d="M18.5 30.5C20 33 22 34 24 34C26 34 28 33 29.5 30.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M9 24.5C7 24.5 6 26 6 27.5C6 29 7 30.5 9 30.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M39 24.5C41 24.5 42 26 42 27.5C42 29 41 30.5 39 30.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+</svg>"""
+
+IC_DOULEUR = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <circle cx="24" cy="24" r="16.5" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="6 4"/>
+  <path d="M26.5 11.5L16.5 25.5H23.5L21.5 36.5L31.5 22.5H24.5L26.5 11.5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>"""
+
+IC_ANTI_INFECTIEUX = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <g transform="rotate(-45 24 24)">
+    <rect x="10" y="16.5" width="28" height="15" rx="7.5" stroke="#FFFFFF" stroke-width="3.2"/>
+    <path d="M24 16.5H30.5C34.642 16.5 38 19.858 38 24C38 28.142 34.642 31.5 30.5 31.5H24V16.5Z" fill="#FFFFFF"/>
+  </g>
+  <path d="M37 9V15M34 12H40" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+</svg>"""
+
+
+def tile_spec(name: str) -> tuple[int, str, str]:
     n = norm(name)
     if "urgence" in n and "reanim" not in n:
-        return ("#DC2626", "#991B1B")
+        return (0, "#EF4468", IC_URGENCES)
     if "reanim" in n:
-        return ("#10B981", "#059669")
+        return (1, "#1FD183", IC_REANIMATION)
     if "locoreg" in n or "alr" in n:
-        return ("#818CF8", "#6366F1")
+        return (3, "#B54596", IC_ALR)
     if "anest" in n:
-        return ("#0EA5E9", "#0284C7")
+        return (2, "#00A0D2", IC_ANESTHESIE)
     if "obst" in n or "matern" in n:
-        return ("#F59E0B", "#D97706")
-    if "douleur" in n:
-        return ("#FB923C", "#EA580C")
-    return ("#F472B6", "#DB2777")
+        return (4, "#DF8C1A", IC_OBSTETRIQUE)
+    if "ped" in n:
+        return (5, "#3B82F6", IC_PEDIATRIE)
+    return (6, "#E5B80B", IC_DOULEUR)
 
-
-def chapter_icon(name: str) -> str:
-    n = norm(name)
-    if "urgence" in n and "reanim" not in n:
-        # Material emergency
-        p = "M20.79 9.23l-2-3.46L14 8.54V3h-4v5.54L5.21 5.77l-2 3.46L8 12l-4.79 2.77 2 3.46L10 15.46V21h4v-5.54l4.79 2.77 2-3.46L16 12l4.79-2.77z"
-    elif "locoreg" in n or "alr" in n:
-        # Material hub / plexus
-        p = "M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"
-    elif "anest" in n:
-        # Material air / airway
-        p = "M14.5 17c0 1.65-1.35 3-3 3s-3-1.35-3-3h2c0 .55.45 1 1 1s1-.45 1-1-.45-1-1-1H2v-2h9.5c1.65 0 3 1.35 3 3zM19 6.5C19 4.57 17.43 3 15.5 3S12 4.57 12 6.5h2c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5S16.33 8 15.5 8H2v2h13.5c1.93 0 3.5-1.57 3.5-3.5zm-.5 4.5H2v2h16.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5v2c1.93 0 3.5-1.57 3.5-3.5S20.43 11 18.5 11z"
-    elif "reanim" in n:
-        # Material monitor_heart
-        p = "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zM6 12.5h2.5l1.7-3.5 2.6 6 1.7-2.5H18v-1.5h-4.2l-1 1.5-2.6-6-2.2 4.5H6z"
-    elif "obst" in n or "matern" in n:
-        # Material pregnant_woman
-        p = "M9 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm7 9c-.01-1.34-.83-2.51-2-3 0-1.66-1.34-3-3-3s-3 1.34-3 3v7h2v5h3v-5h3v-4z"
-    elif "douleur" in n:
-        # Material sentiment_dissatisfied
-        p = "M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 3c-2.33 0-4.31 1.46-5.11 3.5h1.67c.69-1.19 1.97-2 3.45-2s2.75.81 3.45 2h1.67c-.8-2.04-2.79-3.5-5.12-3.5z"
-    else:
-        # Material child_care / face
-        p = "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.29.02-.58.05-.86 2.36-1.05 4.23-2.98 5.21-5.37C11.07 8.33 14.05 10 17.42 10c.78 0 1.53-.09 2.25-.26.21.71.33 1.47.33 2.26 0 4.41-3.59 8-8 8zm-3-9a1.25 1.25 0 1 0 0 2.5A1.25 1.25 0 0 0 9 11zm6 0a1.25 1.25 0 1 0 0 2.5A1.25 1.25 0 0 0 15 11z"
-    return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="{p}"/></svg>'
+SEARCH_ICO_SVG = (
+    '<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">'
+    '<path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>'
+)
 
 
 NAV_ICONS = {
@@ -103,38 +154,32 @@ def body_inner(html_full: str | None) -> str:
 SHARED_CSS = """
 :root {
   --bg-outer: #e4eaf2;
-  --bg: #f5f7fa;
+  --bg: #ffffff;
   --surface: #ffffff;
   --surface-low: #f8fafc;
   --surface-container: #ffffff;
   --surface-high: #f1f5f9;
   --fg: #0f172a;
   --muted: #64748b;
-  --primary: #0f766e;
-  --primary-container: #ccfbf1;
-  --on-primary-container: #115e59;
-  --urg-bg: #fef2f2;
-  --urg-border: #fecaca;
-  --urg-fg: #dc2626;
-  --outline: #e2e8f0;
+  --primary: #0088e8;
+  --primary-container: rgba(0, 136, 232, 0.12);
+  --on-primary-container: #0088e8;
+  --outline: #e5e7eb;
   --bezel: #111827;
 }
 html.dark {
   --bg-outer: #040814;
-  --bg: #0f172a;
-  --surface: #1e293b;
+  --bg: #111827;
+  --surface: #1f2937;
   --surface-low: #172033;
-  --surface-container: #1e293b;
+  --surface-container: #1f2937;
   --surface-high: #283548;
-  --fg: #f1f5f9;
+  --fg: #f8fafc;
   --muted: #94a3b8;
-  --primary: #2dd4bf;
-  --primary-container: #134e4a;
-  --on-primary-container: #99f6e4;
-  --urg-bg: #2a1418;
-  --urg-border: #7f1d1d;
-  --urg-fg: #f87171;
-  --outline: #334155;
+  --primary: #38bdf8;
+  --primary-container: rgba(56, 189, 248, 0.15);
+  --on-primary-container: #38bdf8;
+  --outline: #374151;
   --bezel: #1e293b;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -164,71 +209,32 @@ body {
   body { background: var(--bg); align-items: stretch; }
   .phone-shell { max-width: 100%; height: 100vh; border-radius: 0; border: none; box-shadow: none; }
 }
-.hero-wrap {
-  position: relative;
-  flex-shrink: 0;
-  background: var(--bg);
-}
-.hero-hdr {
-  background: linear-gradient(135deg, #0A3647 0%, #0F766E 100%);
-  color: #ffffff;
-  border-radius: 0 0 24px 24px;
-  padding: 14px 10px 36px 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.hero-logo {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 16px; flex-shrink: 0;
-}
-.hero-titles { flex: 1; min-width: 0; }
-.hero-titles h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
-.hero-titles p { margin: 1px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.82); }
-.hero-search {
-  margin: -24px 14px 4px;
-  position: relative;
-  z-index: 3;
-}
-.hero-search .search-pill {
-  height: 46px;
-  border: none;
-  box-shadow: 0 8px 22px rgba(10, 54, 71, 0.14);
-}
-html.dark .hero-search .search-pill {
-  border: 1px solid var(--outline);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
-}
 .topbar {
-  min-height: 54px;
+  min-height: 58px;
   padding: 6px 8px 6px 14px;
-  background: var(--surface);
-  color: var(--fg);
+  background: #0088E8;
+  color: #ffffff;
   display: flex;
   align-items: center;
   gap: 10px;
-  border-bottom: 1px solid var(--outline);
   flex-shrink: 0;
 }
-.topbar.accent { color: #ffffff; border-bottom-color: transparent; }
-.topbar-logo {
-  width: 28px; height: 28px; border-radius: 8px;
-  background: var(--primary); color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 14px; flex-shrink: 0;
-}
+.topbar.accent { background: #0088E8; color: #ffffff; }
+.topbar-ecg { display: inline-flex; align-items: center; color: #ffffff; flex-shrink: 0; }
+.topbar-ecg svg { width: 30px; height: 30px; }
 .topbar-titles { flex: 1; min-width: 0; }
 .topbar-titles h1 {
-  margin: 0; font-size: 17px; font-weight: 600;
+  margin: 0; font-size: 19px; font-weight: 500; letter-spacing: 0.1px;
+  color: #ffffff !important;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .topbar-titles small {
-  display: block; font-size: 11px; opacity: 0.82;
+  display: block; font-size: 11px; opacity: 0.84;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.topbar-titles small.sig {
+  font-size: 10.5px; font-style: italic; opacity: 0.88;
+  letter-spacing: 0.2px; line-height: 1.15; margin-top: 1px;
 }
 .icon-btn {
   width: 36px; height: 36px; border-radius: 50%; border: none;
@@ -251,9 +257,10 @@ html.dark .hero-search .search-pill {
 .search-pill {
   display: flex; align-items: center; gap: 10px;
   height: 44px; padding: 0 14px;
-  background: var(--surface);
-  border: 1px solid var(--outline);
-  border-radius: 26px;
+  background: var(--surface-high);
+  border: none;
+  border-radius: 22px;
+  flex-shrink: 0;
 }
 .search-pill input {
   flex: 1; border: none; background: transparent; outline: none;
@@ -279,7 +286,8 @@ html.dark .hero-search .search-pill {
 .phone-main.home-fit {
   display: flex;
   flex-direction: column;
-  padding: 10px 14px 12px;
+  gap: 10px;
+  padding: 10px 12px 10px;
   overflow: hidden;
 }
 .chap-grid {
@@ -291,32 +299,53 @@ html.dark .hero-search .search-pill {
   gap: 10px;
 }
 .chap-tile {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 8px 10px;
-  border-radius: 18px;
+  gap: 3px;
+  padding: 6px 8px;
+  border-radius: 10px;
   text-decoration: none;
   color: #ffffff;
-  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  transition: transform 0.1s ease, filter 0.12s ease;
   min-height: 0;
 }
-.chap-tile:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(15, 23, 42, 0.20); }
-.chap-tile-ico {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
+.chap-tile:active { transform: scale(0.97); filter: brightness(1.08); }
+.chap-tile::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.34) 10%, transparent 10.01%);
+  transform: scale(10); opacity: 0;
+  transition: transform 0.35s ease, opacity 0.5s ease;
+  pointer-events: none;
 }
-.chap-tile-ico svg { width: 20px; height: 20px; }
+.chap-tile:active::after { transform: scale(0); opacity: 1; transition: 0s; }
+.urg-sq {
+  width: clamp(28px, 4.8vh, 42px); height: clamp(28px, 4.8vh, 42px); border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.urg-sq svg { width: 76%; height: 76%; }
+.chap-tile-ico {
+  display: flex; align-items: center; justify-content: center;
+  color: #ffffff; flex-shrink: 0;
+}
+.chap-tile-ico > svg {
+  width: clamp(28px, 4.5vh, 40px);
+  height: clamp(28px, 4.5vh, 40px);
+}
 .chap-tile-name {
-  font-size: 13px; font-weight: 700; line-height: 1.18;
-  text-align: center; color: #ffffff;
+  flex-shrink: 0;
+  font-size: clamp(12px, 1.9vh, 15px); font-weight: 500; line-height: 1.15;
+  text-align: center; color: #ffffff; margin-top: 2px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.chap-tile-cnt {
+  flex-shrink: 0;
+  font-size: clamp(10.5px, 1.5vh, 12px); font-weight: 400; color: rgba(255, 255, 255, 0.75);
+  text-align: center; line-height: 1.1;
 }
 .sub-card {
   margin: 8px 14px; border-radius: 16px;
@@ -376,30 +405,47 @@ html.dark .hero-search .search-pill {
 .af-row { display: flex; gap: 8px; font-size: 12.5px; padding: 3px 0; border-top: 1px solid var(--outline); }
 .af-row b { min-width: 106px; color: var(--muted); font-weight: 600; }
 .navbar {
-  height: 64px; background: var(--surface);
-  border-top: 1px solid rgba(226, 232, 240, 0.65);
-  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+  height: 62px; background: var(--surface);
+  border-top: 1px solid var(--outline);
   display: grid; grid-template-columns: repeat(4, 1fr);
   flex-shrink: 0;
-  position: relative;
-  z-index: 4;
 }
-html.dark .navbar { border-top-color: var(--outline); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.28); }
 .nav-tab {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; text-decoration: none; color: var(--muted);
-  font-size: 11px; font-weight: 600; white-space: nowrap;
+  font-size: 11px; font-weight: 500; white-space: nowrap;
   transition: color 0.16s ease;
 }
 .nav-tab .pill {
-  width: 54px; height: 28px; border-radius: 14px;
+  width: 52px; height: 28px; border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
-  transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
-.nav-tab:active .pill { transform: scale(0.95); }
-.nav-tab.active { color: var(--primary); font-weight: 700; }
-.nav-tab.active .pill { background: var(--primary); color: #ffffff; }
-html.dark .nav-tab.active .pill { color: #042f2e; }
+.nav-tab.active { color: var(--primary); font-weight: 600; }
+.nav-tab.active .pill { background: var(--primary-container); color: var(--primary); }
+.article-bar {
+  height: 54px;
+  background: var(--surface);
+  border-top: 1px solid var(--outline);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+.art-tool-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border-radius: 18px;
+  border: 1px solid var(--outline); background: var(--surface-low);
+  color: var(--fg); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.art-tool-btn:hover { background: var(--surface-high); }
+.art-tool-btn.fav-on {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: #f59e0b;
+  color: #d97706;
+}
+html.dark .art-tool-btn.fav-on { color: #fbbf24; }
 /* Article WebView overrides */
 .article-wrap { font-size: calc(14.5px * var(--font-scale, 1)); line-height: 1.48; }
 .article-wrap img, .article-wrap svg { max-width: 100% !important; height: auto !important; display: block; margin: 8px auto; cursor: zoom-in; }
@@ -453,31 +499,33 @@ def phone_page(
     extra_scripts: str = "",
     custom_header: str | None = None,
     main_class: str = "",
+    bottom_html: str = "",
 ) -> str:
     back_btn = (
         f'<a class="icon-btn" href="{back_href}" aria-label="Retour">'
         '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">'
         '<path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>'
         if back_href
-        else '<div class="topbar-logo">V</div>'
+        else f'<span class="topbar-ecg">{LOGO_VITALIS_ECG}</span>'
     )
     bar_style = f' style="background:{accent_color}"' if accent_color else ""
-    bar_cls = "topbar accent" if accent_color else "topbar"
-    sub_html = f"<small>{esc(subtitle)}</small>" if subtitle else ""
+    bar_cls = "topbar accent"
+    sub_cls = ' class="sig"' if (subtitle and not back_href) else ""
+    sub_html = f"<small{sub_cls}>{esc(subtitle)}</small>" if subtitle else ""
 
     def nav_link(key: str, href: str, label: str) -> str:
         cls = "nav-tab active" if key == active_tab else "nav-tab"
         return f'<a class="{cls}" href="{href}"><span class="pill">{NAV_ICONS[key]}</span><span>{label}</span></a>'
 
-    navbar_html = (
+    footer_html = (
         f"""<nav class="navbar">
   {nav_link('home', 'index.html', 'Accueil')}
   {nav_link('drugs', 'drugs.html', 'Médicaments')}
-  {nav_link('keywords', 'keywords.html', 'Index')}
+  {nav_link('keywords', 'keywords.html', 'Mots-clés')}
   {nav_link('antiinf', 'antiinfectieux.html', 'Anti-inf.')}
 </nav>"""
         if show_nav
-        else ""
+        else bottom_html
     )
 
     main_cls = f"phone-main {main_class}".strip() if not flush else "phone-main flush"
@@ -504,6 +552,7 @@ def phone_page(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} — Vitalis {EDITION}</title>
+<link rel="icon" type="image/png" href="assets/vitalis_logo.png">
 {THEME_HEAD_JS}
 {extra_head}
 <style>{SHARED_CSS}</style>
@@ -514,7 +563,7 @@ def phone_page(
   <main class="{main_cls}">
     {body}
   </main>
-  {navbar_html}
+  {footer_html}
   {extra_overlay}
 </div>
 {extra_scripts}
@@ -524,11 +573,11 @@ def phone_page(
 
 def article_page(aid: int, root_cid: int, chap_name: str, titre: str, pages: str, texte: str, accent: str) -> str:
     extra_head = '<link href="assets/2022/css/mapar.min.css" rel="stylesheet">'
-    actions = (
-        '<button type="button" class="icon-btn" onclick="adjFont(-0.1)" title="Réduire A−">A−</button>'
-        '<button type="button" class="icon-btn" onclick="adjFont(0.1)" title="Agrandir A+">A+</button>'
-        f'<button type="button" class="icon-btn" id="favBtn" onclick="toggleFav({aid})" title="Favori">☆</button>'
-    )
+    bottom_bar = f"""<div class="article-bar">
+  <button type="button" class="art-tool-btn" onclick="adjFont(-0.1)" title="Réduire A−">A−</button>
+  <button type="button" class="art-tool-btn" onclick="adjFont(0.1)" title="Agrandir A+">A+</button>
+  <button type="button" class="art-tool-btn" id="favBtn" onclick="toggleFav({aid})" title="Favori">☆ Favori</button>
+</div>"""
     body = f"""<div class="article-wrap">{texte or ''}</div>
 <script src="assets/common/js/rangy-core.js"></script>
 <script src="assets/common/js/rangy-serializer.js"></script>"""
@@ -551,8 +600,8 @@ def article_page(aid: int, root_cid: int, chap_name: str, titre: str, pages: str
     var favs=JSON.parse(localStorage.getItem('vitalis_favs')||'[]');
     var b=document.getElementById('favBtn');
     var has=favs.indexOf(aid)>=0;
-    b.textContent=has?'★':'☆';
-    b.style.color=has?'#fde047':'#fff';
+    b.textContent=has?'★ Favori':'☆ Favori';
+    b.classList.toggle('fav-on', has);
   }}
   window.toggleFav=function(id){{
     var favs=JSON.parse(localStorage.getItem('vitalis_favs')||'[]');
@@ -600,19 +649,18 @@ def article_page(aid: int, root_cid: int, chap_name: str, titre: str, pages: str
   syncFav();
 }})();
 </script>"""
-    sub = f"{chap_name} · {pages}" if pages else chap_name
     back_js = f"javascript:if(history.length>1)history.back();else location.href='chap_{root_cid}.html';"
     return phone_page(
         titre,
         body,
-        subtitle=sub,
+        subtitle="",
         back_href=back_js,
         show_nav=False,
         accent_color=accent,
         extra_head=extra_head,
-        topbar_actions=actions,
         extra_overlay=overlay,
         extra_scripts=scripts,
+        bottom_html=bottom_bar,
     )
 
 
@@ -621,6 +669,9 @@ def main() -> None:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     shutil.copytree(ASSETS / "assets", OUT / "assets")
+    logo_src = ROOT / "app" / "src" / "main" / "res" / "drawable" / "vitalis_logo.png"
+    if logo_src.exists():
+        shutil.copy2(logo_src, OUT / "assets" / "vitalis_logo.png")
 
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     cur = con.cursor()
@@ -674,11 +725,7 @@ def main() -> None:
         ids = set(descendants(cid))
         return [a for a in articles if a[1] in ids]
 
-    def clinical_chapter_color(name: str) -> str:
-        n = norm(name)
-        return "#DC2626" if ("urgence" in n and "reanim" not in n) else "#0F766E"
-
-    root_color: dict[int, str] = {c[0]: clinical_chapter_color(c[3]) for c in roots}
+    root_color: dict[int, str] = {c[0]: AZURE for c in roots}
 
     def find_root_id(cid: int) -> int:
         cur_id = cid
@@ -717,41 +764,32 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    # ---------------- Accueil (M3 Mobile) ----------------
-    tiles = []
+    # ---------------- Accueil (eICU tuiles vives) ----------------
+    tile_items = []
     for c in roots:
-        is_urg = "urgence" in norm(c[3]) and "reanim" not in norm(c[3])
-        label = "Urgences au bloc" if is_urg else c[3]
-        ico = chapter_icon(c[3])
-        c1, c2 = chapter_gradient(c[3])
-        tiles.append(
-            f'<a class="chap-tile" href="chap_{c[0]}.html" style="background:linear-gradient(135deg,{c1},{c2})">'
-            f'<span class="chap-tile-ico">{ico}</span>'
-            f'<span class="chap-tile-name">{esc(label)}</span></a>'
-        )
-    tiles.append(
-        f'<a class="chap-tile" href="bookmarks.html" style="background:linear-gradient(135deg,#14B8A6,#0F766E)">'
-        f'<span class="chap-tile-ico">{STAR_ICO}</span>'
-        f'<span class="chap-tile-name">Favoris &amp; Récents</span></a>'
+        order, col, ico = tile_spec(c[3])
+        cnt = len(arts_of(c[0]))
+        tile_items.append((order, f"chap_{c[0]}.html", col, ico, c[3], f"{cnt} fiches"))
+    tile_items.append((7, "antiinfectieux.html", "#0D9488", IC_ANTI_INFECTIEUX, "Anti-infectieux", f"{len(antiinf)} molécules"))
+    tile_items.sort(key=lambda x: x[0])
+
+    tiles = [
+        f'<a class="chap-tile" href="{href}" style="background:{col}">'
+        f'<span class="chap-tile-ico">{ico}</span>'
+        f'<span class="chap-tile-name">{esc(label)}</span>'
+        f'<span class="chap-tile-cnt">{esc(cnt_txt)}</span></a>'
+        for _, href, col, ico, label, cnt_txt in tile_items
+    ]
+    home_actions = (
+        f'<button type="button" class="icon-btn" onclick="var el=document.getElementById(\'homeQ\');el.focus();" title="Recherche rapide">'
+        f'{SEARCH_ICO_SVG}</button>'
     )
-    home_header = """  <div class="hero-wrap">
-    <header class="hero-hdr">
-      <div class="hero-logo">V</div>
-      <div class="hero-titles">
-        <h1>Vitalis</h1>
-        <p>Anesthésie &amp; Réanimation</p>
-      </div>
-      __THEME_BTN__
-    </header>
-    <div class="hero-search">
-      <div class="search-pill">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="color:var(--muted)"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-        <input id="homeQ" type="search" placeholder="Rechercher protocole, molécule…" onkeydown="if(event.key==='Enter')location.href='search.html?q='+encodeURIComponent(this.value)">
-        <button class="clr" id="homeClr" onclick="var i=document.getElementById('homeQ');i.value='';this.style.display='none';">✕</button>
-      </div>
-    </div>
-  </div>"""
     home_body = f"""
+<div class="search-pill">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="color:var(--muted)"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+  <input id="homeQ" type="search" placeholder="Rechercher protocole, médicament, mot-clé…" onkeydown="if(event.key==='Enter')location.href='search.html?q='+encodeURIComponent(this.value)">
+  <button class="clr" id="homeClr" onclick="var i=document.getElementById('homeQ');i.value='';this.style.display='none';">✕</button>
+</div>
 <div class="chap-grid">{''.join(tiles)}</div>
 <script>
 document.getElementById('homeQ').addEventListener('input', function(){{
@@ -760,7 +798,7 @@ document.getElementById('homeQ').addEventListener('input', function(){{
 </script>
 """
     (OUT / "index.html").write_text(
-        phone_page("Vitalis", home_body, active_tab="home", custom_header=home_header, main_class="home-fit"),
+        phone_page("Vitalis", home_body, subtitle="By Dr MOUDENE Anas", active_tab="home", accent_color=AZURE, topbar_actions=home_actions, main_class="home-fit"),
         encoding="utf-8",
     )
 
@@ -772,9 +810,9 @@ document.getElementById('homeQ').addEventListener('input', function(){{
         total = len(arts_of(cid))
         r, g, b = hex_to_rgb(accent)
         inner_parts = []
-        if own:
+        if (own):
             rows = "".join(
-                f'<li><a class="row-item" href="article_{a[0]}.html"><div class="meta"><span class="t">{esc(a[2])}</span><span class="s">p. {a[4]}–{a[5]}</span></div><span>›</span></a></li>'
+                f'<li><a class="row-item" href="article_{a[0]}.html"><div class="meta"><span class="t">{esc(a[2])}</span></div><span>›</span></a></li>'
                 for a in own
             )
             inner_parts.append(f'<ul class="row-list">{rows}</ul>')
@@ -791,7 +829,7 @@ document.getElementById('homeQ').addEventListener('input', function(){{
         parts = [render_chapter_node(s, accent) for s in children.get(cid, [])]
         if not parts:
             parts = [
-                f'<a class="row-item" href="article_{a[0]}.html"><div class="meta"><span class="t">{esc(a[2])}</span><span class="s">p. {a[4]}–{a[5]}</span></div><span>›</span></a>'
+                f'<a class="row-item" href="article_{a[0]}.html"><div class="meta"><span class="t">{esc(a[2])}</span></div><span>›</span></a>'
                 for a in arts_by_chap.get(cid, [])
             ]
         (OUT / f"chap_{cid}.html").write_text(
@@ -860,7 +898,7 @@ function run(){
 </script>
 """
     (OUT / "search.html").write_text(
-        phone_page("Tous les articles", search_body, back_href="index.html", active_tab="home", flush=True),
+        phone_page("Tous les articles", search_body, back_href="index.html", active_tab="home", accent_color=AZURE, flush=True),
         encoding="utf-8",
     )
 
@@ -881,7 +919,7 @@ fetch('search_index.json').then(function(r){return r.json();}).then(function(dat
 </script>
 """
     (OUT / "bookmarks.html").write_text(
-        phone_page("Favoris", bm_body, back_href="index.html", active_tab="home", flush=True),
+        phone_page("Favoris", bm_body, back_href="index.html", active_tab="home", accent_color=AZURE, flush=True),
         encoding="utf-8",
     )
 
@@ -929,7 +967,7 @@ function filterList(v){{
 </script>
 """
     (OUT / "drugs.html").write_text(
-        phone_page("Médicaments", drugs_body, subtitle=f"{len(meds)} DCI", back_href="index.html", active_tab="drugs", flush=True),
+        phone_page("Médicaments", drugs_body, subtitle=f"{len(meds)} DCI", back_href="index.html", active_tab="drugs", accent_color=AZURE, flush=True),
         encoding="utf-8",
     )
 
@@ -980,7 +1018,7 @@ function filterList(v){{
 </script>
 """
     (OUT / "keywords.html").write_text(
-        phone_page("Index", kw_body, subtitle=f"{linked_kw_count} entrées", back_href="index.html", active_tab="keywords", flush=True),
+        phone_page("Mots-clés", kw_body, subtitle=f"{linked_kw_count} entrées", back_href="index.html", active_tab="keywords", accent_color=AZURE, flush=True),
         encoding="utf-8",
     )
 
@@ -1026,7 +1064,7 @@ function filterAf(v){{
 </script>
 """
     (OUT / "antiinfectieux.html").write_text(
-        phone_page("Anti-infectieux", af_body, subtitle=f"{len(antiinf)} molécules", back_href="index.html", active_tab="antiinf", flush=True),
+        phone_page("Anti-infectieux", af_body, subtitle=f"{len(antiinf)} molécules", back_href="index.html", active_tab="antiinf", accent_color=AZURE, flush=True),
         encoding="utf-8",
     )
 

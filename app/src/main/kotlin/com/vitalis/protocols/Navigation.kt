@@ -1,22 +1,22 @@
 package com.vitalis.protocols
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.FormatListBulleted
 import androidx.compose.material.icons.rounded.Biotech
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Medication
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavKey
@@ -58,19 +58,16 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
 
   val navItemColors =
     NavigationBarItemDefaults.colors(
-      selectedIconColor = if (isDark) Color(0xFF042F2E) else Color.White,
+      selectedIconColor = MaterialTheme.colorScheme.primary,
       selectedTextColor = MaterialTheme.colorScheme.primary,
-      indicatorColor = MaterialTheme.colorScheme.primary,
+      indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
       unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
       unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 
   val bottomBar: @Composable () -> Unit = {
-    Surface(
-      color = MaterialTheme.colorScheme.surface,
-      shadowElevation = 10.dp,
-      tonalElevation = 0.dp,
-    ) {
+    Column {
+      HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outline)
       NavigationBar(
         containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
@@ -92,8 +89,8 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
         NavigationBarItem(
           selected = currentKey == KeywordsKey,
           onClick = { navigateTab(KeywordsKey) },
-          icon = { Icon(Icons.AutoMirrored.Rounded.FormatListBulleted, contentDescription = "Index") },
-          label = { Text("Index", fontSize = 11.sp, maxLines = 1, softWrap = false) },
+          icon = { Icon(Icons.AutoMirrored.Rounded.FormatListBulleted, contentDescription = "Mots-clés") },
+          label = { Text("Mots-clés", fontSize = 11.sp, maxLines = 1, softWrap = false) },
           colors = navItemColors,
         )
         NavigationBarItem(

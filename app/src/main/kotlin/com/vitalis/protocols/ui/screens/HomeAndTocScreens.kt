@@ -1,9 +1,11 @@
 package com.vitalis.protocols.ui.screens
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,11 +19,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
@@ -46,6 +46,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,11 +56,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -70,12 +72,13 @@ import com.vitalis.protocols.data.DrugMonograph
 import com.vitalis.protocols.data.HistoryEntry
 import com.vitalis.protocols.data.Protocol
 import com.vitalis.protocols.data.Specialty
-import com.vitalis.protocols.ui.theme.ChapterIconGradient
+import com.vitalis.protocols.ui.theme.AzureBlue
 import com.vitalis.protocols.ui.theme.TealClinical
 import com.vitalis.protocols.ui.theme.chapterClinicalAccent
-import com.vitalis.protocols.ui.theme.chapterIconGradient
+import com.vitalis.protocols.ui.theme.chapterTileColor
+import com.vitalis.protocols.ui.theme.chapterTileOrder
 import com.vitalis.protocols.ui.theme.isUrgencesChapter
-import com.vitalis.protocols.ui.theme.specialtyIcon
+import com.vitalis.protocols.ui.theme.specialtyDrawableRes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,73 +88,72 @@ fun VitalisMobileTopBar(
   showBack: Boolean = false,
   onBack: (() -> Unit)? = null,
   showLogo: Boolean = false,
-  containerColor: Color = MaterialTheme.colorScheme.surface,
-  contentColor: Color = MaterialTheme.colorScheme.onSurface,
+  containerColor: Color = AzureBlue,
+  contentColor: Color = Color.White,
   isDark: Boolean,
   onToggleTheme: () -> Unit,
   extraActions: @Composable RowScope.() -> Unit = {},
 ) {
-  Column {
-    TopAppBar(
-      title = {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-          if (showLogo) {
-            Image(
-              painter = painterResource(id = R.drawable.vitalis_logo),
-              contentDescription = "Logo Vitalis",
-              modifier = Modifier.size(28.dp).clip(RoundedCornerShape(7.dp)),
-            )
-            Spacer(modifier = Modifier.width(10.dp))
-          }
-          Column {
+  TopAppBar(
+    title = {
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        if (showLogo) {
+          Image(
+            painter = painterResource(id = R.drawable.logo_vitalis_ecg),
+            contentDescription = "Logo Vitalis",
+            modifier = Modifier.size(30.dp),
+          )
+          Spacer(modifier = Modifier.width(10.dp))
+        }
+        Column {
+          Text(
+            text = title,
+            fontSize = if (showLogo) 20.sp else 18.sp,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+          )
+          if (!subtitle.isNullOrBlank()) {
             Text(
-              text = title,
-              style = MaterialTheme.typography.titleMedium,
-              fontWeight = FontWeight.SemiBold,
+              text = subtitle,
+              fontSize = if (showLogo) 10.5.sp else 11.5.sp,
+              fontStyle = if (showLogo) FontStyle.Italic else FontStyle.Normal,
+              letterSpacing = if (showLogo) 0.2.sp else 0.sp,
+              color = contentColor.copy(alpha = 0.86f),
               maxLines = 1,
               overflow = TextOverflow.Ellipsis,
             )
-            if (!subtitle.isNullOrBlank()) {
-              Text(
-                text = subtitle,
-                style = MaterialTheme.typography.labelSmall,
-                color = contentColor.copy(alpha = 0.78f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-              )
-            }
           }
         }
-      },
-      navigationIcon = {
-        if (showBack && onBack != null) {
-          IconButton(onClick = onBack) {
-            Icon(
-              imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-              contentDescription = "Retour",
-            )
-          }
-        }
-      },
-      actions = {
-        extraActions()
-        IconButton(onClick = onToggleTheme) {
+      }
+    },
+    navigationIcon = {
+      if (showBack && onBack != null) {
+        IconButton(onClick = onBack) {
           Icon(
-            imageVector = if (isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-            contentDescription = if (isDark) "Passer en mode clair" else "Passer en mode sombre",
+            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+            contentDescription = "Retour",
           )
         }
-      },
-      colors =
-        TopAppBarDefaults.topAppBarColors(
-          containerColor = containerColor,
-          titleContentColor = contentColor,
-          navigationIconContentColor = contentColor,
-          actionIconContentColor = contentColor,
-        ),
-    )
-    HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
-  }
+      }
+    },
+    actions = {
+      extraActions()
+      IconButton(onClick = onToggleTheme) {
+        Icon(
+          imageVector = if (isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
+          contentDescription = if (isDark) "Passer en mode clair" else "Passer en mode sombre",
+        )
+      }
+    },
+    colors =
+      TopAppBarDefaults.topAppBarColors(
+        containerColor = containerColor,
+        titleContentColor = contentColor,
+        navigationIconContentColor = contentColor,
+        actionIconContentColor = contentColor,
+      ),
+  )
 }
 
 @Composable
@@ -160,14 +162,16 @@ fun VitalisSearchPill(
   onQueryChange: (String) -> Unit,
   placeholder: String,
   modifier: Modifier = Modifier,
-  floating: Boolean = false,
+  focusRequester: FocusRequester? = null,
 ) {
+  val inputModifier =
+    if (focusRequester != null) Modifier.fillMaxWidth().focusRequester(focusRequester)
+    else Modifier.fillMaxWidth()
   Surface(
-    modifier = modifier.fillMaxWidth().height(48.dp),
-    shape = RoundedCornerShape(26.dp),
-    color = MaterialTheme.colorScheme.surface,
-    shadowElevation = if (floating) 7.dp else 1.dp,
-    border = if (floating) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+    modifier = modifier.fillMaxWidth().height(44.dp),
+    shape = RoundedCornerShape(22.dp),
+    color = MaterialTheme.colorScheme.surfaceVariant,
+    shadowElevation = 0.dp,
   ) {
     Row(
       modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
@@ -199,7 +203,7 @@ fun VitalisSearchPill(
               color = MaterialTheme.colorScheme.onSurface,
             ),
           cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-          modifier = Modifier.fillMaxWidth(),
+          modifier = inputModifier,
         )
       }
       if (query.isNotEmpty()) {
@@ -222,87 +226,13 @@ fun VitalisSearchPill(
 private data class ClinicalChapterCard(
   val id: String,
   val title: String,
-  val icon: ImageVector,
-  val gradient: ChapterIconGradient,
-  val count: Int,
+  @DrawableRes val iconRes: Int,
+  val solidColor: Color,
+  val countText: String,
   val isUrgences: Boolean,
+  val order: Int,
   val onClick: () -> Unit,
 )
-
-@Composable
-private fun HomeImmersiveGradientHeader(
-  searchQuery: String,
-  onQueryChange: (String) -> Unit,
-  isDark: Boolean,
-  onToggleTheme: () -> Unit,
-) {
-  val heroShape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
-  Box(modifier = Modifier.fillMaxWidth()) {
-    Column(
-      modifier =
-        Modifier.fillMaxWidth()
-          .padding(bottom = 24.dp)
-          .clip(heroShape)
-          .background(
-            Brush.linearGradient(
-              colors = listOf(Color(0xFF0A3647), Color(0xFF0F766E)),
-            ),
-          )
-          .statusBarsPadding()
-          .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 36.dp),
-    ) {
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        Surface(
-          shape = RoundedCornerShape(10.dp),
-          color = Color.White.copy(alpha = 0.16f),
-          modifier = Modifier.size(36.dp),
-        ) {
-          Box(contentAlignment = Alignment.Center) {
-            Image(
-              painter = painterResource(id = R.drawable.vitalis_logo),
-              contentDescription = "Logo Vitalis",
-              modifier = Modifier.size(28.dp).clip(RoundedCornerShape(7.dp)),
-            )
-          }
-        }
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-          Text(
-            text = "Vitalis",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = Color.White,
-          )
-          Text(
-            text = "Anesthésie & Réanimation",
-            style = MaterialTheme.typography.labelMedium,
-            color = Color.White.copy(alpha = 0.82f),
-          )
-        }
-        IconButton(onClick = onToggleTheme) {
-          Icon(
-            imageVector = if (isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-            contentDescription = if (isDark) "Passer en mode clair" else "Passer en mode sombre",
-            tint = Color.White,
-          )
-        }
-      }
-    }
-
-    VitalisSearchPill(
-      query = searchQuery,
-      onQueryChange = onQueryChange,
-      placeholder = "Rechercher protocole, molécule…",
-      floating = true,
-      modifier =
-        Modifier.align(Alignment.BottomCenter)
-          .padding(horizontal = 16.dp),
-    )
-  }
-}
 
 @Composable
 fun HomeScreen(
@@ -328,6 +258,7 @@ fun HomeScreen(
   bottomBar: @Composable () -> Unit,
 ) {
   var searchQuery by rememberSaveable { mutableStateOf("") }
+  val searchFocusRequester = remember { FocusRequester() }
   val trimmedQuery = searchQuery.trim()
   val liveProtocols =
     remember(trimmedQuery) {
@@ -342,204 +273,232 @@ fun HomeScreen(
     buildList {
       specialties.forEach { specialty ->
         val isUrg = isUrgencesChapter(specialty.id, specialty.name)
+        val n = protocolCountBySpecialty[specialty.id] ?: 0
         add(
           ClinicalChapterCard(
             id = specialty.id,
-            title = if (isUrg) "Urgences au bloc" else specialty.name,
-            icon = specialtyIcon(specialty.icon),
-            gradient = chapterIconGradient(specialty.icon, specialty.name),
-            count = protocolCountBySpecialty[specialty.id] ?: 0,
+            title = specialty.name,
+            iconRes = specialtyDrawableRes(specialty.icon, specialty.name),
+            solidColor = chapterTileColor(specialty.icon, specialty.name),
+            countText = "$n fiches",
             isUrgences = isUrg,
+            order = chapterTileOrder(specialty.icon, specialty.name),
             onClick = { onSelectSpecialty(specialty.id) },
           ),
         )
       }
       add(
         ClinicalChapterCard(
-          id = "favoris_recents",
-          title = "Favoris & Récents",
-          icon = Icons.Rounded.Star,
-          gradient = ChapterIconGradient(Color(0xFF14B8A6), Color(0xFF0F766E)),
-          count = bookmarkedCount,
+          id = "antiinfectieux",
+          title = "Anti-infectieux",
+          iconRes = R.drawable.ic_anti_infectieux,
+          solidColor = Color(0xFF0D9488),
+          countText = "$antiInfectieuxCount molécules",
           isUrgences = false,
-          onClick = onOpenBookmarks,
+          order = 7,
+          onClick = onOpenAntiInfectieux,
         ),
       )
-    }
+    }.sortedBy { it.order }
 
   Scaffold(
     containerColor = MaterialTheme.colorScheme.background,
     topBar = {
-      HomeImmersiveGradientHeader(
-        searchQuery = searchQuery,
-        onQueryChange = { searchQuery = it },
+      VitalisMobileTopBar(
+        title = "Vitalis",
+        subtitle = "By Dr MOUDENE Anas",
+        showLogo = true,
+        containerColor = AzureBlue,
+        contentColor = Color.White,
         isDark = isDark,
         onToggleTheme = onToggleTheme,
+        extraActions = {
+          IconButton(onClick = { runCatching { searchFocusRequester.requestFocus() } }) {
+            Icon(
+              imageVector = Icons.Rounded.Search,
+              contentDescription = "Rechercher",
+            )
+          }
+        },
       )
     },
     bottomBar = bottomBar,
   ) { innerPadding ->
-    if (trimmedQuery.isNotEmpty()) {
-      LazyColumn(
-        modifier = Modifier.fillMaxSize().padding(innerPadding),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-      ) {
-        if (liveDrugs.isEmpty() && liveProtocols.isEmpty()) {
-          item(key = "search_empty") {
-            Surface(
-              modifier = Modifier.fillMaxWidth(),
-              shape = RoundedCornerShape(14.dp),
-              color = MaterialTheme.colorScheme.surface,
-              border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-            ) {
-              Text(
-                text = "Aucun résultat pour « $trimmedQuery ».",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(18.dp),
-              )
-            }
-          }
-        } else {
-          if (liveDrugs.isNotEmpty()) {
-            item(key = "hdr_live_drugs") {
-              Text(
-                text = "Médicaments (${liveDrugs.size})",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.SemiBold,
-              )
-            }
-            items(liveDrugs, key = { "live_drug_${it.id}" }) { drug ->
+    Column(
+      modifier =
+        Modifier.fillMaxSize()
+          .padding(innerPadding)
+          .padding(horizontal = 12.dp, vertical = 10.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+      VitalisSearchPill(
+        query = searchQuery,
+        onQueryChange = { searchQuery = it },
+        placeholder = "Rechercher protocole, médicament, mot-clé…",
+        focusRequester = searchFocusRequester,
+      )
+
+      if (trimmedQuery.isNotEmpty()) {
+        LazyColumn(
+          modifier = Modifier.weight(1f).fillMaxWidth(),
+          contentPadding = PaddingValues(vertical = 4.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          if (liveDrugs.isEmpty() && liveProtocols.isEmpty()) {
+            item(key = "search_empty") {
               Surface(
-                modifier =
-                  Modifier.fillMaxWidth()
-                    .defaultMinSize(minHeight = 56.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable { onOpenDrug(drug.id) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(10.dp),
                 color = MaterialTheme.colorScheme.surface,
-                shape = RoundedCornerShape(12.dp),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
               ) {
-                Row(
-                  modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                  verticalAlignment = Alignment.CenterVertically,
+                Text(
+                  text = "Aucun résultat pour « $trimmedQuery ».",
+                  style = MaterialTheme.typography.bodyMedium,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  modifier = Modifier.padding(18.dp),
+                )
+              }
+            }
+          } else {
+            if (liveDrugs.isNotEmpty()) {
+              item(key = "hdr_live_drugs") {
+                Text(
+                  text = "Médicaments (${liveDrugs.size})",
+                  style = MaterialTheme.typography.labelLarge,
+                  color = MaterialTheme.colorScheme.primary,
+                  fontWeight = FontWeight.SemiBold,
+                )
+              }
+              items(liveDrugs, key = { "live_drug_${it.id}" }) { drug ->
+                Surface(
+                  modifier =
+                    Modifier.fillMaxWidth()
+                      .defaultMinSize(minHeight = 56.dp)
+                      .clip(RoundedCornerShape(10.dp))
+                      .clickable { onOpenDrug(drug.id) },
+                  color = MaterialTheme.colorScheme.surface,
+                  shape = RoundedCornerShape(10.dp),
+                  border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 ) {
-                  Icon(
-                    imageVector = Icons.Rounded.Medication,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp),
-                  )
-                  Spacer(modifier = Modifier.width(12.dp))
-                  Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                      text = drug.dci,
-                      style = MaterialTheme.typography.titleSmall,
-                      fontWeight = FontWeight.SemiBold,
-                      maxLines = 1,
-                      overflow = TextOverflow.Ellipsis,
+                  Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                  ) {
+                    Icon(
+                      imageVector = Icons.Rounded.Medication,
+                      contentDescription = null,
+                      tint = MaterialTheme.colorScheme.primary,
+                      modifier = Modifier.size(20.dp),
                     )
-                    val brands =
-                      if (drug.brandNames.isNotEmpty()) drug.brandNames.joinToString(", ")
-                      else drug.therapeuticClass
-                    Text(
-                      text = brands,
-                      style = MaterialTheme.typography.bodySmall,
-                      color = MaterialTheme.colorScheme.onSurfaceVariant,
-                      maxLines = 1,
-                      overflow = TextOverflow.Ellipsis,
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                      Text(
+                        text = drug.dci,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                      )
+                      val brands =
+                        if (drug.brandNames.isNotEmpty()) drug.brandNames.joinToString(", ")
+                        else drug.therapeuticClass
+                      Text(
+                        text = brands,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                      )
+                    }
+                    Icon(
+                      imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                      contentDescription = null,
+                      tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                   }
-                  Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                  )
                 }
               }
             }
-          }
 
-          if (liveProtocols.isNotEmpty()) {
-            item(key = "hdr_live_protos") {
-              Text(
-                text = "Articles (${liveProtocols.size})",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.SemiBold,
-              )
-            }
-            items(liveProtocols, key = { "live_proto_${it.id}" }) { proto ->
-              val spec = specialtyById(proto.specialtyId)
-              val accent = chapterClinicalAccent(spec?.id ?: "", spec?.name ?: "")
-              Surface(
-                modifier =
-                  Modifier.fillMaxWidth()
-                    .defaultMinSize(minHeight = 56.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable { onOpenProtocol(proto.id) },
-                color = MaterialTheme.colorScheme.surface,
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-              ) {
-                Row(
-                  modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                  verticalAlignment = Alignment.CenterVertically,
+            if (liveProtocols.isNotEmpty()) {
+              item(key = "hdr_live_protos") {
+                Text(
+                  text = "Articles (${liveProtocols.size})",
+                  style = MaterialTheme.typography.labelLarge,
+                  color = MaterialTheme.colorScheme.primary,
+                  fontWeight = FontWeight.SemiBold,
+                )
+              }
+              items(liveProtocols, key = { "live_proto_${it.id}" }) { proto ->
+                val spec = specialtyById(proto.specialtyId)
+                Surface(
+                  modifier =
+                    Modifier.fillMaxWidth()
+                      .defaultMinSize(minHeight = 56.dp)
+                      .clip(RoundedCornerShape(10.dp))
+                      .clickable { onOpenProtocol(proto.id) },
+                  color = MaterialTheme.colorScheme.surface,
+                  shape = RoundedCornerShape(10.dp),
+                  border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 ) {
-                  Icon(
-                    imageVector = Icons.Rounded.Description,
-                    contentDescription = null,
-                    tint = accent,
-                    modifier = Modifier.size(20.dp),
-                  )
-                  Spacer(modifier = Modifier.width(12.dp))
-                  Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                      text = proto.title,
-                      style = MaterialTheme.typography.titleSmall,
-                      fontWeight = FontWeight.SemiBold,
-                      maxLines = 2,
-                      overflow = TextOverflow.Ellipsis,
+                  Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                  ) {
+                    Icon(
+                      imageVector = Icons.Rounded.Description,
+                      contentDescription = null,
+                      tint = AzureBlue,
+                      modifier = Modifier.size(20.dp),
                     )
-                    Text(
-                      text = proto.subtitle.ifBlank { spec?.name ?: "" },
-                      style = MaterialTheme.typography.bodySmall,
-                      color = MaterialTheme.colorScheme.onSurfaceVariant,
-                      maxLines = 1,
-                      overflow = TextOverflow.Ellipsis,
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                      Text(
+                        text = proto.title,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                      )
+                      Text(
+                        text = proto.subtitle.ifBlank { spec?.name ?: "" },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                      )
+                    }
+                    Icon(
+                      imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                      contentDescription = null,
+                      tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                   }
-                  Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                  )
                 }
               }
             }
           }
         }
-      }
-    } else {
-      Column(
-        modifier = Modifier.fillMaxSize().padding(innerPadding).padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-      ) {
-        allTiles.chunked(2).forEach { rowTiles ->
-          Row(
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-          ) {
-            rowTiles.forEach { card ->
-              VividEqualChapterTile(
-                card = card,
-                modifier = Modifier.weight(1f).fillMaxSize(),
-              )
-            }
-            if (rowTiles.size == 1) {
-              Spacer(modifier = Modifier.weight(1f))
+      } else {
+        Column(
+          modifier = Modifier.weight(1f).fillMaxWidth(),
+          verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          allTiles.chunked(2).forEach { rowTiles ->
+            Row(
+              modifier = Modifier.fillMaxWidth().weight(1f),
+              horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+              rowTiles.forEach { card ->
+                VividSolidTile(
+                  card = card,
+                  modifier = Modifier.weight(1f).fillMaxSize(),
+                )
+              }
+              if (rowTiles.size == 1) {
+                Spacer(modifier = Modifier.weight(1f))
+              }
             }
           }
         }
@@ -549,55 +508,52 @@ fun HomeScreen(
 }
 
 @Composable
-private fun VividEqualChapterTile(
+private fun VividSolidTile(
   card: ClinicalChapterCard,
   modifier: Modifier = Modifier,
 ) {
+  val interactionSource = remember { MutableInteractionSource() }
   Surface(
     modifier =
       modifier
-        .clip(RoundedCornerShape(18.dp))
-        .clickable(onClick = card.onClick),
-    shape = RoundedCornerShape(18.dp),
-    color = Color.Transparent,
-    shadowElevation = 4.dp,
+        .clip(RoundedCornerShape(10.dp))
+        .clickable(
+          interactionSource = interactionSource,
+          indication = ripple(color = Color.White),
+          onClick = card.onClick,
+        ),
+    shape = RoundedCornerShape(10.dp),
+    color = card.solidColor,
+    shadowElevation = 2.dp,
   ) {
     Column(
-      modifier =
-        Modifier.fillMaxSize()
-          .background(
-            Brush.linearGradient(
-              colors = listOf(card.gradient.start, card.gradient.end),
-            ),
-          )
-          .padding(horizontal = 10.dp, vertical = 8.dp),
+      modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 8.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.Center,
     ) {
-      Box(
-        modifier =
-          Modifier.size(38.dp)
-            .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.22f)),
-        contentAlignment = Alignment.Center,
-      ) {
-        Icon(
-          imageVector = card.icon,
-          contentDescription = null,
-          tint = Color.White,
-          modifier = Modifier.size(21.dp),
-        )
-      }
-      Spacer(modifier = Modifier.height(7.dp))
+      Image(
+        painter = painterResource(id = card.iconRes),
+        contentDescription = null,
+        modifier = Modifier.size(38.dp),
+      )
+      Spacer(modifier = Modifier.height(6.dp))
       Text(
         text = card.title,
-        fontSize = 13.5.sp,
-        lineHeight = 16.sp,
-        fontWeight = FontWeight.Bold,
+        fontSize = 15.sp,
+        lineHeight = 18.sp,
+        fontWeight = FontWeight.Medium,
         color = Color.White,
         textAlign = TextAlign.Center,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
+      )
+      Spacer(modifier = Modifier.height(2.dp))
+      Text(
+        text = card.countText,
+        fontSize = 12.sp,
+        color = Color.White.copy(alpha = 0.75f),
+        textAlign = TextAlign.Center,
+        maxLines = 1,
       )
     }
   }
@@ -720,7 +676,7 @@ fun ChapterDetailScreen(
                     isBookmarked = bookmarkedIds.contains(protocol.id),
                     onClick = { onOpenProtocol(protocol.id) },
                     onToggleBookmark = { onToggleBookmark(protocol.id) },
-                    tagText = protocol.updatedTag,
+                    showSubtitle = false,
                   )
                   if (idx < subProtocols.lastIndex) {
                     HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
@@ -744,6 +700,7 @@ fun ProtocolListRow(
   badgeText: String? = null,
   badgeColor: Color? = null,
   tagText: String? = null,
+  showSubtitle: Boolean = true,
 ) {
   Row(
     modifier =
@@ -792,7 +749,7 @@ fun ProtocolListRow(
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
       )
-      if (protocol.subtitle.isNotBlank()) {
+      if (showSubtitle && protocol.subtitle.isNotBlank()) {
         Text(
           text = protocol.subtitle,
           style = MaterialTheme.typography.bodySmall,
