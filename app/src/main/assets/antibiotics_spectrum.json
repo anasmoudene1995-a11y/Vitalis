@@ -1,0 +1,1704 @@
+{
+  "title": "Synthèse des Spectres d'Activité des Antibiotiques",
+  "subtitle": "Classification par familles et sensibilité par germe — Référentiels CA-SFM / EUCAST, SPILF, ESCMID, SFAR / SRLF",
+  "legend": [
+    {
+      "level": "++",
+      "label": "Très actif / référence",
+      "color": "green"
+    },
+    {
+      "level": "+",
+      "label": "Actif",
+      "color": "blue"
+    },
+    {
+      "level": "±",
+      "label": "Activité variable, classe/CMI-dépendante ou en association",
+      "color": "yellow"
+    },
+    {
+      "level": "-",
+      "label": "Inactif / résistance naturelle ou majeure",
+      "color": "red"
+    }
+  ],
+  "germs": [
+    {
+      "id": "strepto_pneumo",
+      "name": "Streptocoques / Pneumocoque",
+      "short": "Strepto / Pneumo"
+    },
+    {
+      "id": "sams",
+      "name": "Staphylocoque doré sensible à la méticilline",
+      "short": "SAMS"
+    },
+    {
+      "id": "sarm",
+      "name": "Staphylocoque doré résistant à la méticilline",
+      "short": "SARM"
+    },
+    {
+      "id": "e_faecalis",
+      "name": "Enterococcus faecalis",
+      "short": "E. faecalis"
+    },
+    {
+      "id": "e_faecium",
+      "name": "Enterococcus faecium",
+      "short": "E. faecium"
+    },
+    {
+      "id": "listeria",
+      "name": "Listeria monocytogenes",
+      "short": "Listeria"
+    },
+    {
+      "id": "bgn_sensibles",
+      "name": "Bacilles à Gram négatif (Entérobactéries sensibles)",
+      "short": "BGN sensibles"
+    },
+    {
+      "id": "blse",
+      "name": "Entérobactéries à bêta-lactamase à spectre élargi",
+      "short": "EBLSE"
+    },
+    {
+      "id": "epc",
+      "name": "Entérobactéries productrices de carbapénémase",
+      "short": "EPC"
+    },
+    {
+      "id": "pseudomonas",
+      "name": "Pseudomonas aeruginosa",
+      "short": "P. aeruginosa"
+    },
+    {
+      "id": "anaerobies",
+      "name": "Anaérobies (Bacteroides fragilis)",
+      "short": "Anaérobies"
+    },
+    {
+      "id": "intracellulaires",
+      "name": "Bactéries intracellulaires",
+      "short": "Intracellulaires"
+    }
+  ],
+  "molecules": [
+    {
+      "id": "pen_g_v",
+      "name": "Pénicilline G / Pénicilline V",
+      "family": "BÊTA-LACTAMINES — PÉNICILLINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "-"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "±"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "+"
+        },
+        "bgn_sensibles": {
+          "level": "-"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "±",
+          "note": "sus-diaphragmatiques"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "cloxacilline",
+      "name": "Cloxacilline / Oxacilline",
+      "family": "BÊTA-LACTAMINES — PÉNICILLINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "+"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "-"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "amoxicilline",
+      "name": "Amoxicilline",
+      "family": "BÊTA-LACTAMINES — PÉNICILLINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "-"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "++"
+        },
+        "e_faecium": {
+          "level": "-",
+          "note": "Résistance >85%"
+        },
+        "listeria": {
+          "level": "++"
+        },
+        "bgn_sensibles": {
+          "level": "±"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "±"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "amox_clav",
+      "name": "Amoxicilline / Acide clavulanique",
+      "family": "BÊTA-LACTAMINES — PÉNICILLINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "++"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "++"
+        },
+        "bgn_sensibles": {
+          "level": "+"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "++"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "pip_tazo",
+      "name": "Pipéracilline / Tazobactam",
+      "family": "BÊTA-LACTAMINES — PÉNICILLINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "+"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "+"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "+"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "±",
+          "note": "non recommandé en sepsis"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "++"
+        },
+        "anaerobies": {
+          "level": "++"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "cefazoline",
+      "name": "Céfazoline (1re génération)",
+      "family": "BÊTA-LACTAMINES — CÉPHALOSPORINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "+"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "±"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "cefuroxime",
+      "name": "Céfuroxime (2e génération)",
+      "family": "BÊTA-LACTAMINES — CÉPHALOSPORINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "+"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "+"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-",
+          "note": "Céfoxitine : +"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "ceftriaxone",
+      "name": "Ceftriaxone / Céfotaxime (3e génération)",
+      "family": "BÊTA-LACTAMINES — CÉPHALOSPORINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "ceftazidime",
+      "name": "Ceftazidime (3e génération antipyocyanique)",
+      "family": "BÊTA-LACTAMINES — CÉPHALOSPORINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "±"
+        },
+        "sams": {
+          "level": "-"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "++"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "cefepime",
+      "name": "Céfépime (4e génération)",
+      "family": "BÊTA-LACTAMINES — CÉPHALOSPORINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "++",
+          "note": "+ céphalosporinase"
+        },
+        "blse": {
+          "level": "±"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "++"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "ceftaroline",
+      "name": "Ceftaroline / Ceftobiprole (5e génération)",
+      "family": "BÊTA-LACTAMINES — CÉPHALOSPORINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "++"
+        },
+        "e_faecalis": {
+          "level": "-",
+          "note": "Ceftobiprole : ±"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-",
+          "note": "Ceftobiprole : ±"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "ceftolozane_tazo",
+      "name": "Ceftolozane / Tazobactam",
+      "family": "BÊTA-LACTAMINES — CÉPHALOSPORINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "-"
+        },
+        "sams": {
+          "level": "-"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "++"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "++",
+          "note": "multirésistant"
+        },
+        "anaerobies": {
+          "level": "±"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "ceftazidime_avi",
+      "name": "Ceftazidime / Avibactam",
+      "family": "BÊTA-LACTAMINES — CÉPHALOSPORINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "-"
+        },
+        "sams": {
+          "level": "-"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "++"
+        },
+        "epc": {
+          "level": "++",
+          "note": "carbapénémases KPC, OXA-48"
+        },
+        "pseudomonas": {
+          "level": "++"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "cefiderocol",
+      "name": "Céfidérocol",
+      "family": "BÊTA-LACTAMINES — CÉPHALOSPORINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "-"
+        },
+        "sams": {
+          "level": "-"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "++"
+        },
+        "epc": {
+          "level": "++",
+          "note": "+ métallo-bêta-lactamases"
+        },
+        "pseudomonas": {
+          "level": "++"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "ertapeneme",
+      "name": "Ertapénème",
+      "family": "BÊTA-LACTAMINES — CARBAPÉNÈMES ET MONOBACTAME",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "+"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "±"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "++"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "++"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "imipeneme_mero",
+      "name": "Imipénème / Méropénème",
+      "family": "BÊTA-LACTAMINES — CARBAPÉNÈMES ET MONOBACTAME",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "+",
+          "note": "Imipénème / Méropénème : ±"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "++",
+          "note": "Méropénème"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "++"
+        },
+        "epc": {
+          "level": "-",
+          "label": "-¹",
+          "note": "Inactifs en monothérapie, hors nouvelles associations avec inhibiteurs (Méropénème/Vaborbactam, Imipénème/Relebactam) actives sur les KPC (inactives sur OXA-48 et MBL).",
+          "noteRef": "1"
+        },
+        "pseudomonas": {
+          "level": "++"
+        },
+        "anaerobies": {
+          "level": "++"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "aztreonam",
+      "name": "Aztréonam",
+      "family": "BÊTA-LACTAMINES — CARBAPÉNÈMES ET MONOBACTAME",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "-"
+        },
+        "sams": {
+          "level": "-"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "±",
+          "label": "±²",
+          "note": "métallo-bêta-lactamases (NDM, VIM, IMP) — toujours associé à Ceftazidime/Avibactam en clinique pour inhiber les BLSE/AmpC co-exprimées.",
+          "noteRef": "2"
+        },
+        "pseudomonas": {
+          "level": "+"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "gentamicine",
+      "name": "Gentamicine",
+      "family": "AMINOSIDES (EN ASSOCIATION)",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "+",
+          "label": "+*",
+          "noteRef": "*"
+        },
+        "sams": {
+          "level": "++",
+          "label": "++*",
+          "noteRef": "*"
+        },
+        "sarm": {
+          "level": "±"
+        },
+        "e_faecalis": {
+          "level": "+",
+          "label": "+*",
+          "noteRef": "*"
+        },
+        "e_faecium": {
+          "level": "±",
+          "label": "±*",
+          "note": "si bas niveau de résistance",
+          "noteRef": "*"
+        },
+        "listeria": {
+          "level": "++",
+          "label": "++*",
+          "noteRef": "*"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "±"
+        },
+        "epc": {
+          "level": "±"
+        },
+        "pseudomonas": {
+          "level": "±"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "amikacine",
+      "name": "Amikacine",
+      "family": "AMINOSIDES (EN ASSOCIATION)",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "-"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-",
+          "note": "Résistance naturelle"
+        },
+        "listeria": {
+          "level": "±"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "++"
+        },
+        "epc": {
+          "level": "±"
+        },
+        "pseudomonas": {
+          "level": "++"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "tobramycine",
+      "name": "Tobramycine",
+      "family": "AMINOSIDES (EN ASSOCIATION)",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "-"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-",
+          "note": "Résistance naturelle"
+        },
+        "listeria": {
+          "level": "±"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "±"
+        },
+        "epc": {
+          "level": "±"
+        },
+        "pseudomonas": {
+          "level": "++"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "ciprofloxacine",
+      "name": "Ciprofloxacine / Ofloxacine",
+      "family": "FLUOROQUINOLONES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "-"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "±"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "±"
+        },
+        "epc": {
+          "level": "±"
+        },
+        "pseudomonas": {
+          "level": "++",
+          "note": "Ciprofloxacine"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "++"
+        }
+      }
+    },
+    {
+      "id": "levofloxacine",
+      "name": "Lévofloxacine",
+      "family": "FLUOROQUINOLONES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "±"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "±"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "±"
+        },
+        "epc": {
+          "level": "±"
+        },
+        "pseudomonas": {
+          "level": "+"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "++"
+        }
+      }
+    },
+    {
+      "id": "moxifloxacine",
+      "name": "Moxifloxacine",
+      "family": "FLUOROQUINOLONES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "±"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "±"
+        },
+        "bgn_sensibles": {
+          "level": "+"
+        },
+        "blse": {
+          "level": "±"
+        },
+        "epc": {
+          "level": "±"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "+"
+        },
+        "intracellulaires": {
+          "level": "++"
+        }
+      }
+    },
+    {
+      "id": "vancomycine",
+      "name": "Vancomycine / Teicoplanine",
+      "family": "ANTIBIOTIQUES ANTI-GRAM POSITIF DE RÉFÉRENCE (GLYCOPEPTIDES, LIPOPEPTIDES, OXAZOLIDINONES)",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "++"
+        },
+        "e_faecalis": {
+          "level": "++"
+        },
+        "e_faecium": {
+          "level": "++",
+          "note": "hors entérocoques résistants à la vancomycine"
+        },
+        "listeria": {
+          "level": "±",
+          "label": "±³",
+          "note": "Activité bactériostatique et échecs documentés dans les neuroméningites ; préférer Cotrimoxazole ou Méropénème en alternative à l'amoxicilline.",
+          "noteRef": "3"
+        },
+        "bgn_sensibles": {
+          "level": "-"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "±",
+          "note": "Clostridioides difficile par voie orale"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "daptomycine",
+      "name": "Daptomycine (hors poumon)",
+      "family": "ANTIBIOTIQUES ANTI-GRAM POSITIF DE RÉFÉRENCE (GLYCOPEPTIDES, LIPOPEPTIDES, OXAZOLIDINONES)",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "++"
+        },
+        "e_faecalis": {
+          "level": "++"
+        },
+        "e_faecium": {
+          "level": "++",
+          "note": "+ entérocoques résistants à la vancomycine"
+        },
+        "listeria": {
+          "level": "±"
+        },
+        "bgn_sensibles": {
+          "level": "-"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "linezolide",
+      "name": "Linézolide / Tédizolide",
+      "family": "ANTIBIOTIQUES ANTI-GRAM POSITIF DE RÉFÉRENCE (GLYCOPEPTIDES, LIPOPEPTIDES, OXAZOLIDINONES)",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "++"
+        },
+        "e_faecalis": {
+          "level": "++"
+        },
+        "e_faecium": {
+          "level": "++",
+          "note": "+ entérocoques résistants à la vancomycine"
+        },
+        "listeria": {
+          "level": "+"
+        },
+        "bgn_sensibles": {
+          "level": "-"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "macrolides",
+      "name": "Macrolides",
+      "family": "MACROLIDES, LINCOSAMIDES, SYNERGISTINES ET CYCLINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "+"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "+"
+        },
+        "bgn_sensibles": {
+          "level": "-"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "++"
+        }
+      }
+    },
+    {
+      "id": "clindamycine",
+      "name": "Clindamycine (effet anti-toxinique)",
+      "family": "MACROLIDES, LINCOSAMIDES, SYNERGISTINES ET CYCLINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "±"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "±"
+        },
+        "bgn_sensibles": {
+          "level": "-"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "+"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "pristinamycine",
+      "name": "Pristinamycine",
+      "family": "MACROLIDES, LINCOSAMIDES, SYNERGISTINES ET CYCLINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "++"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "±"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "+",
+          "note": "+ entérocoques résistants à la vancomycine"
+        },
+        "listeria": {
+          "level": "±"
+        },
+        "bgn_sensibles": {
+          "level": "-"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "+"
+        }
+      }
+    },
+    {
+      "id": "doxycycline",
+      "name": "Doxycycline",
+      "family": "MACROLIDES, LINCOSAMIDES, SYNERGISTINES ET CYCLINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "±"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "±"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "±"
+        },
+        "listeria": {
+          "level": "+"
+        },
+        "bgn_sensibles": {
+          "level": "±"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "++"
+        }
+      }
+    },
+    {
+      "id": "tigecycline",
+      "name": "Tigécycline",
+      "family": "MACROLIDES, LINCOSAMIDES, SYNERGISTINES ET CYCLINES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "+"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "++"
+        },
+        "e_faecalis": {
+          "level": "++"
+        },
+        "e_faecium": {
+          "level": "++",
+          "note": "+ entérocoques résistants à la vancomycine"
+        },
+        "listeria": {
+          "level": "+"
+        },
+        "bgn_sensibles": {
+          "level": "+"
+        },
+        "blse": {
+          "level": "++"
+        },
+        "epc": {
+          "level": "+",
+          "note": "en association"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "++"
+        },
+        "intracellulaires": {
+          "level": "+"
+        }
+      }
+    },
+    {
+      "id": "metronidazole",
+      "name": "Métronidazole",
+      "family": "AUTRES FAMILLES MAJEURES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "-"
+        },
+        "sams": {
+          "level": "-"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "-"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "++"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "cotrimoxazole",
+      "name": "Cotrimoxazole (Triméthoprime-Sulfaméthoxazole)",
+      "family": "AUTRES FAMILLES MAJEURES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "±"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "+"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "++"
+        },
+        "bgn_sensibles": {
+          "level": "+"
+        },
+        "blse": {
+          "level": "±"
+        },
+        "epc": {
+          "level": "±"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "colistine",
+      "name": "Colistine",
+      "family": "AUTRES FAMILLES MAJEURES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "-"
+        },
+        "sams": {
+          "level": "-"
+        },
+        "sarm": {
+          "level": "-"
+        },
+        "e_faecalis": {
+          "level": "-"
+        },
+        "e_faecium": {
+          "level": "-"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "++"
+        },
+        "epc": {
+          "level": "++",
+          "note": "en association"
+        },
+        "pseudomonas": {
+          "level": "++"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "fosfomycine",
+      "name": "Fosfomycine (intraveineuse en association)",
+      "family": "AUTRES FAMILLES MAJEURES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "±"
+        },
+        "sams": {
+          "level": "+"
+        },
+        "sarm": {
+          "level": "+"
+        },
+        "e_faecalis": {
+          "level": "±"
+        },
+        "e_faecium": {
+          "level": "±"
+        },
+        "listeria": {
+          "level": "-"
+        },
+        "bgn_sensibles": {
+          "level": "++"
+        },
+        "blse": {
+          "level": "++"
+        },
+        "epc": {
+          "level": "±",
+          "note": "en association"
+        },
+        "pseudomonas": {
+          "level": "+"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "-"
+        }
+      }
+    },
+    {
+      "id": "rifampicine",
+      "name": "Rifampicine (en association)",
+      "family": "AUTRES FAMILLES MAJEURES",
+      "spectra": {
+        "strepto_pneumo": {
+          "level": "+"
+        },
+        "sams": {
+          "level": "++"
+        },
+        "sarm": {
+          "level": "++"
+        },
+        "e_faecalis": {
+          "level": "±"
+        },
+        "e_faecium": {
+          "level": "±"
+        },
+        "listeria": {
+          "level": "+"
+        },
+        "bgn_sensibles": {
+          "level": "-"
+        },
+        "blse": {
+          "level": "-"
+        },
+        "epc": {
+          "level": "-"
+        },
+        "pseudomonas": {
+          "level": "-"
+        },
+        "anaerobies": {
+          "level": "-"
+        },
+        "intracellulaires": {
+          "level": "++"
+        }
+      }
+    }
+  ],
+  "clinicalNotes": [
+    {
+      "marker": "*",
+      "title": "Aminosides",
+      "text": "Synergie bactéricide uniquement en association (bêta-lactamine ou glycopeptide) ; vérifier l'absence de haut niveau de résistance pour les entérocoques."
+    },
+    {
+      "marker": "1",
+      "title": "Carbapénèmes & EPC",
+      "text": "Inactifs en monothérapie, hors nouvelles associations avec inhibiteurs (Méropénème/Vaborbactam, Imipénème/Relebactam) actives sur les KPC (inactives sur OXA-48 et MBL)."
+    },
+    {
+      "marker": "2",
+      "title": "Aztréonam & MBL (NDM, VIM, IMP)",
+      "text": "Non hydrolysé par les métallo-bêta-lactamases, mais toujours associé à Ceftazidime/Avibactam en clinique pour inhiber les BLSE/AmpC co-exprimées (ESCMID/IDSA)."
+    },
+    {
+      "marker": "3",
+      "title": "Vancomycine & Listeria",
+      "text": "Activité bactériostatique et échecs documentés dans les neuroméningites ; préférer Cotrimoxazole ou Méropénème en alternative à l'amoxicilline."
+    }
+  ]
+}

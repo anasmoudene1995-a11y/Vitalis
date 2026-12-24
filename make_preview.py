@@ -468,6 +468,93 @@ html.dark .article-wrap .table-responsive * { color: #0f172a !important; }
 .zoom-modal.open { display: flex; }
 .zoom-body { flex: 1; overflow: auto; padding: 12px; background: #fff; }
 .zoom-inner { transform-origin: top left; transition: transform 0.12s ease; }
+/* Anti-infectieux Hub & Spectres ATB */
+.af-hub-grid {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 10px;
+}
+.af-hub-tile {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; padding: 10px 8px; border-radius: 12px;
+  text-decoration: none; color: #ffffff; text-align: center; min-height: 0;
+}
+.af-hub-tile svg { width: 34px; height: 34px; flex-shrink: 0; }
+.af-hub-tile .t { font-size: 14px; font-weight: 600; line-height: 1.18; }
+.af-hub-tile .s { font-size: 11px; line-height: 1.25; opacity: 0.86; }
+.seg-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--surface); border-bottom: 1px solid var(--outline); flex-shrink: 0;
+}
+.seg-tab {
+  border: none; background: transparent; padding: 11px 4px;
+  font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer;
+  border-bottom: 2.5px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.seg-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.spec-legend {
+  display: flex; gap: 6px; overflow-x: auto; padding: 6px 12px;
+  scrollbar-width: none; flex-shrink: 0;
+}
+.spec-legend::-webkit-scrollbar { display: none; }
+.sp-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.lv-pp { background: #ddf6e4; color: #14532d; }
+.lv-p  { background: #dbeafe; color: #1e40af; }
+.lv-pm { background: #fef3c7; color: #854d0e; }
+.lv-m  { background: #fee2e2; color: #991b1b; }
+html.dark .lv-pp { background: #14532d; color: #dcfce7; }
+html.dark .lv-p  { background: #1e3a8a; color: #dbeafe; }
+html.dark .lv-pm { background: #713f12; color: #fef9c3; }
+html.dark .lv-m  { background: #7f1d1d; color: #fee2e2; }
+.notes-acc {
+  margin: 2px 12px 6px; border-radius: 10px;
+  background: var(--surface-low); border: 1px solid var(--outline);
+}
+.notes-acc summary {
+  list-style: none; cursor: pointer; padding: 8px 10px;
+  font-size: 12.5px; font-weight: 600; display: flex; align-items: center; justify-content: space-between;
+}
+.notes-acc summary::-webkit-details-marker { display: none; }
+.notes-acc .nb { padding: 0 10px 10px; font-size: 11.5px; line-height: 1.4; display: flex; flex-direction: column; gap: 5px; }
+.matrix-wrap {
+  flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--outline);
+  position: relative; scrollbar-width: none;
+}
+.matrix-wrap::-webkit-scrollbar { display: none; }
+.matrix-tbl { border-collapse: separate; border-spacing: 0; width: max-content; }
+.matrix-tbl th, .matrix-tbl td {
+  border-right: 1px solid var(--outline); border-bottom: 1px solid var(--outline);
+  padding: 5px 4px; text-align: center; vertical-align: middle; font-size: 11px;
+}
+.matrix-tbl thead th {
+  position: sticky; top: 0; z-index: 3; background: #0f172a; color: #ffffff;
+  font-size: 10px; line-height: 1.15; min-width: 72px; max-width: 76px; height: 48px;
+}
+.matrix-tbl th.corner {
+  position: sticky; left: 0; top: 0; z-index: 5; min-width: 142px; max-width: 142px; text-align: left; padding-left: 8px;
+}
+.matrix-tbl td.mol-col {
+  position: sticky; left: 0; z-index: 2; background: var(--surface); color: var(--fg);
+  min-width: 142px; max-width: 142px; text-align: left; padding: 6px 8px; font-weight: 600; font-size: 11px; line-height: 1.25;
+}
+.matrix-tbl td.cell-btn { cursor: pointer; min-width: 72px; max-width: 76px; height: 48px; }
+.cell-note-mini { display: block; font-size: 8.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68px; margin-top: 1px; }
+.cell-modal-bg {
+  position: absolute; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.55);
+  display: none; align-items: center; justify-content: center; padding: 18px;
+}
+.cell-modal-bg.open { display: flex; }
+.cell-modal-card {
+  width: 100%; border-radius: 16px; background: var(--surface); color: var(--fg);
+  padding: 16px; border: 1px solid var(--outline); box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+}
+.mod-wait {
+  margin: 24px 16px; padding: 20px; border-radius: 18px; background: var(--surface);
+  border: 1px solid var(--outline); text-align: center;
+}
 """
 
 THEME_HEAD_JS = """<script>
@@ -669,6 +756,16 @@ def main() -> None:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     shutil.copytree(ASSETS / "assets", OUT / "assets")
+    for jf in (
+        "antibiotics_spectrum.json",
+        "antibioprophylaxie_sfar.json",
+        "atb_probabiliste_rea.json",
+        "allergie_betalactamines.json",
+        "stp_perfusions_atb.json",
+    ):
+        src_j = ROOT / "app" / "src" / "main" / "assets" / jf
+        if src_j.exists():
+            shutil.copy2(src_j, OUT / jf)
     logo_src = ROOT / "app" / "src" / "main" / "res" / "drawable" / "vitalis_logo.png"
     if logo_src.exists():
         shutil.copy2(logo_src, OUT / "assets" / "vitalis_logo.png")
@@ -770,7 +867,7 @@ def main() -> None:
         order, col, ico = tile_spec(c[3])
         cnt = len(arts_of(c[0]))
         tile_items.append((order, f"chap_{c[0]}.html", col, ico, c[3], f"{cnt} fiches"))
-    tile_items.append((7, "antiinfectieux.html", "#0D9488", IC_ANTI_INFECTIEUX, "Anti-infectieux", f"{len(antiinf)} molécules"))
+    tile_items.append((7, "antiinfectieux.html", "#0D9488", IC_ANTI_INFECTIEUX, "Anti-infectieux", "6 modules"))
     tile_items.sort(key=lambda x: x[0])
 
     tiles = [
@@ -1022,7 +1119,68 @@ function filterList(v){{
         encoding="utf-8",
     )
 
-    # ---------------- Anti-infectieux (cartes mobiles M3) ----------------
+    # ---------------- Anti-infectieux Hub 2x3 + Modules ----------------
+    af_hub_cards = [
+        (
+            "antiinfectieux_posologies.html",
+            "#0D9488",
+            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.8 18.4L14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z"/></svg>',
+            "Posologies & Rein / EER",
+            f"{len(antiinf)} mol. · adulte, enfant, DFG & dialyse",
+        ),
+        (
+            "antiinfectieux_spectres.html",
+            "#0284C7",
+            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/></svg>',
+            "Spectres d’activité ATB",
+            "36 molécules × 12 germes",
+        ),
+        (
+            "antiinfectieux_antibioprophylaxie_sfar.html",
+            "#00A0D2",
+            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>',
+            "Antibioprophylaxie (SFAR)",
+            "Par chirurgie, réinjection & allergie",
+        ),
+        (
+            "antiinfectieux_atb_probabiliste_rea.html",
+            "#10B981",
+            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
+            "Probabiliste Réa",
+            "Par foyer infectieux & BMR",
+        ),
+        (
+            "antiinfectieux_allergie_betalactamines.html",
+            "#DF8C1A",
+            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>',
+            "Allergie Bêta-lactamines",
+            "Chaînes R1 & réactions croisées",
+        ),
+        (
+            "antiinfectieux_stp_perfusions_atb.html",
+            "#6366F1",
+            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>',
+            "STP & Perfusions",
+            "PSE continu, pics/résiduelles & obésité",
+        ),
+    ]
+    hub_tiles_html = "".join(
+        f'<a class="af-hub-tile" href="{href}" style="background:{col}">{ico}<span class="t">{esc(title)}</span><span class="s">{esc(sub)}</span></a>'
+        for href, col, ico, title, sub in af_hub_cards
+    )
+    (OUT / "antiinfectieux.html").write_text(
+        phone_page(
+            "Anti-infectieux",
+            f'<div class="af-hub-grid">{hub_tiles_html}</div>',
+            subtitle="Hub clinique · 6 sous-rubriques",
+            back_href="index.html",
+            active_tab="antiinf",
+            accent_color=AZURE,
+            main_class="home-fit",
+        ),
+        encoding="utf-8",
+    )
+
     medcom_by_id = {mc[0]: mc for mc in medcoms}
     med_by_id = {m[0]: m[1] for m in meds}
     af_cards = []
@@ -1063,10 +1221,215 @@ function filterAf(v){{
 }}
 </script>
 """
-    (OUT / "antiinfectieux.html").write_text(
-        phone_page("Anti-infectieux", af_body, subtitle=f"{len(antiinf)} molécules", back_href="index.html", active_tab="antiinf", accent_color=AZURE, flush=True),
+    (OUT / "antiinfectieux_posologies.html").write_text(
+        phone_page("Posologies & Rein / EER", af_body, subtitle=f"{len(antiinf)} molécules", back_href="antiinfectieux.html", show_nav=False, accent_color=AZURE, flush=True),
         encoding="utf-8",
     )
+
+    spec_body = """
+<div class="seg-tabs" id="specTabs">
+  <button class="seg-tab active" onclick="setSpecTab(0)">Par germe</button>
+  <button class="seg-tab" onclick="setSpecTab(1)">Par antibiotique</button>
+  <button class="seg-tab" onclick="setSpecTab(2)">Tableau complet</button>
+</div>
+<div class="spec-legend">
+  <span class="sp-pill lv-pp">++ Très actif</span>
+  <span class="sp-pill lv-p">+ Actif</span>
+  <span class="sp-pill lv-pm">± Variable</span>
+  <span class="sp-pill lv-m">− Inactif</span>
+</div>
+<details class="notes-acc" id="notesAcc">
+  <summary><span>Notes cliniques (<span id="notesCnt">0</span>)</span><span>▾</span></summary>
+  <div class="nb" id="notesList"></div>
+</details>
+<div id="specView" style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;"></div>
+"""
+    spec_overlay = """
+<div class="cell-modal-bg" id="cellModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="cell-modal-card">
+    <div style="font-size:15px;font-weight:700;margin-bottom:2px" id="cmMol"></div>
+    <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px" id="cmFam"></div>
+    <div style="font-size:13px;font-weight:600;margin-bottom:8px" id="cmGerm"></div>
+    <div id="cmBadge" style="margin-bottom:8px"></div>
+    <div id="cmNote" style="font-size:12.5px;margin-bottom:8px"></div>
+    <div id="cmClin" style="font-size:12px;background:var(--surface-high);padding:8px 10px;border-radius:10px;margin-bottom:10px;display:none"></div>
+    <div style="text-align:right"><button class="art-tool-btn" onclick="document.getElementById('cellModal').classList.remove('open')">Fermer</button></div>
+  </div>
+</div>
+"""
+    spec_scripts = """<script>
+(function(){
+  var DATA=null, TAB=0, GERM='strepto_pneumo', SHOW_INACTIVE=false, Q='';
+  var LV_CLS={'++':'lv-pp','+':'lv-p','±':'lv-pm','-':'lv-m'};
+  var LV_LBL={'++':'Très actif / référence','+':'Actif','±':'Activité variable','-':'Inactif / résistant'};
+  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function fold(s){return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}
+  window.openCell=function(mid, gid){
+    if(!DATA)return;
+    var mol=DATA.molecules.find(function(m){return m.id===mid;});
+    var germ=DATA.germs.find(function(g){return g.id===gid;});
+    if(!mol||!germ)return;
+    var c=mol.spectra[gid]||{level:'-'};
+    document.getElementById('cmMol').textContent=mol.name;
+    document.getElementById('cmFam').textContent=mol.family;
+    document.getElementById('cmGerm').textContent=germ.name;
+    document.getElementById('cmBadge').innerHTML='<span class="sp-pill '+(LV_CLS[c.level]||'lv-m')+'">'+esc(c.label||c.level)+' — '+esc(LV_LBL[c.level]||'')+'</span>';
+    document.getElementById('cmNote').textContent=c.note?('Précision : '+c.note):'';
+    var cn=c.noteRef?DATA.clinicalNotes.find(function(n){return n.marker===c.noteRef;}):null;
+    var el=document.getElementById('cmClin');
+    if(cn){el.style.display='block';el.innerHTML='<b>Note '+esc(cn.marker)+' · '+esc(cn.title)+'</b><br>'+esc(cn.text);}
+    else el.style.display='none';
+    document.getElementById('cellModal').classList.add('open');
+  };
+  window.setSpecTab=function(t){
+    TAB=t;
+    document.querySelectorAll('#specTabs .seg-tab').forEach(function(b,i){b.classList.toggle('active',i===t);});
+    render();
+  };
+  window.setGerm=function(g){GERM=g;render();};
+  window.toggleInact=function(){SHOW_INACTIVE=!SHOW_INACTIVE;render();};
+  window.setSpecQ=function(v){Q=v;render();};
+  function render(){
+    if(!DATA)return;
+    var root=document.getElementById('specView');
+    if(TAB===0){
+      var chips=DATA.germs.map(function(g){
+        return '<button class="m3-chip" style="'+(g.id===GERM?'background:var(--primary-container);color:var(--primary);border-color:var(--primary)':'')+'" onclick="setGerm(\\''+g.id+'\\')">'+esc(g.short||g.name)+'</button>';
+      }).join('');
+      var germObj=DATA.germs.find(function(g){return g.id===GERM;})||DATA.germs[0];
+      var order=SHOW_INACTIVE?['++','+','±','-']:['++','+','±'];
+      var blocks='';
+      order.forEach(function(lv){
+        var list=DATA.molecules.filter(function(m){return (m.spectra[germObj.id]||{}).level===lv;});
+        if(!list.length)return;
+        blocks+='<div style="margin:8px 12px 4px"><span class="sp-pill '+LV_CLS[lv]+'">'+esc(LV_LBL[lv])+' ('+list.length+')</span></div>';
+        list.forEach(function(m){
+          var c=m.spectra[germObj.id];
+          blocks+='<div class="af-card" style="cursor:pointer;display:flex;gap:10px;align-items:center" onclick="openCell(\\''+m.id+'\\',\\''+germObj.id+'\\')">'
+            +'<span class="sp-pill '+LV_CLS[c.level]+'" style="min-width:40px">'+esc(c.label||c.level)+'</span>'
+            +'<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600">'+esc(m.name)+'</div>'
+            +'<div style="font-size:11.5px;color:var(--muted)">'+esc(m.family)+'</div>'
+            +(c.note?'<div style="font-size:11.5px;color:var(--primary);margin-top:2px">'+esc(c.note)+'</div>':'')
+            +'</div></div>';
+        });
+      });
+      root.innerHTML='<div class="chips-row" style="padding:6px 12px;flex-shrink:0">'+chips+'</div>'
+        +'<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 14px;gap:8px;flex-shrink:0">'
+        +'<b style="font-size:12px;color:var(--primary)">'+esc(germObj.name)+'</b>'
+        +'<button class="m3-chip" style="height:28px;font-size:11px;'+(SHOW_INACTIVE?'background:var(--primary-container);color:var(--primary)':'')+'" onclick="toggleInact()">'+(SHOW_INACTIVE?'Tous (− inclus)':'Actifs seul.')+'</button>'
+        +'</div><div style="flex:1;overflow-y:auto;padding-bottom:14px">'+blocks+'</div>';
+    } else if(TAB===1){
+      var f=fold(Q);
+      var mols=DATA.molecules.filter(function(m){return !f||fold(m.name).indexOf(f)>=0||fold(m.family).indexOf(f)>=0;});
+      var fams=[]; var byFam={};
+      mols.forEach(function(m){if(!byFam[m.family]){byFam[m.family]=[];fams.push(m.family);}byFam[m.family].push(m);});
+      var html='<div style="padding:8px 12px;flex-shrink:0"><div class="search-pill"><input type="search" value="'+esc(Q)+'" placeholder="Filtrer antibiotique ou famille…" oninput="setSpecQ(this.value)"></div></div><div style="flex:1;overflow-y:auto;padding-bottom:14px">';
+      fams.forEach(function(fam){
+        html+='<div style="padding:8px 14px 4px;font-size:11.5px;font-weight:700;color:var(--primary)">'+esc(fam)+'</div>';
+        byFam[fam].forEach(function(m){
+          var rows=DATA.germs.map(function(g){
+            var c=m.spectra[g.id]||{level:'-'};
+            return '<div style="display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer" onclick="openCell(\\''+m.id+'\\',\\''+g.id+'\\')">'
+              +'<span class="sp-pill '+LV_CLS[c.level]+'" style="min-width:38px">'+esc(c.label||c.level)+'</span>'
+              +'<span style="font-size:12px;flex:1">'+esc(g.name)+(c.note?' <em style="color:var(--primary)">('+esc(c.note)+')</em>':'')+'</span></div>';
+          }).join('');
+          html+='<details class="sub-card"><summary><span style="flex:1">'+esc(m.name)+'</span></summary><div style="padding:6px 14px 12px;border-top:1px solid var(--outline)">'+rows+'</div></details>';
+        });
+      });
+      root.innerHTML=html+'</div>';
+      var inp=root.querySelector('input'); if(inp&&Q){inp.focus();inp.setSelectionRange(Q.length,Q.length);}
+    } else {
+      var th='<th class="corner">Molécule</th>'+DATA.germs.map(function(g){return '<th>'+esc(g.short||g.name)+'</th>';}).join('');
+      var trs=DATA.molecules.map(function(m){
+        var tds=DATA.germs.map(function(g){
+          var c=m.spectra[g.id]||{level:'-'};
+          return '<td class="cell-btn '+LV_CLS[c.level]+'" onclick="openCell(\\''+m.id+'\\',\\''+g.id+'\\')"><b>'+esc(c.label||c.level)+'</b>'+(c.note?'<span class="cell-note-mini">'+esc(c.note)+'</span>':'')+'</td>';
+        }).join('');
+        return '<tr><td class="mol-col">'+esc(m.name)+'</td>'+tds+'</tr>';
+      }).join('');
+      root.innerHTML='<div class="matrix-wrap"><table class="matrix-tbl"><thead><tr>'+th+'</tr></thead><tbody>'+trs+'</tbody></table></div>';
+    }
+  }
+  fetch('antibiotics_spectrum.json').then(function(r){return r.json();}).then(function(d){
+    DATA=d;
+    document.getElementById('notesCnt').textContent=(d.clinicalNotes||[]).length;
+    document.getElementById('notesList').innerHTML=(d.clinicalNotes||[]).map(function(n){
+      return '<div><b>'+esc(n.marker)+' '+esc(n.title)+' :</b> '+esc(n.text)+'</div>';
+    }).join('');
+    render();
+  });
+})();
+</script>"""
+    (OUT / "antiinfectieux_spectres.html").write_text(
+        phone_page(
+            "Spectres d’activité ATB",
+            spec_body,
+            subtitle="36 molécules × 12 germes",
+            back_href="antiinfectieux.html",
+            show_nav=False,
+            accent_color=AZURE,
+            main_class="home-fit",
+            extra_overlay=spec_overlay,
+            extra_scripts=spec_scripts,
+        ),
+        encoding="utf-8",
+    )
+
+    upcoming_specs = [
+        ("antibioprophylaxie_sfar", "Antibioprophylaxie (SFAR)", "Par chirurgie, réinjection & allergie", "#00A0D2", [
+            "Recherche & filtres par spécialité chirurgicale",
+            "Posologies d'induction, délais & réinjections peropératoires",
+            "Alternatives dédiées en cas d'allergie aux bêta-lactamines",
+        ]),
+        ("atb_probabiliste_rea", "Probabiliste Réa", "Par foyer infectieux & BMR", "#10B981", [
+            "Filtres par foyer infectieux",
+            "Badges d'alerte BMR / BHRe / Pseudomonas / SARM",
+            "Schémas de 1re intention, désescalade & alternatives",
+        ]),
+        ("allergie_betalactamines", "Allergie Bêta-lactamines", "Chaînes R1 & réactions croisées", "#DF8C1A", [
+            "Comparaison des chaînes latérales R1 et réactivités croisées",
+            "Badges d'alerte contre-indication vs alternative sûre",
+            "Conduite pratique selon la gravité de la réaction",
+        ]),
+        ("stp_perfusions_atb", "STP & Perfusions", "PSE continu, pics/résiduelles & obésité", "#6366F1", [
+            "Modalités de perfusion continue (PSE) & stabilité",
+            "Cibles PK/PD, pics, résiduelles & adaptation DFG / obésité",
+            "Tableaux comparatifs lisibles en garde",
+        ]),
+    ]
+    for mid, mtitle, msub, mcol, caps in upcoming_specs:
+        jfile = f"{mid}.json"
+        caps_html = "".join(f'<div style="text-align:left;font-size:12px;margin-top:6px">• {esc(cp)}</div>' for cp in caps)
+        mod_body = f'<div id="modRoot"></div>'
+        mod_scripts = f"""<script>
+(function(){{
+  var root=document.getElementById('modRoot');
+  fetch('{jfile}').then(function(r){{if(!r.ok)throw 0;return r.json();}}).then(function(d){{
+    var items=d.entries||d.items||d.protocols||d.rules||[];
+    root.innerHTML='<div style="padding:12px 14px">'+items.map(function(e){{
+      return '<div class="af-card"><h3>'+ (e.title||e.titre||e.name||'') +'</h3><div style="font-size:12.5px">'+(e.summary||e.resume||'')+'</div></div>';
+    }}).join('')+'</div>';
+  }}).catch(function(){{
+    root.innerHTML='<div class="mod-wait"><div style="font-size:16px;font-weight:700;margin-bottom:8px;color:{mcol}">Module prêt — en attente du fichier {jfile}</div>'
+      +'<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Aucune dose n\\'a été inventée. Déposez {jfile} dans app/src/main/assets/ pour l\\'activer :</div>'
+      +{json.dumps(caps_html)}
+      +'<div style="margin-top:14px"><a class="art-tool-btn" style="text-decoration:none" href="antiinfectieux.html">Retour au hub Anti-infectieux</a></div></div>';
+  }});
+}})();
+</script>"""
+        (OUT / f"antiinfectieux_{mid}.html").write_text(
+            phone_page(
+                mtitle,
+                mod_body,
+                subtitle=msub,
+                back_href="antiinfectieux.html",
+                show_nav=False,
+                accent_color=mcol,
+                flush=True,
+                extra_scripts=mod_scripts,
+            ),
+            encoding="utf-8",
+        )
 
     print(f"Aperçu mobile M3 régénéré dans {OUT} : {len(articles)} articles, {n_fallback} tableaux secours HTML")
 

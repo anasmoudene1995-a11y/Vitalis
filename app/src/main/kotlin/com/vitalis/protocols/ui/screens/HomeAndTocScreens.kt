@@ -293,7 +293,7 @@ fun HomeScreen(
           title = "Anti-infectieux",
           iconRes = R.drawable.ic_anti_infectieux,
           solidColor = Color(0xFF0D9488),
-          countText = "$antiInfectieuxCount molécules",
+          countText = "6 modules",
           isUrgences = false,
           order = 7,
           onClick = onOpenAntiInfectieux,

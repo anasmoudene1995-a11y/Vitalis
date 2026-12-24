@@ -11,6 +11,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object AntiInfectieuxKey : NavKey
 
+@Serializable data object AntiInfectieuxPosologiesKey : NavKey
+
+@Serializable data object AntiInfectieuxSpectrumKey : NavKey
+
+@Serializable data class AntiInfectieuxModuleKey(val moduleId: String) : NavKey
+
 @Serializable data object TechniquesKey : NavKey
 
 @Serializable data class ChapterDetailKey(val specialtyId: String) : NavKey

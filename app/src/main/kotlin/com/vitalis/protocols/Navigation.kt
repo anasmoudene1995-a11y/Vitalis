@@ -39,10 +39,14 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.vitalis.protocols.data.AntiInfectieuxAssets
 import com.vitalis.protocols.ui.VitalisLoadState
 import com.vitalis.protocols.ui.VitalisViewModel
 import com.vitalis.protocols.ui.screens.AboutScreen
+import com.vitalis.protocols.ui.screens.AntiInfectieuxHubScreen
 import com.vitalis.protocols.ui.screens.AntiInfectieuxScreen
+import com.vitalis.protocols.ui.screens.AntibioticsSpectrumScreen
+import com.vitalis.protocols.ui.screens.ModularAntiInfectieuxScreen
 import com.vitalis.protocols.ui.screens.BookmarksScreen
 import com.vitalis.protocols.ui.screens.CalculatorsScreen
 import com.vitalis.protocols.ui.screens.ChapterDetailScreen
@@ -185,7 +189,11 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
           colors = navItemColors,
         )
         NavigationBarItem(
-          selected = currentKey == AntiInfectieuxKey,
+          selected =
+            currentKey == AntiInfectieuxKey ||
+              currentKey == AntiInfectieuxPosologiesKey ||
+              currentKey == AntiInfectieuxSpectrumKey ||
+              currentKey is AntiInfectieuxModuleKey,
           onClick = { navigateTab(AntiInfectieuxKey) },
           icon = { Icon(Icons.Rounded.Biotech, contentDescription = "Anti-infectieux") },
           label = { Text("Anti-inf.", fontSize = 11.sp, maxLines = 1, softWrap = false) },
@@ -222,7 +230,7 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
             onOpenDrug = { backStack.add(DrugDetailKey(it)) },
             onOpenBookmarks = { backStack.add(BookmarksKey) },
             onOpenHistory = { backStack.add(HistoryKey) },
-            onOpenAntiInfectieux = { navigateTab(AntiInfectieuxKey) },
+            onOpenAntiInfectieux = { backStack.add(AntiInfectieuxKey) },
             bottomBar = bottomBar,
           )
         }
@@ -250,13 +258,51 @@ fun VitalisNavigation(viewModel: VitalisViewModel) {
         }
 
         entry<AntiInfectieuxKey> {
+          AntiInfectieuxHubScreen(
+            moleculesCount = viewModel.antiInfectieuxEntries().size,
+            showBack = backStack.size > 1,
+            onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
+            isDark = isDark,
+            onToggleTheme = onToggleTheme,
+            onOpenPosologies = { backStack.add(AntiInfectieuxPosologiesKey) },
+            onOpenSpectres = { backStack.add(AntiInfectieuxSpectrumKey) },
+            onOpenModule = { moduleId -> backStack.add(AntiInfectieuxModuleKey(moduleId)) },
+            bottomBar = bottomBar,
+          )
+        }
+
+        entry<AntiInfectieuxPosologiesKey> {
           AntiInfectieuxScreen(
             entries = viewModel.antiInfectieuxEntries(),
             isDark = isDark,
             onToggleTheme = onToggleTheme,
+            onBack = { backStack.removeLastOrNull() },
             onOpenDrug = { drugId -> backStack.add(DrugDetailKey(drugId)) },
-            bottomBar = bottomBar,
           )
+        }
+
+        entry<AntiInfectieuxSpectrumKey> {
+          AntibioticsSpectrumScreen(
+            viewModel = viewModel,
+            isDark = isDark,
+            onToggleTheme = onToggleTheme,
+            onBack = { backStack.removeLastOrNull() },
+          )
+        }
+
+        entry<AntiInfectieuxModuleKey> { key ->
+          val spec = AntiInfectieuxAssets.findModuleSpec(key.moduleId)
+          if (spec == null) {
+            LaunchedEffect(key.moduleId) { backStack.removeLastOrNull() }
+          } else {
+            ModularAntiInfectieuxScreen(
+              spec = spec,
+              viewModel = viewModel,
+              isDark = isDark,
+              onToggleTheme = onToggleTheme,
+              onBack = { backStack.removeLastOrNull() },
+            )
+          }
         }
 
         entry<ChapterDetailKey> { key ->

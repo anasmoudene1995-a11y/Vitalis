@@ -65,8 +65,9 @@ fun AntiInfectieuxScreen(
   entries: List<AntiInfectieuxEntry>,
   isDark: Boolean,
   onToggleTheme: () -> Unit,
+  onBack: (() -> Unit)? = null,
   onOpenDrug: (String) -> Unit,
-  bottomBar: @Composable () -> Unit,
+  bottomBar: @Composable () -> Unit = {},
 ) {
   var query by rememberSaveable { mutableStateOf("") }
   val filtered =
@@ -86,8 +87,10 @@ fun AntiInfectieuxScreen(
     containerColor = MaterialTheme.colorScheme.background,
     topBar = {
       VitalisMobileTopBar(
-        title = "Anti-infectieux",
+        title = "Posologies & Rein / EER",
         subtitle = "${filtered.size} molécules",
+        showBack = onBack != null,
+        onBack = onBack,
         isDark = isDark,
         onToggleTheme = onToggleTheme,
       )
