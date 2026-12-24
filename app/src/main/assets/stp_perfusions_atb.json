@@ -1,0 +1,123 @@
+{
+  "title": "STP, Perfusions Prolongées & Doses de Charge",
+  "subtitle": "Optimisation PK/PD en soins critiques — Recommandations SFPT / SFAR / SRLF",
+  "pkpdPrinciples": [
+    {
+      "title": "Bêta-lactamines (temps-dépendantes)",
+      "detail": "Cible en soins critiques : concentration libre 100 % du temps entre 4 et 8 × CMI. Ne pas dépasser 8 × CMI (neurotoxicité). Toujours faire une DOSE DE CHARGE en bolus IVL avant toute perfusion continue ou prolongée."
+    },
+    {
+      "title": "Aminosides (concentration-dépendants)",
+      "detail": "Dose unique journalière élevée dès la 1re injection (même si insuffisance rénale !), durée courte (24–48 h max). Si résiduelle trop haute : espacer les injections, ne pas diminuer la dose."
+    },
+    {
+      "title": "Glycopeptides (Vancomycine)",
+      "detail": "Perfusion continue IVSE privilégiée en réanimation (moins de néphrotoxicité, atteinte plus rapide de la cible) après dose de charge obligatoire."
+    },
+    {
+      "title": "Quand doser (STP) ?",
+      "detail": "Bêta-lactamines : à H24–H48 (à l'équilibre en continu, ou résiduelle en discontinu), sous EER, choc septique, clairance rénale augmentée (ARC > 130 mL/min) ou suspicion de neurotoxicité. Mesurer l'albuminémie et la clairance créatinine (UxV/P)."
+    }
+  ],
+  "molecules": [
+    {
+      "name": "Pipéracilline / Tazobactam",
+      "class": "Bêta-lactamine",
+      "loadingDose": "4 g IVL sur 30 min",
+      "maintenance": "Perfusion continue : 16 g/24 h IVSE (2 ou 3 seringues/24 h) · OU prolongée : 4 g × 4/j sur 3–4 h",
+      "stability": "Stable 24 h à température ambiante (changer seringue toutes les 8–12 h en pratique)",
+      "target": "Cible plateau (libre) : 4–8 × CMI (soit ~64–128 mg/L si Pseudomonas CMI 16) · Toxicité > 150 mg/L",
+      "specialNotes": "Sous EERC (CVVHDF) : 12 à 16 g/24 h puis adapter au STP."
+    },
+    {
+      "name": "Céfépime",
+      "class": "Bêta-lactamine (C4G)",
+      "loadingDose": "2 g IVL sur 30 min",
+      "maintenance": "Perfusion continue : 6 g/24 h IVSE · OU prolongée : 2 g × 3/j sur 3–4 h",
+      "stability": "Stable 12–24 h à température ambiante",
+      "target": "Cible plateau : 16–32 mg/L · ALERTE NEUROTOXICITÉ > 20–35 mg/L (confusion, myoclonies, état de mal non convulsif !)",
+      "specialNotes": "Risque majeur de neurotoxicité si IRA : réduire rapidement à 2–4 g/24 h sous EERC et doser dès H24–48."
+    },
+    {
+      "name": "Ceftazidime",
+      "class": "Bêta-lactamine (C3G)",
+      "loadingDose": "2 g IVL sur 30 min",
+      "maintenance": "Perfusion continue : 6 g/24 h IVSE (4 à 6 g/24 h)",
+      "stability": "Stable 12–24 h à température ambiante (renouveler /8–12 h)",
+      "target": "Cible plateau : 32–64 mg/L (Pseudomonas CMI 8) · Toxicité > 80 mg/L",
+      "specialNotes": "Sous EERC : bolus 2 g puis 3 à 4 g/24 h en continu + STP."
+    },
+    {
+      "name": "Méropénème",
+      "class": "Carbapénème",
+      "loadingDose": "2 g IVL sur 30 min",
+      "maintenance": "Perfusion prolongée : 1 à 2 g × 3/j sur 3 h (méningite/choc : 2 g × 3/j)",
+      "stability": "Stabilité courte à 25 °C (~4 à 6 h) : privilégier perfusion prolongée de 3 h (si continu : changer PSE toutes les 4–6 h)",
+      "target": "Cible : 8–16 mg/L (Pseudomonas/BLSE) · Toxicité > 45 mg/L",
+      "specialNotes": "Sous EERC : 1 g × 2 à 3/j sur 3 h + STP."
+    },
+    {
+      "name": "Imipénème / Cilastatine",
+      "class": "Carbapénème",
+      "loadingDose": "1 g IVL sur 30–60 min",
+      "maintenance": "Perfusion intermittente/courte : 500 mg × 4/j ou 1 g × 3/j sur 30–60 min",
+      "stability": "INSTABLE en perfusion continue (< 2–4 h) : NE PAS passer en PSE 24 h",
+      "target": "Résiduelle cible : 4–8 mg/L (risque convulsif si surdosage/IRA)",
+      "specialNotes": "Préférer le Méropénème en cas d'atteinte neurologique ou de besoin de perfusion prolongée."
+    },
+    {
+      "name": "Céfotaxime",
+      "class": "Bêta-lactamine (C3G)",
+      "loadingDose": "2 g IVL sur 30 min",
+      "maintenance": "Sepsis/PAVM : 6 g/24 h (2 g × 3/j ou PSE) · Méningite : 200–300 mg/kg/j",
+      "stability": "Stable 12–24 h à température ambiante",
+      "target": "Cible plateau : 16–32 mg/L (attention métabolite actif désacétylcéfotaxime)",
+      "specialNotes": "Bonne diffusion méningée et pulmonaire."
+    },
+    {
+      "name": "Vancomycine",
+      "class": "Glycopeptide",
+      "loadingDose": "25 à 30 mg/kg (poids réel, max 2–3 g) IVL sur 1–2 h (débit max 1 g/h pour éviter le syndrome de l'homme rouge)",
+      "maintenance": "Perfusion continue IVSE (VVC privilégiée) : 30 à 40 mg/kg/j (si normorénal)",
+      "stability": "Stable 24 h (concentration ≤ 5 mg/mL sur VVP en attente de VVC)",
+      "target": "Continu : plateau à H24 = 20 à 30 mg/L (25–30 si méningite/ostéo/SARM CMI 1) · Discontinu : résiduelle 15–20 mg/L (ou AUC/CMI 400–600)",
+      "specialNotes": "Sous EERC : dose de charge 20 mg/kg puis 1 à 1,5 g/24 h IVSE + contrôle à H24."
+    },
+    {
+      "name": "Amikacine",
+      "class": "Aminoside",
+      "loadingDose": "30 mg/kg en 1 perfusion IVL sur 30 min (sepsis/choc septique)",
+      "maintenance": "Dose unique (max 48 h) ; ne réinjecter que si résiduelle < 2,5 mg/L",
+      "stability": "Perfusion courte 30 min",
+      "target": "Pic (30 min après fin de perfusion) : 60 à 80 mg/L (≥ 8–10 × CMI) · Résiduelle (H24) : < 2,5 mg/L",
+      "specialNotes": "Obésité (IMC ≥ 30) : calculer sur le POIDS AJUSTÉ = Poids idéal + 0,4 × (Poids réel − Poids idéal)."
+    },
+    {
+      "name": "Gentamicine",
+      "class": "Aminoside",
+      "loadingDose": "8 mg/kg en 1 perfusion IVL sur 30 min (choc septique) · 5–6 mg/kg si infection moins sévère / endocardite",
+      "maintenance": "Dose unique (max 48 h) ; ne réinjecter que si résiduelle < 0,5 mg/L",
+      "stability": "Perfusion courte 30 min",
+      "target": "Pic (30 min après fin de perfusion) : 30 à 40 mg/L · Résiduelle (H24) : < 0,5 mg/L",
+      "specialNotes": "Obésité (IMC ≥ 30) : calculer sur le POIDS AJUSTÉ = Poids idéal + 0,4 × (Poids réel − Poids idéal)."
+    }
+  ],
+  "obesityAndCrrt": [
+    {
+      "situation": "Obésité (IMC ≥ 30–35) — Bêta-lactamines",
+      "rule": "Utiliser les posologies hautes + perfusion prolongée/continue (ex. Pip-Tazo 16 g/j, Céfépime 6 g/j, Méropénème 2 g × 3/j) et réaliser un STP précoce."
+    },
+    {
+      "situation": "Obésité — Vancomycine",
+      "rule": "Dose de charge sur le POIDS RÉEL (25–30 mg/kg, plafonné à 3 g), puis entretien ajusté sur le STP à H24."
+    },
+    {
+      "situation": "Obésité — Aminosides",
+      "rule": "Calculer la dose sur le POIDS AJUSTÉ = Poids idéal + 0,4 × (Poids réel − Poids idéal)."
+    },
+    {
+      "situation": "Clairance rénale augmentée (ARC : ClCr > 130 mL/min, sujet jeune/polytrauma/brûlé)",
+      "rule": "Risque majeur de sous-dosage des bêta-lactamines et de la vancomycine : doses maximales + perfusion continue + STP à H24."
+    }
+  ]
+}

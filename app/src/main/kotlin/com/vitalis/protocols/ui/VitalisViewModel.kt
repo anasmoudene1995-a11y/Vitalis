@@ -3,15 +3,18 @@ package com.vitalis.protocols.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.vitalis.protocols.data.AllergieBetalactaminesData
 import com.vitalis.protocols.data.AntiInfectieuxAssets
 import com.vitalis.protocols.data.AntiInfectieuxEntry
 import com.vitalis.protocols.data.AntiInfectieuxModuleSpec
+import com.vitalis.protocols.data.AntibioprophylaxieSfarData
 import com.vitalis.protocols.data.AntibioticsSpectrumData
+import com.vitalis.protocols.data.AtbProbabilisteReaData
 import com.vitalis.protocols.data.DrugMonograph
 import com.vitalis.protocols.data.HistoryItemKind
 import com.vitalis.protocols.data.KeywordIndexEntry
-import com.vitalis.protocols.data.ModularAntiInfectieuxPayload
 import com.vitalis.protocols.data.Protocol
+import com.vitalis.protocols.data.StpPerfusionsAtbData
 import com.vitalis.protocols.data.ProtocolDiagram
 import com.vitalis.protocols.data.Specialty
 import com.vitalis.protocols.data.ThemeMode
@@ -91,8 +94,17 @@ class VitalisViewModel(application: Application) : AndroidViewModel(application)
   suspend fun loadSpectrumData(): AntibioticsSpectrumData? =
     withContext(Dispatchers.IO) { AntiInfectieuxAssets.loadSpectrum(getApplication()) }
 
-  suspend fun loadModularAntiInfectieux(spec: AntiInfectieuxModuleSpec): ModularAntiInfectieuxPayload? =
-    withContext(Dispatchers.IO) { AntiInfectieuxAssets.loadModularJson(getApplication(), spec) }
+  suspend fun loadSfarData(): AntibioprophylaxieSfarData? =
+    withContext(Dispatchers.IO) { AntiInfectieuxAssets.loadSfar(getApplication()) }
+
+  suspend fun loadReaData(): AtbProbabilisteReaData? =
+    withContext(Dispatchers.IO) { AntiInfectieuxAssets.loadRea(getApplication()) }
+
+  suspend fun loadAllergieData(): AllergieBetalactaminesData? =
+    withContext(Dispatchers.IO) { AntiInfectieuxAssets.loadAllergie(getApplication()) }
+
+  suspend fun loadStpData(): StpPerfusionsAtbData? =
+    withContext(Dispatchers.IO) { AntiInfectieuxAssets.loadStp(getApplication()) }
 
   fun figureSvgByName(nom: String): String? = repository.figureByNom(nom)?.contenu
 

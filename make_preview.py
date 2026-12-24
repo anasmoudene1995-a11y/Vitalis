@@ -1397,23 +1397,101 @@ function filterAf(v){{
             "Tableaux comparatifs lisibles en garde",
         ]),
     ]
-    for mid, mtitle, msub, mcol, caps in upcoming_specs:
+    for mid, mtitle, msub, mcol, _ in upcoming_specs:
         jfile = f"{mid}.json"
-        caps_html = "".join(f'<div style="text-align:left;font-size:12px;margin-top:6px">• {esc(cp)}</div>' for cp in caps)
-        mod_body = f'<div id="modRoot"></div>'
+        mod_body = '<div id="modRoot" style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden"></div>'
         mod_scripts = f"""<script>
 (function(){{
+  var MID='{mid}', MCOL='{mcol}';
   var root=document.getElementById('modRoot');
-  fetch('{jfile}').then(function(r){{if(!r.ok)throw 0;return r.json();}}).then(function(d){{
-    var items=d.entries||d.items||d.protocols||d.rules||[];
-    root.innerHTML='<div style="padding:12px 14px">'+items.map(function(e){{
-      return '<div class="af-card"><h3>'+ (e.title||e.titre||e.name||'') +'</h3><div style="font-size:12.5px">'+(e.summary||e.resume||'')+'</div></div>';
-    }}).join('')+'</div>';
-  }}).catch(function(){{
-    root.innerHTML='<div class="mod-wait"><div style="font-size:16px;font-weight:700;margin-bottom:8px;color:{mcol}">Module prêt — en attente du fichier {jfile}</div>'
-      +'<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Aucune dose n\\'a été inventée. Déposez {jfile} dans app/src/main/assets/ pour l\\'activer :</div>'
-      +{json.dumps(caps_html)}
-      +'<div style="margin-top:14px"><a class="art-tool-btn" style="text-decoration:none" href="antiinfectieux.html">Retour au hub Anti-infectieux</a></div></div>';
+  var DATA=null, Q='', FILTER='Tous';
+  function esc(s){{return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}}
+  function fold(s){{return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}}
+  function box(lbl,txt,cls){{
+    return '<div class="sp-pill '+cls+'" style="display:block;text-align:left;padding:7px 9px;margin:5px 0;white-space:normal;font-weight:400;line-height:1.38"><b>'+esc(lbl)+' :</b> '+esc(txt)+'</div>';
+  }}
+  window.setModQ=function(v){{Q=v;render();}};
+  window.setModF=function(v){{FILTER=v;render();}};
+  function render(){{
+    if(!DATA)return;
+    var f=fold(Q), chips='', body='';
+    if(MID==='antibioprophylaxie_sfar'){{
+      var specs=['Tous'].concat(DATA.specialties.map(function(s){{return s.specialty;}}));
+      chips=specs.map(function(s){{return '<button class="m3-chip" style="'+(FILTER===s?'background:var(--primary-container);color:var(--primary);border-color:var(--primary)':'')+'" onclick="setModF(\\''+esc(s).replace(/'/g,"\\\\'")+'\\')">'+esc(s)+'</button>';}}).join('');
+      var rules='<details class="notes-acc" style="margin:6px 0 8px"><summary><span>Règles générales SFAR 2024 ('+(DATA.generalRules||[]).length+')</span><span>▾</span></summary><div class="nb">'+(DATA.generalRules||[]).map(function(r){{return '<div>• <b>'+esc(r.label)+' :</b> '+esc(r.detail)+'</div>';}}).join('')+'</div></details>';
+      var groups='';
+      DATA.specialties.forEach(function(g){{
+        if(FILTER!=='Tous'&&g.specialty!==FILTER)return;
+        var ps=g.procedures.filter(function(p){{return !f||fold(g.specialty+' '+p.act+' '+p.firstLine+' '+p.allergy+' '+p.notes).indexOf(f)>=0;}});
+        if(!ps.length)return;
+        groups+='<div style="padding:8px 2px 4px;font-size:12px;font-weight:700;color:'+MCOL+'">'+esc(g.specialty)+'</div>';
+        ps.forEach(function(p){{
+          groups+='<div class="af-card" style="margin:6px 0"><h3>'+esc(p.act)+'</h3>'
+            +box('1re intention',p.firstLine,'lv-p')
+            +(p.reinjection&&p.reinjection!=='—'?'<div class="af-row"><b>Réinjection</b><span>'+esc(p.reinjection)+'</span></div>':'')
+            +(p.duration&&p.duration!=='—'?'<div class="af-row"><b>Durée</b><span>'+esc(p.duration)+'</span></div>':'')
+            +(p.allergy&&p.allergy!=='—'?box('Allergie',p.allergy,'lv-pm'):'')
+            +(p.notes?'<div style="font-size:11.5px;color:var(--muted);margin-top:4px">'+esc(p.notes)+'</div>':'')
+            +'</div>';
+        }});
+      }});
+      body=rules+groups;
+    }} else if(MID==='atb_probabiliste_rea'){{
+      var cats=['Tous']; DATA.foci.forEach(function(x){{if(x.category&&cats.indexOf(x.category)<0)cats.push(x.category);}});
+      chips=cats.map(function(s){{return '<button class="m3-chip" style="'+(FILTER===s?'background:var(--primary-container);color:var(--primary);border-color:var(--primary)':'')+'" onclick="setModF(\\''+esc(s).replace(/'/g,"\\\\'")+'\\')">'+esc(s)+'</button>';}}).join('');
+      var rules='<details class="notes-acc" style="margin:6px 0 8px"><summary><span>Règles universelles ('+(DATA.universalRules||[]).length+')</span><span>▾</span></summary><div class="nb">'+(DATA.universalRules||[]).map(function(r){{return '<div>• '+esc(r)+'</div>';}}).join('')+'</div></details>';
+      var cards=DATA.foci.filter(function(x){{
+        return (FILTER==='Tous'||x.category===FILTER)&&(!f||fold(x.name+' '+x.category+' '+x.firstLine+' '+x.bmrOrShock+' '+x.allergy).indexOf(f)>=0);
+      }}).map(function(x){{
+        return '<div class="af-card" style="margin:6px 0"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><h3>'+esc(x.name)+'</h3><span class="sp-pill" style="background:rgba(16,185,129,0.14);color:'+MCOL+'">'+esc(x.category)+'</span></div>'
+          +box('1re intention',x.firstLine,'lv-pp')
+          +(x.bmrOrShock?box('Choc / BMR / Risque',x.bmrOrShock,'lv-m'):'')
+          +(x.allergy?box('Allergie',x.allergy,'lv-pm'):'')
+          +'<div class="af-row"><b>Durée</b><span>'+esc(x.duration)+'</span></div>'
+          +(x.keyPoints||[]).map(function(k){{return '<div style="font-size:11.5px;color:var(--muted);margin-top:3px">• '+esc(k)+'</div>';}}).join('')
+          +'</div>';
+      }}).join('');
+      body=rules+cards;
+    }} else if(MID==='allergie_betalactamines'){{
+      var facts='<details class="notes-acc" open style="margin:4px 0 8px"><summary><span>Points essentiels R1 ('+(DATA.keyFacts||[]).length+')</span><span>▾</span></summary><div class="nb">'+(DATA.keyFacts||[]).map(function(k){{return '<div>• '+esc(k)+'</div>';}}).join('')+'</div></details>';
+      var risks=!f?'<div style="padding:6px 2px 4px;font-size:12px;font-weight:700;color:'+MCOL+'">Stratification du risque</div>'+(DATA.riskStratification||[]).map(function(r){{
+        return '<div class="af-card" style="margin:6px 0;border-color:'+esc(r.color)+'"><b style="font-size:13px;color:'+esc(r.color)+'">'+esc(r.level)+'</b><div style="font-size:12px;margin-top:4px">'+esc(r.action)+'</div></div>';
+      }}).join(''):'';
+      var r1=!f?'<div style="padding:8px 2px 4px;font-size:12px;font-weight:700;color:'+MCOL+'">Groupes R1</div>'+(DATA.r1Groups||[]).map(function(g){{
+        return '<div class="af-card" style="margin:6px 0"><h3>'+esc(g.group)+'</h3><div style="display:flex;flex-wrap:wrap;gap:4px;margin:4px 0">'+g.molecules.map(function(m){{return '<span class="sp-pill lv-pm">'+esc(m)+'</span>';}}).join('')+'</div><div style="font-size:12px;color:var(--muted)">'+esc(g.warning)+'</div></div>';
+      }}).join(''):'';
+      var mat='<div style="padding:8px 2px 4px;font-size:12px;font-weight:700;color:'+MCOL+'">Matrice rapide</div>'+(DATA.quickMatrix||[]).filter(function(r){{
+        return !f||fold(r.culprit+' '+r.safe+' '+r.caution+' '+r.avoid).indexOf(f)>=0;
+      }}).map(function(r){{
+        return '<div class="af-card" style="margin:6px 0"><h3>Allergie : '+esc(r.culprit)+'</h3>'+box('Utilisables',r.safe,'lv-pp')+(r.caution&&r.caution!=='—'?box('Prudence',r.caution,'lv-pm'):'')+box('À éviter',r.avoid,'lv-m')+'</div>';
+      }}).join('');
+      body=facts+risks+r1+mat;
+    }} else {{
+      var clss=['Tous']; DATA.molecules.forEach(function(m){{if(m['class']&&clss.indexOf(m['class'])<0)clss.push(m['class']);}});
+      chips=clss.map(function(s){{return '<button class="m3-chip" style="'+(FILTER===s?'background:var(--primary-container);color:var(--primary);border-color:var(--primary)':'')+'" onclick="setModF(\\''+esc(s).replace(/'/g,"\\\\'")+'\\')">'+esc(s)+'</button>';}}).join('');
+      var pr='<details class="notes-acc" style="margin:6px 0 8px"><summary><span>Principes PK/PD & STP ('+(DATA.pkpdPrinciples||[]).length+')</span><span>▾</span></summary><div class="nb">'+(DATA.pkpdPrinciples||[]).map(function(p){{return '<div>• <b>'+esc(p.title)+' :</b> '+esc(p.detail)+'</div>';}}).join('')+'</div></details>';
+      var mols=DATA.molecules.filter(function(m){{
+        return (FILTER==='Tous'||m['class']===FILTER)&&(!f||fold(m.name+' '+m['class']+' '+m.loadingDose+' '+m.maintenance+' '+m.target+' '+m.specialNotes).indexOf(f)>=0);
+      }}).map(function(m){{
+        return '<div class="af-card" style="margin:6px 0"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><h3>'+esc(m.name)+'</h3><span class="sp-pill lv-p">'+esc(m['class'])+'</span></div>'
+          +box('Dose de charge',m.loadingDose,'lv-p')
+          +'<div class="af-row"><b>Entretien</b><span>'+esc(m.maintenance)+'</span></div>'
+          +'<div class="af-row"><b>Stabilité</b><span>'+esc(m.stability)+'</span></div>'
+          +box('Cibles & toxicité',m.target,'lv-pm')
+          +(m.specialNotes?'<div style="font-size:11.5px;color:var(--primary);margin-top:4px">'+esc(m.specialNotes)+'</div>':'')
+          +'</div>';
+      }}).join('');
+      var ob='<div style="padding:8px 2px 4px;font-size:12px;font-weight:700;color:'+MCOL+'">Obésité, EER & ARC</div>'+(DATA.obesityAndCrrt||[]).map(function(o){{
+        return '<div class="af-card" style="margin:6px 0"><h3>'+esc(o.situation)+'</h3><div style="font-size:12px">'+esc(o.rule)+'</div></div>';
+      }}).join('');
+      body=pr+mols+ob;
+    }}
+    root.innerHTML='<div style="padding:8px 12px;flex-shrink:0"><div class="search-pill"><input type="search" value="'+esc(Q)+'" placeholder="Filtrer…" oninput="setModQ(this.value)"></div>'+(chips?'<div class="chips-row">'+chips+'</div>':'')+'</div>'
+      +'<div style="flex:1;overflow-y:auto;padding:0 12px 16px">'+body+'</div>';
+    var inp=root.querySelector('input'); if(inp&&Q){{inp.focus();inp.setSelectionRange(Q.length,Q.length);}}
+  }}
+  fetch('{jfile}').then(function(r){{if(!r.ok)throw 0;return r.json();}}).then(function(d){{DATA=d;render();}}).catch(function(){{
+    root.innerHTML='<div class="mod-wait"><div style="font-size:16px;font-weight:700;color:{mcol}">Module prêt — en attente du fichier {jfile}</div></div>';
   }});
 }})();
 </script>"""
@@ -1425,7 +1503,7 @@ function filterAf(v){{
                 back_href="antiinfectieux.html",
                 show_nav=False,
                 accent_color=mcol,
-                flush=True,
+                main_class="home-fit",
                 extra_scripts=mod_scripts,
             ),
             encoding="utf-8",

@@ -1,0 +1,99 @@
+{
+  "title": "Allergie aux Bêta-lactamines & Réactions Croisées",
+  "subtitle": "Stratification du risque et chaînes latérales R1 — Référentiels SFAR / SPILF / EAACI",
+  "keyFacts": [
+    "~95 % des patients étiquetés « allergiques à la pénicilline » ont un bilan allergologique négatif.",
+    "La réactivité croisée entre pénicillines et céphalosporines dépend avant tout de la similitude de la chaîne latérale R1, et NON du noyau bêta-lactame.",
+    "La Céfazoline possède une chaîne latérale R1 unique : elle ne croise avec aucune autre bêta-lactamine (ni pénicillines, ni autres céphalosporines).",
+    "Les carbapénèmes ont un risque de réaction croisée < 1 % avec les pénicillines et céphalosporines.",
+    "L'Aztréonam ne croise pas avec les pénicillines/céphalosporines, SAUF avec la Ceftazidime et le Céfidérocol (chaîne R1 identique)."
+  ],
+  "riskStratification": [
+    {
+      "level": "Faible risque (ex. rash maculo-papuleux tardif bénin > 5–10 ans, symptômes digestifs isolés, histoire familiale seule)",
+      "color": "#16A34A",
+      "action": "Céphalosporines à chaîne R1 différente (dont Céfazoline, C3G/C4G) et Carbapénèmes utilisables directement sous surveillance habituelle."
+    },
+    {
+      "level": "Haut risque immédiat (urticaire rapide < 1 h, angiœdème, bronchospasme, choc anaphylactique)",
+      "color": "#EA580C",
+      "action": "Éviter toute la classe responsable et les chaînes R1 similaires. Céfazoline, C3G/C4G à chaîne R1 différente, Carbapénèmes et Aztréonam (sauf si allergie Ceftazidime) restent envisageables sous surveillance hospitalière rapprochée (sauf anaphylaxie grade III–IV récente non explorée → privilégier alternative non bêta-lactamine)."
+    },
+    {
+      "level": "Toxidermie grave retardée (SCARs : DRESS, SJS/TEN, PEAG, cytopénie/hépatite/néphrite immuno-allergique)",
+      "color": "#DC2626",
+      "action": "CONTRE-INDICATION ABSOLUE et définitive de la molécule responsable et de toute sa classe. Utiliser une classe non bêta-lactamine (avis allergo/dermato spécialisé)."
+    }
+  ],
+  "r1Groups": [
+    {
+      "group": "Aminopénicillines & C1G/C2G à chaîne R1 identique/proche",
+      "molecules": [
+        "Amoxicilline",
+        "Ampicilline",
+        "Céfalexine",
+        "Céfadroxil",
+        "Céfaclor"
+      ],
+      "warning": "Forte réactivité croisée entre ces molécules : si allergie à l'amoxicilline, éviter céfalexine, céfadroxil et céfaclor."
+    },
+    {
+      "group": "Céfazoline (chaîne R1 unique)",
+      "molecules": [
+        "Céfazoline"
+      ],
+      "warning": "Aucune chaîne R1 partagée : utilisable en cas d'allergie à l'amoxicilline ou aux pénicillines (hors SCARs graves)."
+    },
+    {
+      "group": "C3G / C4G méthoxy-imino (chaîne R1 identique)",
+      "molecules": [
+        "Ceftriaxone",
+        "Céfotaxime",
+        "Céfépime",
+        "Céfuroxime (proche)"
+      ],
+      "warning": "Réactivité croisée entre Ceftriaxone, Céfotaxime et Céfépime. En revanche, pas de croisement R1 avec Amoxicilline ni Céfazoline."
+    },
+    {
+      "group": "Ceftazidime, Aztréonam & Céfidérocol (chaîne R1 identique)",
+      "molecules": [
+        "Ceftazidime",
+        "Aztréonam",
+        "Céfidérocol"
+      ],
+      "warning": "ALERTE CLASSIQUE : l'Aztréonam est CONTRE-INDIQUÉ en cas d'allergie à la Ceftazidime (et inversement)."
+    }
+  ],
+  "quickMatrix": [
+    {
+      "culprit": "Amoxicilline / Amox-Clav",
+      "safe": "Céfazoline, Ceftriaxone, Céfotaxime, Ceftazidime, Céfépime, Méropénème, Imipénème, Ertapénème, Aztréonam",
+      "caution": "Autres pénicillines (Pip-Tazo, Cloxacilline)",
+      "avoid": "Amoxicilline, Ampicilline, Céfalexine, Céfadroxil, Céfaclor"
+    },
+    {
+      "culprit": "Pipéracilline / Tazobactam",
+      "safe": "Céfazoline, Ceftriaxone, Céfotaxime, Ceftazidime, Céfépime, Carbapénèmes, Aztréonam",
+      "caution": "Autres pénicillines",
+      "avoid": "Pipéracilline / Tazobactam"
+    },
+    {
+      "culprit": "Céfazoline",
+      "safe": "Pénicillines (Amox, Pip-Tazo), C3G/C4G (Ceftriaxone, Céfotaxime, Ceftazidime, Céfépime), Carbapénèmes, Aztréonam",
+      "caution": "—",
+      "avoid": "Céfazoline"
+    },
+    {
+      "culprit": "Ceftriaxone / Céfotaxime",
+      "safe": "Pénicillines (Amox, Pip-Tazo), Céfazoline, Ceftazidime, Carbapénèmes, Aztréonam",
+      "caution": "Céfuroxime",
+      "avoid": "Ceftriaxone, Céfotaxime, Céfépime"
+    },
+    {
+      "culprit": "Ceftazidime",
+      "safe": "Pénicillines, Céfazoline, Ceftriaxone, Céfotaxime, Céfépime, Carbapénèmes",
+      "caution": "—",
+      "avoid": "Ceftazidime, Aztréonam, Céfidérocol"
+    }
+  ]
+}

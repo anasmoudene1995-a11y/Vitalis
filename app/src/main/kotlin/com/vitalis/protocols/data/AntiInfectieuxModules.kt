@@ -3,14 +3,10 @@ package com.vitalis.protocols.data
 import android.content.Context
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
+
+// =====================================================================
+// 1) Spectres d'activité ATB (antibiotics_spectrum.json)
+// =====================================================================
 
 @Serializable
 data class SpectrumLegendItem(
@@ -59,6 +55,140 @@ data class AntibioticsSpectrumData(
   val clinicalNotes: List<SpectrumClinicalNote> = emptyList(),
 )
 
+// =====================================================================
+// 2) Antibioprophylaxie SFAR (antibioprophylaxie_sfar.json)
+// =====================================================================
+
+@Serializable
+data class SfarGeneralRule(
+  val label: String,
+  val detail: String,
+)
+
+@Serializable
+data class SfarProcedure(
+  val act: String,
+  val firstLine: String,
+  val reinjection: String = "—",
+  val duration: String = "—",
+  val allergy: String = "—",
+  val notes: String = "",
+)
+
+@Serializable
+data class SfarSpecialtyGroup(
+  val specialty: String,
+  val procedures: List<SfarProcedure> = emptyList(),
+)
+
+@Serializable
+data class AntibioprophylaxieSfarData(
+  val title: String,
+  val subtitle: String = "",
+  val generalRules: List<SfarGeneralRule> = emptyList(),
+  val specialties: List<SfarSpecialtyGroup> = emptyList(),
+)
+
+// =====================================================================
+// 3) Antibiothérapie Probabiliste en Réa (atb_probabiliste_rea.json)
+// =====================================================================
+
+@Serializable
+data class ReaFocusEntry(
+  val id: String,
+  val name: String,
+  val category: String = "",
+  val firstLine: String = "",
+  val bmrOrShock: String = "",
+  val allergy: String = "",
+  val duration: String = "",
+  val keyPoints: List<String> = emptyList(),
+)
+
+@Serializable
+data class AtbProbabilisteReaData(
+  val title: String,
+  val subtitle: String = "",
+  val universalRules: List<String> = emptyList(),
+  val foci: List<ReaFocusEntry> = emptyList(),
+)
+
+// =====================================================================
+// 4) Allergie aux Bêta-lactamines (allergie_betalactamines.json)
+// =====================================================================
+
+@Serializable
+data class AllergyRiskLevel(
+  val level: String,
+  val color: String = "#EA580C",
+  val action: String = "",
+)
+
+@Serializable
+data class AllergyR1Group(
+  val group: String,
+  val molecules: List<String> = emptyList(),
+  val warning: String = "",
+)
+
+@Serializable
+data class AllergyQuickMatrixRow(
+  val culprit: String,
+  val safe: String = "",
+  val caution: String = "",
+  val avoid: String = "",
+)
+
+@Serializable
+data class AllergieBetalactaminesData(
+  val title: String,
+  val subtitle: String = "",
+  val keyFacts: List<String> = emptyList(),
+  val riskStratification: List<AllergyRiskLevel> = emptyList(),
+  val r1Groups: List<AllergyR1Group> = emptyList(),
+  val quickMatrix: List<AllergyQuickMatrixRow> = emptyList(),
+)
+
+// =====================================================================
+// 5) STP & Perfusions ATB (stp_perfusions_atb.json)
+// =====================================================================
+
+@Serializable
+data class StpPrinciple(
+  val title: String,
+  val detail: String,
+)
+
+@Serializable
+data class StpMolecule(
+  val name: String,
+  @kotlinx.serialization.SerialName("class") val drugClass: String = "",
+  val loadingDose: String = "",
+  val maintenance: String = "",
+  val stability: String = "",
+  val target: String = "",
+  val specialNotes: String = "",
+)
+
+@Serializable
+data class StpSpecialRule(
+  val situation: String,
+  val rule: String,
+)
+
+@Serializable
+data class StpPerfusionsAtbData(
+  val title: String,
+  val subtitle: String = "",
+  val pkpdPrinciples: List<StpPrinciple> = emptyList(),
+  val molecules: List<StpMolecule> = emptyList(),
+  val obesityAndCrrt: List<StpSpecialRule> = emptyList(),
+)
+
+// =====================================================================
+// Métadonnées & Chargeurs d'assets
+// =====================================================================
+
 data class AntiInfectieuxModuleSpec(
   val id: String,
   val title: String,
@@ -66,35 +196,6 @@ data class AntiInfectieuxModuleSpec(
   val assetFile: String,
   val colorHex: Long,
   val capabilities: List<String>,
-)
-
-data class ModularAlertBadge(
-  val label: String,
-  val severity: String = "warning", // "danger", "warning", "info"
-)
-
-data class ModularTableData(
-  val title: String = "",
-  val headers: List<String> = emptyList(),
-  val rows: List<List<String>> = emptyList(),
-)
-
-data class ModularProtocolEntry(
-  val id: String,
-  val title: String,
-  val category: String,
-  val summary: String = "",
-  val details: List<Pair<String, String>> = emptyList(),
-  val badges: List<ModularAlertBadge> = emptyList(),
-  val table: ModularTableData? = null,
-)
-
-data class ModularAntiInfectieuxPayload(
-  val title: String,
-  val subtitle: String = "",
-  val categories: List<String> = emptyList(),
-  val entries: List<ModularProtocolEntry> = emptyList(),
-  val tables: List<ModularTableData> = emptyList(),
 )
 
 object AntiInfectieuxAssets {
@@ -159,130 +260,25 @@ object AntiInfectieuxAssets {
   fun findModuleSpec(moduleId: String): AntiInfectieuxModuleSpec? =
     upcomingModules.firstOrNull { it.id == moduleId }
 
-  fun loadSpectrum(context: Context): AntibioticsSpectrumData? =
+  private inline fun <reified T> loadJsonAsset(context: Context, fileName: String): T? =
     runCatching {
-      context.assets.open("antibiotics_spectrum.json").bufferedReader().use { reader ->
-        json.decodeFromString<AntibioticsSpectrumData>(reader.readText())
+      context.assets.open(fileName).bufferedReader().use { reader ->
+        json.decodeFromString<T>(reader.readText())
       }
     }.getOrNull()
 
-  fun loadModularJson(context: Context, spec: AntiInfectieuxModuleSpec): ModularAntiInfectieuxPayload? {
-    val raw =
-      runCatching {
-        context.assets.open(spec.assetFile).bufferedReader().use { it.readText() }
-      }.getOrNull()
-        ?: return null
+  fun loadSpectrum(context: Context): AntibioticsSpectrumData? =
+    loadJsonAsset(context, "antibiotics_spectrum.json")
 
-    return runCatching {
-      val root = json.parseToJsonElement(raw).jsonObject
-      val title = root.str("title", "titre") ?: spec.title
-      val subtitle = root.str("subtitle", "sousTitre", "source") ?: spec.subtitle
-      val itemArray =
-        root.arr("entries", "items", "protocols", "rules", "chirurgies", "foyers", "molecules")
-      val entries =
-        itemArray.mapIndexed { idx, el -> parseEntry(idx, el) }
-      val tables =
-        root.arr("tables", "tableaux").mapNotNull { parseTable(it) }
-      val categories =
-        entries.map { it.category }.filter { it.isNotBlank() }.distinct()
-      ModularAntiInfectieuxPayload(
-        title = title,
-        subtitle = subtitle,
-        categories = categories,
-        entries = entries,
-        tables = tables,
-      )
-    }.getOrNull()
-  }
+  fun loadSfar(context: Context): AntibioprophylaxieSfarData? =
+    loadJsonAsset(context, "antibioprophylaxie_sfar.json")
 
-  private fun parseEntry(idx: Int, el: JsonElement): ModularProtocolEntry {
-    val obj = el as? JsonObject ?: return ModularProtocolEntry("e_$idx", el.toString(), "Général")
-    val id = obj.str("id") ?: "e_$idx"
-    val title = obj.str("title", "titre", "name", "nom", "acte", "foyer", "molecule") ?: "Entrée ${idx + 1}"
-    val category =
-      obj.str("category", "categorie", "specialty", "specialite", "foyer", "group", "famille")
-        ?: "Général"
-    val summary = obj.str("summary", "resume", "conduite", "description", "recommendation") ?: ""
-    val ignoredKeys =
-      setOf(
-        "id",
-        "title",
-        "titre",
-        "name",
-        "nom",
-        "acte",
-        "category",
-        "categorie",
-        "specialty",
-        "specialite",
-        "group",
-        "famille",
-        "summary",
-        "resume",
-        "description",
-        "badges",
-        "alerts",
-        "alertes",
-        "table",
-        "tableau",
-      )
-    val details =
-      obj.entries.mapNotNull { (k, v) ->
-        if (k in ignoredKeys) null
-        else {
-          val text = flattenElement(v)
-          if (text.isBlank()) null else prettifyKey(k) to text
-        }
-      }
-    val badges =
-      obj.arr("badges", "alerts", "alertes").mapNotNull { b ->
-        when (b) {
-          is JsonPrimitive -> ModularAlertBadge(b.content)
-          is JsonObject -> {
-            val lbl = b.str("label", "title", "text") ?: return@mapNotNull null
-            ModularAlertBadge(lbl, b.str("severity", "level") ?: "warning")
-          }
-          else -> null
-        }
-      }
-    val table = (obj["table"] ?: obj["tableau"])?.let { parseTable(it) }
-    return ModularProtocolEntry(
-      id = id,
-      title = title,
-      category = category,
-      summary = summary,
-      details = details,
-      badges = badges,
-      table = table,
-    )
-  }
+  fun loadRea(context: Context): AtbProbabilisteReaData? =
+    loadJsonAsset(context, "atb_probabiliste_rea.json")
 
-  private fun parseTable(el: JsonElement): ModularTableData? {
-    val obj = el as? JsonObject ?: return null
-    val title = obj.str("title", "titre") ?: ""
-    val headers = obj.arr("headers", "columns", "colonnes").map { flattenElement(it) }
-    val rows =
-      obj.arr("rows", "lignes").mapNotNull { rowEl ->
-        (rowEl as? JsonArray)?.map { flattenElement(it) }
-      }
-    if (headers.isEmpty() && rows.isEmpty()) return null
-    return ModularTableData(title = title, headers = headers, rows = rows)
-  }
+  fun loadAllergie(context: Context): AllergieBetalactaminesData? =
+    loadJsonAsset(context, "allergie_betalactamines.json")
 
-  private fun JsonObject.str(vararg keys: String): String? =
-    keys.firstNotNullOfOrNull { k -> (this[k] as? JsonPrimitive)?.contentOrNull?.takeIf(String::isNotBlank) }
-
-  private fun JsonObject.arr(vararg keys: String): List<JsonElement> =
-    keys.firstNotNullOfOrNull { k -> this[k] as? JsonArray } ?: emptyList()
-
-  private fun flattenElement(el: JsonElement): String =
-    when (el) {
-      is JsonPrimitive -> el.contentOrNull ?: ""
-      is JsonArray -> el.joinToString(" • ") { flattenElement(it) }
-      is JsonObject ->
-        el.entries.joinToString("\n") { (k, v) -> "${prettifyKey(k)} : ${flattenElement(v)}" }
-    }
-
-  private fun prettifyKey(raw: String): String =
-    raw.replace('_', ' ').replaceFirstChar { it.uppercaseChar() }
+  fun loadStp(context: Context): StpPerfusionsAtbData? =
+    loadJsonAsset(context, "stp_perfusions_atb.json")
 }

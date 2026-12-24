@@ -1,0 +1,115 @@
+{
+  "title": "Antibiothérapie Probabiliste en Réanimation",
+  "subtitle": "Conduite initiale par foyer infectieux — Référentiels SFAR / SRLF / SPILF / ESCMID",
+  "universalRules": [
+    "Prélèvements microbiologiques (2 paires d'hémocultures + site) AVANT la 1re dose sans retarder l'injection (> 1 h si choc septique).",
+    "Contrôle rapide du foyer infectieux (drainage chirurgical/radiologique, ablation de cathéter).",
+    "Réévaluation systématique et désescalade obligatoire à H48–H72 dès réception de l'antibiogramme.",
+    "Aminosides en bithérapie probabiliste : durée courte (24–48 h max, souvent 1 seule dose si choc septique)."
+  ],
+  "foci": [
+    {
+      "id": "pac_grave",
+      "name": "Pneumopathie Communautaire (PAC) grave",
+      "category": "Respiratoire",
+      "firstLine": "Céfotaxime 2 g × 3/j (ou Ceftriaxone 2 g/j) + Macrolide IV (Spiramycine ou Azithromycine) OU Lévofloxacine 500 mg × 2/j",
+      "bmrOrShock": "Si choc septique ou FDR Pseudomonas (BPCO sévère, bronchectasies, corticoïdes) : Pipéracilline/Tazobactam 4 g × 4/j (ou Céfépime 2 g × 3/j) + Amikacine 30 mg/kg + Macrolide. Si grippe grave / pneumopathie nécrosante : ajouter Linézolide 600 mg × 2/j (anti-toxinique SARM) + Oseltamivir.",
+      "allergy": "Lévofloxacine 500 mg × 2/j (+ Aztréonam 2 g × 3/j si choc septique)",
+      "duration": "5 à 7 jours (selon évolution clinique)",
+      "keyPoints": [
+        "Couverture systématique Pneumocoque + Légionelle en réanimation.",
+        "Discuter Hydrocortisone 200 mg/j IVSE en cas de PAC grave en réa (CAPE COD)."
+      ]
+    },
+    {
+      "id": "pavm",
+      "name": "Pneumopathie Acquise sous Ventilation Mécanique (PAVM)",
+      "category": "Respiratoire",
+      "firstLine": "PAVM précoce (< 5 j) sans ATB préalable ni FDR BMR : Céfotaxime 2 g × 3/j (ou Amox-Clav 2 g × 3/j).",
+      "bmrOrShock": "PAVM tardive (≥ 5 j), ATB < 90 j, choc septique ou écologie BMR : Pipéracilline/Tazobactam (4 g × 4/j) OU Céfépime (2 g × 3/j) OU Méropénème (2 g × 3/j si portage BLSE) + Amikacine 30 mg/kg (24–48 h). Ajouter Vancomycine ou Linézolide uniquement si FDR/portage SARM.",
+      "allergy": "Aztréonam 2 g × 3/j + Amikacine 30 mg/kg + Vancomycine ou Linézolide",
+      "duration": "7 jours (y compris à Pseudomonas si bonne évolution clinique)",
+      "keyPoints": [
+        "Prélèvement distal protégé (LBA / PDP / aspiration trachéale quantitative) avant toute ATB.",
+        "Toujours adapter à l'écologie locale et au dépistage rectal/nasal du patient."
+      ]
+    },
+    {
+      "id": "peritonite",
+      "name": "Péritonite & Choc septique intra-abdominal",
+      "category": "Digestif",
+      "firstLine": "Communautaire grave : Céfotaxime 2 g × 3/j (ou Ceftriaxone 2 g/j) + Métronidazole 500 mg × 3/j · OU Pipéracilline/Tazobactam 4 g × 4/j (+ Gentamicine ou Amikacine si choc).",
+      "bmrOrShock": "Nosocomiale / Post-opératoire / Portage BLSE : Pipéracilline/Tazobactam 4 g × 4/j (ou Méropénème 1–2 g × 3/j si BLSE) + Amikacine 30 mg/kg (+ Vancomycine si choc/risque E. faecium/SARM). Discuter Échinocandine (Caspofungine/Micafungine) si choc septique post-opératoire, perforation haute ou score Candida élevé.",
+      "allergy": "Aztréonam 2 g × 3/j + Métronidazole 500 mg × 3/j + Vancomycine (+ Amikacine si choc)",
+      "duration": "4 jours après contrôle chirurgical satisfaisant du foyer (étude STOP-IT / DURAPOP : 4 à 8 j)",
+      "keyPoints": [
+        "Le traitement chirurgical / drainage du foyer est la priorité absolue.",
+        "Ne pas oublier Enterococcus et Candida dans les péritonites post-opératoires graves."
+      ]
+    },
+    {
+      "id": "meningite_comm",
+      "name": "Méningite bactérienne aiguë communautaire",
+      "category": "Neurologique",
+      "firstLine": "Céfotaxime 300 mg/kg/j (en 4 à 6 perfusions ou PSE) OU Ceftriaxone 100 mg/kg/j + Dexaméthasone 10 mg IV (avant ou avec la 1re dose d'ATB, puis /6 h pendant 4 j).",
+      "bmrOrShock": "Ajouter Amoxicilline 200 mg/kg/j (en 6 injections ou PSE) + Gentamicine 5 mg/kg/j (si âge > 50 ans, grossesse, immunodépression, alcoolisme ou rhombencéphalite → couverture Listeria). Si suspicion méningo-encéphalite virale : ajouter Aciclovir 10–15 mg/kg × 3/j.",
+      "allergy": "Méropénème 2 g × 3/j + Cotrimoxazole (si allergie pénicilline non sévère et suspicion Listeria) — avis infectiologue urgent",
+      "duration": "Méningocoque : 4–7 j · Pneumocoque : 10–14 j · Listeria : 21 j",
+      "keyPoints": [
+        "Injection dans l'heure : si PL retardée (imagerie, CI), faire hémocultures puis injecter Dexaméthasone + ATB AVANT le scanner.",
+        "Pas de Vancomycine en 1re intention sur Listeria (échecs documentés)."
+      ]
+    },
+    {
+      "id": "meningite_noso",
+      "name": "Méningite / Ventriculite nosocomiale (post-neurochir / DVE)",
+      "category": "Neurologique",
+      "firstLine": "Méropénème 2 g × 3/j (perfusion prolongée 3 h) OU Céfépime 2 g × 3/j + Vancomycine (dose de charge 30 mg/kg puis 40–60 mg/kg/j IVSE, cible 25–30 mg/L) OU Linézolide 600 mg × 2/j.",
+      "bmrOrShock": "Discuter antibiothérapie intraventriculaire si échec ou BGN multirésistant après avis spécialisé.",
+      "allergy": "Aztréonam 2 g × 3/j + Vancomycine ou Linézolide",
+      "duration": "10 à 14 jours (21 j si BGN)",
+      "keyPoints": [
+        "Changement ou ablation du matériel (DVE/DVP) indispensable dès que possible.",
+        "STP sang + LCS recommandé pour les bêta-lactamines."
+      ]
+    },
+    {
+      "id": "urosepsis",
+      "name": "Pyélonéphrite aiguë grave / Urosepsis",
+      "category": "Urinaire",
+      "firstLine": "Céfotaxime 2 g × 3/j (ou Ceftriaxone 2 g/j) + Amikacine 30 mg/kg IVL (dose unique ou 24–48 h).",
+      "bmrOrShock": "Si choc septique + FDR ou portage BLSE (sonde à demeure, ATB < 3 mois, hospitalisation récente) : Méropénème 1–2 g × 3/j (ou Imipénème) + Amikacine 30 mg/kg.",
+      "allergy": "Aztréonam 2 g × 3/j + Amikacine 30 mg/kg",
+      "duration": "7 à 10 jours",
+      "keyPoints": [
+        "Échographie / TDM en urgence : lever tout obstacle urinaire (sonde JJ / néphrostomie) sans délai."
+      ]
+    },
+    {
+      "id": "ilc",
+      "name": "Infection liée au cathéter (ILC) / Bactériémie nosocomiale",
+      "category": "Cathéter / Sang",
+      "firstLine": "Vancomycine (charge 25–30 mg/kg puis 30 mg/kg/j IVSE) OU Daptomycine 10 mg/kg/j (si choc / SARM suspecté) + bêta-lactamine anti-Pseudomonas (Pip-Tazo ou Céfépime ou Méropénème si BLSE) + Amikacine si choc septique.",
+      "bmrOrShock": "Si nutrition parentérale, chirurgie digestive lourde, colonisation multifocale ou choc réfractaire : ajouter Échinocandine (Caspofungine/Micafungine).",
+      "allergy": "Vancomycine (ou Daptomycine) + Aztréonam + Amikacine",
+      "duration": "5–7 j (SCN) · 14 j minimum (S. aureus non compliqué / Candida après 1re hémoculture négative)",
+      "keyPoints": [
+        "Retrait immédiat du cathéter si choc septique, suppuration locale, tunnelite, S. aureus, P. aeruginosa ou Candida.",
+        "Hémocultures différentielles (périphérique + sur cathéter) avant ATB."
+      ]
+    },
+    {
+      "id": "dhbn",
+      "name": "Dermohypodermite bactérienne nécrosante (DHBN) / Fasciite",
+      "category": "Peau & Tissus mous",
+      "firstLine": "Membres (communautaire) : Pipéracilline/Tazobactam 4 g × 4/j (ou Céfotaxime + Métronidazole) + Clindamycine 600–900 mg × 3–4/j (effet anti-toxinique) + Vancomycine ou Linézolide si risque SARM.",
+      "bmrOrShock": "Périnée (Fournier) / Nosocomial / Choc septique : Pipéracilline/Tazobactam 4 g × 4/j (ou Méropénème) + Clindamycine + Vancomycine (ou Linézolide) + Amikacine 30 mg/kg.",
+      "allergy": "Aztréonam + Clindamycine + Vancomycine (ou Linézolide) + Amikacine",
+      "duration": "7 à 14 jours selon parage et évolution locale",
+      "keyPoints": [
+        "Débridement chirurgical large en extrême urgence = facteur pronostique majeur.",
+        "Clindamycine (ou Linézolide) indispensable pour bloquer la synthèse des toxines streptococciques/staphylococciques."
+      ]
+    }
+  ]
+}

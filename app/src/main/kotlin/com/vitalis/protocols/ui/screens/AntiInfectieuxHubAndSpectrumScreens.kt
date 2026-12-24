@@ -71,14 +71,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.vitalis.protocols.data.AllergieBetalactaminesData
 import com.vitalis.protocols.data.AntiInfectieuxModuleSpec
+import com.vitalis.protocols.data.AntibioprophylaxieSfarData
 import com.vitalis.protocols.data.AntibioticsSpectrumData
-import com.vitalis.protocols.data.ModularAntiInfectieuxPayload
-import com.vitalis.protocols.data.ModularTableData
+import com.vitalis.protocols.data.AtbProbabilisteReaData
 import com.vitalis.protocols.data.SpectrumCell
 import com.vitalis.protocols.data.SpectrumClinicalNote
 import com.vitalis.protocols.data.SpectrumGerm
 import com.vitalis.protocols.data.SpectrumMolecule
+import com.vitalis.protocols.data.StpPerfusionsAtbData
 import com.vitalis.protocols.ui.VitalisViewModel
 import com.vitalis.protocols.ui.theme.AzureBlue
 import java.text.Normalizer
@@ -845,7 +847,6 @@ private fun SpectrumLevelPill(cell: SpectrumCell, isDark: Boolean) {
   }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ModularAntiInfectieuxScreen(
   spec: AntiInfectieuxModuleSpec,
@@ -854,14 +855,6 @@ fun ModularAntiInfectieuxScreen(
   onToggleTheme: () -> Unit,
   onBack: () -> Unit,
 ) {
-  val payloadState by
-    produceState<Pair<Boolean, ModularAntiInfectieuxPayload?>>(initialValue = false to null, spec.id) {
-      value = true to viewModel.loadModularAntiInfectieux(spec)
-    }
-
-  var query by rememberSaveable(spec.id) { mutableStateOf("") }
-  var selectedCategory by rememberSaveable(spec.id) { mutableStateOf("Toutes") }
-
   Scaffold(
     containerColor = MaterialTheme.colorScheme.background,
     topBar = {
@@ -877,129 +870,109 @@ fun ModularAntiInfectieuxScreen(
       )
     },
   ) { innerPadding ->
-    val (loaded, payload) = payloadState
-    if (!loaded) {
-      Box(modifier = Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator()
+    Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+      when (spec.id) {
+        "antibioprophylaxie_sfar" ->
+          SfarProphylaxisBody(spec = spec, viewModel = viewModel, isDark = isDark, onBack = onBack)
+        "atb_probabiliste_rea" ->
+          ReaProbabilisteBody(spec = spec, viewModel = viewModel, isDark = isDark, onBack = onBack)
+        "allergie_betalactamines" ->
+          AllergieBlBody(spec = spec, viewModel = viewModel, isDark = isDark, onBack = onBack)
+        "stp_perfusions_atb" ->
+          StpPerfusionsBody(spec = spec, viewModel = viewModel, isDark = isDark, onBack = onBack)
+        else ->
+          MissingModuleJsonCard(spec = spec, onBack = onBack)
       }
-      return@Scaffold
     }
+  }
+}
 
-    if (payload == null) {
-      Column(
-        modifier =
-          Modifier.fillMaxSize()
-            .padding(innerPadding)
-            .padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-      ) {
-        Surface(
-          shape = RoundedCornerShape(18.dp),
-          color = MaterialTheme.colorScheme.surface,
-          border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-          modifier = Modifier.fillMaxWidth(),
-        ) {
-          Column(
-            modifier = Modifier.padding(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-          ) {
-            Surface(
-              color = Color(spec.colorHex).copy(alpha = 0.14f),
-              shape = RoundedCornerShape(14.dp),
-            ) {
-              Icon(
-                imageVector = Icons.Rounded.Info,
-                contentDescription = null,
-                tint = Color(spec.colorHex),
-                modifier = Modifier.padding(12.dp).size(32.dp),
-              )
-            }
-            Text(
-              text = "Module prêt — en attente du fichier ${spec.assetFile}",
-              style = MaterialTheme.typography.titleMedium,
-              fontWeight = FontWeight.Bold,
-              textAlign = TextAlign.Center,
-            )
-            Text(
-              text = "Aucune donnée médicale n'a été inventée. Dès que ${spec.assetFile} sera ajouté dans app/src/main/assets/, ce module s'affichera automatiquement avec :",
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-              textAlign = TextAlign.Center,
-            )
-            Column(
-              modifier = Modifier.fillMaxWidth(),
-              verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-              spec.capabilities.forEach { cap ->
-                Text(
-                  text = "• $cap",
-                  style = MaterialTheme.typography.bodySmall,
-                  color = MaterialTheme.colorScheme.onSurface,
-                )
-              }
-            }
-            Spacer(modifier = Modifier.height(4.dp))
-            OutlinedButton(onClick = onBack) {
-              Text("Retour au hub Anti-infectieux")
-            }
-          }
-        }
-      }
-      return@Scaffold
+@Composable
+private fun SfarProphylaxisBody(
+  spec: AntiInfectieuxModuleSpec,
+  viewModel: VitalisViewModel,
+  isDark: Boolean,
+  onBack: () -> Unit,
+) {
+  val state by
+    produceState<Pair<Boolean, AntibioprophylaxieSfarData?>>(initialValue = false to null) {
+      value = true to viewModel.loadSfarData()
     }
+  if (!state.first) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+    return
+  }
+  val data = state.second ?: run { MissingModuleJsonCard(spec = spec, onBack = onBack); return }
 
-    val needle = remember(query) { normalizeFold(query) }
-    val filteredEntries =
-      remember(payload, needle, selectedCategory) {
-        payload.entries.filter { entry ->
-          val matchCat = selectedCategory == "Toutes" || entry.category == selectedCategory
-          val matchQ =
+  var query by rememberSaveable { mutableStateOf("") }
+  var selectedSpec by rememberSaveable { mutableStateOf("Toutes") }
+  var rulesExpanded by rememberSaveable { mutableStateOf(false) }
+  val needle = remember(query) { normalizeFold(query) }
+
+  val filteredGroups =
+    remember(data, selectedSpec, needle) {
+      data.specialties.mapNotNull { grp ->
+        if (selectedSpec != "Toutes" && grp.specialty != selectedSpec) return@mapNotNull null
+        val procs =
+          grp.procedures.filter { p ->
             needle.isBlank() ||
-              normalizeFold(entry.title).contains(needle) ||
-              normalizeFold(entry.summary).contains(needle) ||
-              entry.details.any { normalizeFold("${it.first} ${it.second}").contains(needle) }
-          matchCat && matchQ
-        }
+              normalizeFold("${grp.specialty} ${p.act} ${p.firstLine} ${p.allergy} ${p.notes}").contains(needle)
+          }
+        if (procs.isEmpty()) null else grp.copy(procedures = procs)
       }
+    }
 
-    Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-      Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-        VitalisSearchPill(
-          query = query,
-          onQueryChange = { query = it },
-          placeholder = "Rechercher dans ${spec.title}…",
+  Column(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+      VitalisSearchPill(query = query, onQueryChange = { query = it }, placeholder = "Chirurgie, acte, antibiotique…")
+    }
+    LazyRow(
+      contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      item {
+        FilterChip(selected = selectedSpec == "Toutes", onClick = { selectedSpec = "Toutes" }, label = { Text("Toutes") })
+      }
+      items(data.specialties, key = { it.specialty }) { grp ->
+        FilterChip(
+          selected = selectedSpec == grp.specialty,
+          onClick = { selectedSpec = grp.specialty },
+          label = { Text(grp.specialty, fontSize = 12.sp) },
         )
       }
-      if (payload.categories.size > 1) {
-        LazyRow(
-          contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-          item {
-            FilterChip(
-              selected = selectedCategory == "Toutes",
-              onClick = { selectedCategory = "Toutes" },
-              label = { Text("Toutes") },
-            )
-          }
-          items(payload.categories) { cat ->
-            FilterChip(
-              selected = selectedCategory == cat,
-              onClick = { selectedCategory = cat },
-              label = { Text(cat) },
-            )
+    }
+
+    LazyColumn(
+      modifier = Modifier.weight(1f).fillMaxWidth(),
+      contentPadding = PaddingValues(12.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+      if (data.generalRules.isNotEmpty()) {
+        item(key = "sfar_rules") {
+          ExpandableInfoCard(
+            title = "Règles générales SFAR 2024 (${data.generalRules.size})",
+            expanded = rulesExpanded,
+            onToggle = { rulesExpanded = !rulesExpanded },
+            accent = Color(spec.colorHex),
+          ) {
+            data.generalRules.forEach { r ->
+              Text(text = "• ${r.label} : ${r.detail}", style = MaterialTheme.typography.bodySmall, lineHeight = 17.sp)
+            }
           }
         }
       }
 
-      LazyColumn(
-        modifier = Modifier.weight(1f).fillMaxWidth(),
-        contentPadding = PaddingValues(12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-      ) {
-        items(filteredEntries, key = { it.id }) { entry ->
+      filteredGroups.forEach { grp ->
+        item(key = "hdr_${grp.specialty}") {
+          Text(
+            text = grp.specialty,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = Color(spec.colorHex),
+            modifier = Modifier.padding(top = 4.dp),
+          )
+        }
+        items(grp.procedures, key = { "${grp.specialty}_${it.act}" }) { p ->
           Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp),
@@ -1007,64 +980,32 @@ fun ModularAntiInfectieuxScreen(
             border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
           ) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-              Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                  text = entry.title,
-                  style = MaterialTheme.typography.titleSmall,
-                  fontWeight = FontWeight.Bold,
-                  modifier = Modifier.weight(1f),
-                )
-                if (entry.category.isNotBlank()) {
-                  Surface(
-                    color = Color(spec.colorHex).copy(alpha = 0.14f),
-                    shape = RoundedCornerShape(8.dp),
-                  ) {
-                    Text(
-                      text = entry.category,
-                      color = Color(spec.colorHex),
-                      fontSize = 11.sp,
-                      fontWeight = FontWeight.SemiBold,
-                      modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                    )
-                  }
-                }
+              Text(text = p.act, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+              ClinicalHighlightBox(
+                label = "1re intention",
+                text = p.firstLine,
+                bg = if (isDark) Color(0xFF0C4A6E) else Color(0xFFE0F2FE),
+                fg = if (isDark) Color(0xFFE0F2FE) else Color(0xFF0369A1),
+              )
+              if (p.reinjection != "—" && p.reinjection.isNotBlank()) {
+                KeyValueLine("Réinjection", p.reinjection)
               }
-              if (entry.badges.isNotEmpty()) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                  entry.badges.forEach { badge ->
-                    val isDanger = badge.severity.equals("danger", ignoreCase = true)
-                    val bg = if (isDanger) Color(0xFFFEE2E2) else Color(0xFFFEF3C7)
-                    val fg = if (isDanger) Color(0xFF991B1B) else Color(0xFF92400E)
-                    Surface(color = bg, shape = RoundedCornerShape(8.dp)) {
-                      Text(
-                        text = badge.label,
-                        color = fg,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                      )
-                    }
-                  }
-                }
+              if (p.duration != "—" && p.duration.isNotBlank()) {
+                KeyValueLine("Durée", p.duration)
               }
-              if (entry.summary.isNotBlank()) {
-                Text(text = entry.summary, style = MaterialTheme.typography.bodySmall)
-              }
-              entry.details.forEach { (k, v) ->
-                Text(
-                  text = "$k : $v",
-                  style = MaterialTheme.typography.bodySmall,
-                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+              if (p.allergy != "—" && p.allergy.isNotBlank()) {
+                ClinicalHighlightBox(
+                  label = "Allergie",
+                  text = p.allergy,
+                  bg = if (isDark) Color(0xFF78350F) else Color(0xFFFEF3C7),
+                  fg = if (isDark) Color(0xFFFEF3C7) else Color(0xFF92400E),
                 )
               }
-              entry.table?.let { tbl ->
-                ModularComparativeTable(table = tbl)
+              if (p.notes.isNotBlank()) {
+                Text(text = p.notes, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
               }
             }
           }
-        }
-        items(payload.tables.indices.toList()) { idx ->
-          ModularComparativeTable(table = payload.tables[idx])
         }
       }
     }
@@ -1072,46 +1013,481 @@ fun ModularAntiInfectieuxScreen(
 }
 
 @Composable
-private fun ModularComparativeTable(table: ModularTableData) {
+private fun ReaProbabilisteBody(
+  spec: AntiInfectieuxModuleSpec,
+  viewModel: VitalisViewModel,
+  isDark: Boolean,
+  onBack: () -> Unit,
+) {
+  val state by
+    produceState<Pair<Boolean, AtbProbabilisteReaData?>>(initialValue = false to null) {
+      value = true to viewModel.loadReaData()
+    }
+  if (!state.first) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+    return
+  }
+  val data = state.second ?: run { MissingModuleJsonCard(spec = spec, onBack = onBack); return }
+
+  var query by rememberSaveable { mutableStateOf("") }
+  var selectedCat by rememberSaveable { mutableStateOf("Tous") }
+  var rulesExpanded by rememberSaveable { mutableStateOf(false) }
+  val needle = remember(query) { normalizeFold(query) }
+  val categories = remember(data) { data.foci.map { it.category }.filter { it.isNotBlank() }.distinct() }
+  val filteredFoci =
+    remember(data, selectedCat, needle) {
+      data.foci.filter { f ->
+        (selectedCat == "Tous" || f.category == selectedCat) &&
+          (needle.isBlank() ||
+            normalizeFold("${f.name} ${f.category} ${f.firstLine} ${f.bmrOrShock} ${f.allergy} ${f.keyPoints.joinToString(" ")}").contains(needle))
+      }
+    }
+
+  Column(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+      VitalisSearchPill(query = query, onQueryChange = { query = it }, placeholder = "Foyer, germe, BMR, molécule…")
+    }
+    LazyRow(
+      contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      item { FilterChip(selected = selectedCat == "Tous", onClick = { selectedCat = "Tous" }, label = { Text("Tous") }) }
+      items(categories) { cat ->
+        FilterChip(selected = selectedCat == cat, onClick = { selectedCat = cat }, label = { Text(cat, fontSize = 12.sp) })
+      }
+    }
+
+    LazyColumn(
+      modifier = Modifier.weight(1f).fillMaxWidth(),
+      contentPadding = PaddingValues(12.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+      if (data.universalRules.isNotEmpty()) {
+        item(key = "rea_rules") {
+          ExpandableInfoCard(
+            title = "Règles universelles (${data.universalRules.size})",
+            expanded = rulesExpanded,
+            onToggle = { rulesExpanded = !rulesExpanded },
+            accent = Color(spec.colorHex),
+          ) {
+            data.universalRules.forEach { r ->
+              Text(text = "• $r", style = MaterialTheme.typography.bodySmall, lineHeight = 17.sp)
+            }
+          }
+        }
+      }
+
+      items(filteredFoci, key = { it.id }) { f ->
+        Surface(
+          modifier = Modifier.fillMaxWidth(),
+          shape = RoundedCornerShape(14.dp),
+          color = MaterialTheme.colorScheme.surface,
+          border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
+        ) {
+          Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              Text(
+                text = f.name,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f),
+              )
+              if (f.category.isNotBlank()) {
+                Surface(color = Color(spec.colorHex).copy(alpha = 0.14f), shape = RoundedCornerShape(8.dp)) {
+                  Text(
+                    text = f.category,
+                    color = Color(spec.colorHex),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                  )
+                }
+              }
+            }
+            ClinicalHighlightBox(
+              label = "1re intention",
+              text = f.firstLine,
+              bg = if (isDark) Color(0xFF14532D) else Color(0xFFDDF6E4),
+              fg = if (isDark) Color(0xFFDCFCE7) else Color(0xFF14532D),
+            )
+            if (f.bmrOrShock.isNotBlank()) {
+              ClinicalHighlightBox(
+                label = "Choc / BMR / Risque spécifique",
+                text = f.bmrOrShock,
+                bg = if (isDark) Color(0xFF7F1D1D) else Color(0xFFFEE2E2),
+                fg = if (isDark) Color(0xFFFEE2E2) else Color(0xFF991B1B),
+              )
+            }
+            if (f.allergy.isNotBlank()) {
+              ClinicalHighlightBox(
+                label = "Allergie",
+                text = f.allergy,
+                bg = if (isDark) Color(0xFF78350F) else Color(0xFFFEF3C7),
+                fg = if (isDark) Color(0xFFFEF3C7) else Color(0xFF92400E),
+              )
+            }
+            if (f.duration.isNotBlank()) {
+              KeyValueLine("Durée", f.duration)
+            }
+            f.keyPoints.forEach { kp ->
+              Text(text = "• $kp", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AllergieBlBody(
+  spec: AntiInfectieuxModuleSpec,
+  viewModel: VitalisViewModel,
+  isDark: Boolean,
+  onBack: () -> Unit,
+) {
+  val state by
+    produceState<Pair<Boolean, AllergieBetalactaminesData?>>(initialValue = false to null) {
+      value = true to viewModel.loadAllergieData()
+    }
+  if (!state.first) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+    return
+  }
+  val data = state.second ?: run { MissingModuleJsonCard(spec = spec, onBack = onBack); return }
+
+  var query by rememberSaveable { mutableStateOf("") }
+  var factsExpanded by rememberSaveable { mutableStateOf(true) }
+  val needle = remember(query) { normalizeFold(query) }
+  val filteredMatrix =
+    remember(data, needle) {
+      if (needle.isBlank()) data.quickMatrix
+      else data.quickMatrix.filter { normalizeFold("${it.culprit} ${it.safe} ${it.caution} ${it.avoid}").contains(needle) }
+    }
+
+  Column(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+      VitalisSearchPill(query = query, onQueryChange = { query = it }, placeholder = "Filtrer la matrice (Amox, Céfazoline…)…")
+    }
+    LazyColumn(
+      modifier = Modifier.weight(1f).fillMaxWidth(),
+      contentPadding = PaddingValues(12.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+      if (data.keyFacts.isNotEmpty()) {
+        item(key = "all_facts") {
+          ExpandableInfoCard(
+            title = "Points essentiels R1 (${data.keyFacts.size})",
+            expanded = factsExpanded,
+            onToggle = { factsExpanded = !factsExpanded },
+            accent = Color(spec.colorHex),
+          ) {
+            data.keyFacts.forEach { f -> Text(text = "• $f", style = MaterialTheme.typography.bodySmall, lineHeight = 17.sp) }
+          }
+        }
+      }
+
+      if (needle.isBlank() && data.riskStratification.isNotEmpty()) {
+        item(key = "hdr_risk") {
+          Text("Stratification du risque", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color(spec.colorHex))
+        }
+        items(data.riskStratification, key = { it.level }) { risk ->
+          val accent = runCatching { Color(android.graphics.Color.parseColor(risk.color)) }.getOrDefault(Color(spec.colorHex))
+          Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(1.2.dp, accent.copy(alpha = 0.65f)),
+          ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+              Text(text = risk.level, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = accent)
+              Text(text = risk.action, style = MaterialTheme.typography.bodySmall)
+            }
+          }
+        }
+      }
+
+      if (needle.isBlank() && data.r1Groups.isNotEmpty()) {
+        item(key = "hdr_r1") {
+          Text("Groupes à chaîne R1 similaire", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color(spec.colorHex))
+        }
+        items(data.r1Groups, key = { it.group }) { grp ->
+          Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
+          ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+              Text(text = grp.group, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+              FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                grp.molecules.forEach { m ->
+                  Surface(color = Color(spec.colorHex).copy(alpha = 0.14f), shape = RoundedCornerShape(8.dp)) {
+                    Text(
+                      text = m,
+                      color = if (isDark) Color(0xFFFDE68A) else Color(0xFF92400E),
+                      fontSize = 12.sp,
+                      fontWeight = FontWeight.SemiBold,
+                      modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    )
+                  }
+                }
+              }
+              Text(text = grp.warning, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+          }
+        }
+      }
+
+      item(key = "hdr_mat") {
+        Text("Matrice rapide des réactions croisées", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color(spec.colorHex))
+      }
+      items(filteredMatrix, key = { it.culprit }) { row ->
+        Surface(
+          modifier = Modifier.fillMaxWidth(),
+          shape = RoundedCornerShape(14.dp),
+          color = MaterialTheme.colorScheme.surface,
+          border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
+        ) {
+          Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(text = "Allergie : ${row.culprit}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            ClinicalHighlightBox(
+              label = "Utilisables",
+              text = row.safe,
+              bg = if (isDark) Color(0xFF14532D) else Color(0xFFDDF6E4),
+              fg = if (isDark) Color(0xFFDCFCE7) else Color(0xFF14532D),
+            )
+            if (row.caution.isNotBlank() && row.caution != "—") {
+              ClinicalHighlightBox(
+                label = "Prudence",
+                text = row.caution,
+                bg = if (isDark) Color(0xFF713F12) else Color(0xFFFEF3C7),
+                fg = if (isDark) Color(0xFFFEF9C3) else Color(0xFF854D0E),
+              )
+            }
+            ClinicalHighlightBox(
+              label = "À éviter",
+              text = row.avoid,
+              bg = if (isDark) Color(0xFF7F1D1D) else Color(0xFFFEE2E2),
+              fg = if (isDark) Color(0xFFFEE2E2) else Color(0xFF991B1B),
+            )
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun StpPerfusionsBody(
+  spec: AntiInfectieuxModuleSpec,
+  viewModel: VitalisViewModel,
+  isDark: Boolean,
+  onBack: () -> Unit,
+) {
+  val state by
+    produceState<Pair<Boolean, StpPerfusionsAtbData?>>(initialValue = false to null) {
+      value = true to viewModel.loadStpData()
+    }
+  if (!state.first) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+    return
+  }
+  val data = state.second ?: run { MissingModuleJsonCard(spec = spec, onBack = onBack); return }
+
+  var query by rememberSaveable { mutableStateOf("") }
+  var selectedClass by rememberSaveable { mutableStateOf("Toutes") }
+  var principlesExpanded by rememberSaveable { mutableStateOf(false) }
+  val needle = remember(query) { normalizeFold(query) }
+  val classes = remember(data) { data.molecules.map { it.drugClass }.filter { it.isNotBlank() }.distinct() }
+  val filteredMols =
+    remember(data, selectedClass, needle) {
+      data.molecules.filter { m ->
+        (selectedClass == "Toutes" || m.drugClass == selectedClass) &&
+          (needle.isBlank() ||
+            normalizeFold("${m.name} ${m.drugClass} ${m.loadingDose} ${m.maintenance} ${m.target} ${m.specialNotes}").contains(needle))
+      }
+    }
+
+  Column(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+      VitalisSearchPill(query = query, onQueryChange = { query = it }, placeholder = "Molécule, PSE, cible, EERC…")
+    }
+    LazyRow(
+      contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      item { FilterChip(selected = selectedClass == "Toutes", onClick = { selectedClass = "Toutes" }, label = { Text("Toutes") }) }
+      items(classes) { cls ->
+        FilterChip(selected = selectedClass == cls, onClick = { selectedClass = cls }, label = { Text(cls, fontSize = 12.sp) })
+      }
+    }
+
+    LazyColumn(
+      modifier = Modifier.weight(1f).fillMaxWidth(),
+      contentPadding = PaddingValues(12.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+      if (data.pkpdPrinciples.isNotEmpty()) {
+        item(key = "stp_princ") {
+          ExpandableInfoCard(
+            title = "Principes PK/PD & STP (${data.pkpdPrinciples.size})",
+            expanded = principlesExpanded,
+            onToggle = { principlesExpanded = !principlesExpanded },
+            accent = Color(spec.colorHex),
+          ) {
+            data.pkpdPrinciples.forEach { p ->
+              Text(text = "• ${p.title} : ${p.detail}", style = MaterialTheme.typography.bodySmall, lineHeight = 17.sp)
+            }
+          }
+        }
+      }
+
+      items(filteredMols, key = { it.name }) { m ->
+        Surface(
+          modifier = Modifier.fillMaxWidth(),
+          shape = RoundedCornerShape(14.dp),
+          color = MaterialTheme.colorScheme.surface,
+          border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
+        ) {
+          Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              Text(text = m.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+              if (m.drugClass.isNotBlank()) {
+                Surface(color = Color(spec.colorHex).copy(alpha = 0.14f), shape = RoundedCornerShape(8.dp)) {
+                  Text(
+                    text = m.drugClass,
+                    color = Color(spec.colorHex),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                  )
+                }
+              }
+            }
+            ClinicalHighlightBox(
+              label = "Dose de charge",
+              text = m.loadingDose,
+              bg = if (isDark) Color(0xFF312E81) else Color(0xFFE0E7FF),
+              fg = if (isDark) Color(0xFFE0E7FF) else Color(0xFF3730A3),
+            )
+            KeyValueLine("Entretien", m.maintenance)
+            KeyValueLine("Stabilité", m.stability)
+            ClinicalHighlightBox(
+              label = "Cibles & toxicité",
+              text = m.target,
+              bg = if (isDark) Color(0xFF78350F) else Color(0xFFFEF3C7),
+              fg = if (isDark) Color(0xFFFEF3C7) else Color(0xFF92400E),
+            )
+            if (m.specialNotes.isNotBlank()) {
+              Text(text = m.specialNotes, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            }
+          }
+        }
+      }
+
+      if (data.obesityAndCrrt.isNotEmpty()) {
+        item(key = "hdr_ob") {
+          Text("Obésité, EER & Clairance augmentée", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color(spec.colorHex))
+        }
+        items(data.obesityAndCrrt, key = { it.situation }) { o ->
+          Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
+          ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+              Text(text = o.situation, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+              Text(text = o.rule, style = MaterialTheme.typography.bodySmall)
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun ExpandableInfoCard(
+  title: String,
+  expanded: Boolean,
+  onToggle: () -> Unit,
+  accent: Color,
+  content: @Composable () -> Unit,
+) {
   Surface(
-    modifier = Modifier.fillMaxWidth(),
-    shape = RoundedCornerShape(10.dp),
-    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-    border = BorderStroke(0.6.dp, MaterialTheme.colorScheme.outlineVariant),
+    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClick = onToggle),
+    shape = RoundedCornerShape(12.dp),
+    color = accent.copy(alpha = 0.08f),
+    border = BorderStroke(0.8.dp, accent.copy(alpha = 0.35f)),
   ) {
-    Column(modifier = Modifier.horizontalScroll(rememberScrollState()).padding(8.dp)) {
-      if (table.title.isNotBlank()) {
+    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(imageVector = Icons.Rounded.Info, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = title, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = accent, modifier = Modifier.weight(1f))
+        Icon(imageVector = if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown, contentDescription = null, tint = accent)
+      }
+      if (expanded) {
+        content()
+      }
+    }
+  }
+}
+
+@Composable
+private fun ClinicalHighlightBox(
+  label: String,
+  text: String,
+  bg: Color,
+  fg: Color,
+) {
+  Surface(color = bg, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(text = label, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = fg)
+      Text(text = text, fontSize = 12.5.sp, lineHeight = 17.sp, color = fg)
+    }
+  }
+}
+
+@Composable
+private fun KeyValueLine(label: String, value: String) {
+  Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+    Text(text = label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(text = value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
+  }
+}
+
+@Composable
+private fun MissingModuleJsonCard(
+  spec: AntiInfectieuxModuleSpec,
+  onBack: () -> Unit,
+) {
+  Column(
+    modifier = Modifier.fillMaxSize().padding(20.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.Center,
+  ) {
+    Surface(
+      shape = RoundedCornerShape(18.dp),
+      color = MaterialTheme.colorScheme.surface,
+      border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+      modifier = Modifier.fillMaxWidth(),
+    ) {
+      Column(
+        modifier = Modifier.padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+      ) {
         Text(
-          text = table.title,
-          style = MaterialTheme.typography.labelLarge,
+          text = "Module prêt — en attente du fichier ${spec.assetFile}",
+          style = MaterialTheme.typography.titleMedium,
           fontWeight = FontWeight.Bold,
-          modifier = Modifier.padding(bottom = 6.dp),
+          textAlign = TextAlign.Center,
         )
-      }
-      if (table.headers.isNotEmpty()) {
-        Row {
-          table.headers.forEach { h ->
-            Text(
-              text = h,
-              fontWeight = FontWeight.Bold,
-              fontSize = 11.5.sp,
-              modifier = Modifier.width(120.dp).padding(6.dp),
-            )
-          }
-        }
-        HorizontalDivider(thickness = 0.5.dp)
-      }
-      table.rows.forEach { r ->
-        Row {
-          r.forEach { cell ->
-            Text(
-              text = cell,
-              fontSize = 11.5.sp,
-              modifier = Modifier.width(120.dp).padding(6.dp),
-            )
-          }
-        }
-        HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
+        OutlinedButton(onClick = onBack) { Text("Retour au hub Anti-infectieux") }
       }
     }
   }

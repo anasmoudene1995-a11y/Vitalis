@@ -1,0 +1,199 @@
+{
+  "title": "Antibioprophylaxie Chirurgicale",
+  "subtitle": "Référentiel SFAR 2024 — Chirurgie et médecine interventionnelle de l'adulte",
+  "generalRules": [
+    {
+      "label": "Délai d'injection",
+      "detail": "0 à 60 min avant l'incision (idéalement ~30 min ; 30 à 60 min avant incision pour la vancomycine)."
+    },
+    {
+      "label": "Induction anesthésique",
+      "detail": "Séparer l'injection de l'antibioprophylaxie de 5 à 10 min de celle des agents d'induction."
+    },
+    {
+      "label": "Obésité sévère (IMC ≥ 35 ET poids > 100 kg)",
+      "detail": "Doubler la dose initiale des bêta-lactamines (ex. Céfazoline 4 g IVL), quelle que soit la chirurgie. Clindamycine : 1200 mg si chirurgie bariatrique."
+    },
+    {
+      "label": "Réinjections peropératoires",
+      "detail": "Céfazoline : 1 g toutes les 4 h · Clindamycine : 600 mg toutes les 4 h · Céfoxitine / Amox-Clav : 1 g toutes les 2 h · Céfuroxime : 0,75 g toutes les 2 h · Vancomycine : toutes les 8 h · Métronidazole / Gentamicine : pas de réinjection."
+    },
+    {
+      "label": "Durée maximale",
+      "detail": "Règle générale : dose unique limitée à la période opératoire (jamais > 24 h ; exception rare 48 h selon acte). Ne pas réinjecter à l'ablation de drains ou sondes."
+    }
+  ],
+  "specialties": [
+    {
+      "specialty": "Orthopédie & Traumatologie",
+      "procedures": [
+        {
+          "act": "Prothèse articulaire (hanche, genou, épaule) / Ostéosynthèse avec matériel",
+          "firstLine": "Céfazoline 2 g IVL",
+          "reinjection": "1 g si durée > 4 h (puis /4 h)",
+          "duration": "Dose unique (max 24 h si prothèse selon protocole local)",
+          "allergy": "Clindamycine 900 mg IVL (ou Vancomycine 20 mg/kg IVL si risque SARM / prothèse)",
+          "notes": "Céfazoline privilégiée (SFAR 2024). Si SARM prouvé ou suspecté : Vancomycine 20 mg/kg IVL sur 60 min (30–60 min avant incision)."
+        },
+        {
+          "act": "Fracture ouverte stade II et III (Cauchoix)",
+          "firstLine": "Amoxicilline / Acide clavulanique 2 g IVL",
+          "reinjection": "1 g si durée > 2 h",
+          "duration": "Max 48 h (puis réévaluation)",
+          "allergy": "Clindamycine 900 mg IVL + Gentamicine 6 à 7 mg/kg IVL (30 min)",
+          "notes": "Vérifier le statut antitétanique. Si stade I : Céfazoline 2 g dose unique."
+        },
+        {
+          "act": "Arthroscopie simple sans implant",
+          "firstLine": "Pas d'antibioprophylaxie",
+          "reinjection": "—",
+          "duration": "—",
+          "allergy": "—",
+          "notes": "Sauf mise en place de matériel ou durée prolongée."
+        }
+      ]
+    },
+    {
+      "specialty": "Chirurgie Digestive & Viscérale",
+      "procedures": [
+        {
+          "act": "Chirurgie colorectale / Appendicectomie / Grêle",
+          "firstLine": "Céfoxitine 2 g IVL (ou Céfazoline 2 g + Métronidazole 1 g IVL)",
+          "reinjection": "Céfoxitine 1 g / 2 h (ou Céfazoline 1 g / 4 h ; pas de réinjection Métronidazole)",
+          "duration": "Dose unique peropératoire",
+          "allergy": "Gentamicine 6 à 7 mg/kg IVL + Métronidazole 1 g IVL (ou Clindamycine 900 mg)",
+          "notes": "Céfoxitine conservée (SFAR 2024) pour son spectre entérobactéries + anaérobies."
+        },
+        {
+          "act": "Chirurgie gastro-duodénale / Bariatrique / Voies biliaires à risque",
+          "firstLine": "Céfazoline 2 g IVL (4 g si IMC ≥ 35 ET > 100 kg)",
+          "reinjection": "1 g si durée > 4 h",
+          "duration": "Dose unique",
+          "allergy": "Clindamycine 900 mg (1200 mg si bariatrique) + Gentamicine 6 à 7 mg/kg IVL",
+          "notes": "Cholécystectomie cœlioscopique simple sans facteur de risque : pas d'ABP."
+        },
+        {
+          "act": "Cure de hernie / Éventration avec plaque prothétique",
+          "firstLine": "Céfazoline 2 g IVL",
+          "reinjection": "1 g si durée > 4 h",
+          "duration": "Dose unique",
+          "allergy": "Clindamycine 900 mg IVL (ou Vancomycine 20 mg/kg)",
+          "notes": "Sans plaque (hernie simple) : pas d'ABP."
+        }
+      ]
+    },
+    {
+      "specialty": "Obstétrique & Gynécologie",
+      "procedures": [
+        {
+          "act": "Césarienne (programmée ou en urgence)",
+          "firstLine": "Céfazoline 2 g IVL",
+          "reinjection": "Dose unique",
+          "duration": "Dose unique",
+          "allergy": "Clindamycine 900 mg IVL (+ Gentamicine 5–6 mg/kg si haut risque)",
+          "notes": "Administration AVANT l'incision cutanée (0–60 min) recommandée plutôt qu'après clampage du cordon."
+        },
+        {
+          "act": "Hystérectomie (abdominale, vaginale ou cœlioscopique)",
+          "firstLine": "Céfazoline 2 g IVL (ou Céfoxitine 2 g / Amox-Clav 2 g)",
+          "reinjection": "Céfazoline 1 g / 4 h (Céfoxitine ou Amox-Clav 1 g / 2 h)",
+          "duration": "Dose unique",
+          "allergy": "Clindamycine 900 mg + Gentamicine 6 à 7 mg/kg IVL",
+          "notes": "Si chirurgie pelvienne avec ouverture vaginale, couvrir anaérobies et BGN."
+        }
+      ]
+    },
+    {
+      "specialty": "Neurochirurgie",
+      "procedures": [
+        {
+          "act": "Craniotomie / Dérivation ventriculaire (DVP, DVE)",
+          "firstLine": "Céfazoline 2 g IVL",
+          "reinjection": "1 g si durée > 4 h",
+          "duration": "Dose unique",
+          "allergy": "Vancomycine 20 mg/kg IVL (ou Clindamycine 900 mg)",
+          "notes": "Si voie trans-sphénoïdale / ouverture sinusienne : Amoxicilline/Acide clavulanique 2 g IVL (réinjection 1 g / 2 h)."
+        },
+        {
+          "act": "Chirurgie du rachis (avec ou sans matériel)",
+          "firstLine": "Céfazoline 2 g IVL",
+          "reinjection": "1 g si durée > 4 h",
+          "duration": "Dose unique",
+          "allergy": "Clindamycine 900 mg IVL (ou Vancomycine 20 mg/kg si matériel / risque SARM)",
+          "notes": "Dose unique limitée à la période opératoire."
+        }
+      ]
+    },
+    {
+      "specialty": "Chirurgie Cardiaque, Thoracique & Vasculaire",
+      "procedures": [
+        {
+          "act": "Chirurgie cardiaque avec ou sans CEC (sternotomie, valves, pontages)",
+          "firstLine": "Céfazoline 2 g IVL (ou Céfuroxime 1,5 g IVL)",
+          "reinjection": "Céfazoline 1 g / 4 h (+ 1 g dans le priming CEC) · Céfuroxime 0,75 g / 2 h",
+          "duration": "Limitée à la période opératoire (max 24 h selon protocole)",
+          "allergy": "Vancomycine 20 mg/kg IVL (30–60 min avant incision) ou Teicoplanine 12 mg/kg IVL",
+          "notes": "Dépistage et décolonisation nasale S. aureus recommandés en préopératoire."
+        },
+        {
+          "act": "Chirurgie vasculaire artérielle (aorte, membres inférieurs, prothèse)",
+          "firstLine": "Céfazoline 2 g IVL",
+          "reinjection": "1 g si durée > 4 h",
+          "duration": "Dose unique (max 24 h si prothèse)",
+          "allergy": "Vancomycine 20 mg/kg IVL ou Teicoplanine 12 mg/kg IVL",
+          "notes": "Abord du triangle de Scarpa et prothèses vasculaires à haut risque."
+        },
+        {
+          "act": "Chirurgie thoracique (résection pulmonaire, médiastin)",
+          "firstLine": "Céfazoline 2 g IVL (ou Amox-Clav 2 g si ouverture bronchique à risque)",
+          "reinjection": "Céfazoline 1 g / 4 h (Amox-Clav 1 g / 2 h)",
+          "duration": "Dose unique",
+          "allergy": "Clindamycine 900 mg (+ Gentamicine 6 à 7 mg/kg si couverture BGN souhaitée)",
+          "notes": "Drainage thoracique simple isolé : pas d'ABP."
+        }
+      ]
+    },
+    {
+      "specialty": "Urologie",
+      "procedures": [
+        {
+          "act": "Résection transurétrale (RTUP, RTUV) / Urétéroscopie / NLPC",
+          "firstLine": "Céfazoline 2 g IVL (ou Céfuroxime 1,5 g IVL)",
+          "reinjection": "1 g si durée > 4 h",
+          "duration": "Dose unique",
+          "allergy": "Gentamicine 6 à 7 mg/kg IVL",
+          "notes": "ECBU préopératoire obligatoire ! Si colonisation bactérienne, traiter selon antibiogramme 48 h avant l'acte."
+        },
+        {
+          "act": "Prostatectomie radicale / Néphrectomie",
+          "firstLine": "Céfazoline 2 g IVL",
+          "reinjection": "1 g si durée > 4 h",
+          "duration": "Dose unique",
+          "allergy": "Gentamicine 6 à 7 mg/kg IVL",
+          "notes": "Cystectomie avec entéroplastie : Céfoxitine 2 g IVL (réinjection 1 g / 2 h)."
+        }
+      ]
+    },
+    {
+      "specialty": "ORL & Maxillo-facial",
+      "procedures": [
+        {
+          "act": "Chirurgie cervico-faciale avec ouverture bucco-pharyngée",
+          "firstLine": "Amoxicilline / Acide clavulanique 2 g IVL",
+          "reinjection": "1 g si durée > 2 h",
+          "duration": "Max 24 h (48 h si chirurgie majeure/lambeau)",
+          "allergy": "Clindamycine 900 mg IVL + Gentamicine 6 à 7 mg/kg IVL",
+          "notes": "Couverture indispensable des anaérobies oropharyngés et streptocoques."
+        },
+        {
+          "act": "Chirurgie cervicale propre sans ouverture muqueuse (thyroïde, parotide)",
+          "firstLine": "Pas d'antibioprophylaxie",
+          "reinjection": "—",
+          "duration": "—",
+          "allergy": "—",
+          "notes": "Sauf pose de prothèse/matériel ou facteur de risque majeur."
+        }
+      ]
+    }
+  ]
+}
